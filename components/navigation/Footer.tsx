@@ -17,11 +17,11 @@ export default function Footer() {
           {/* Logo */}
           <Link href="/" className="inline-flex items-center gap-3">
             <Image
-              src="/azlogo.png"
+              src="/akpsi_logo_transparent.png"
               alt="Alpha Kappa Psi Logo"
-              width={40}
-              height={40}
-              className="w-10 h-10"
+              width={80}
+              height={80}
+              className="w-20 h-20"
             />
             <h2 className="font-display text-4xl font-bold tracking-wide text-black">
               ALPHA KAPPA PSI
@@ -96,11 +96,11 @@ export default function Footer() {
             {/* Logo */}
             <Link href="/" className="inline-flex items-center gap-3">
               <Image
-                src="/azlogo.png"
+                src="/akpsi_logo_transparent.png"
                 alt="Alpha Kappa Psi Logo"
-                width={40}
-                height={40}
-                className="w-10 h-10"
+                width={80}
+                height={80}
+                className="w-20 h-20"
               />
               <h2 className="font-display text-4xl font-bold tracking-wide text-black">
                 ALPHA KAPPA PSI
@@ -109,8 +109,8 @@ export default function Footer() {
 
             {/* Tagline */}
             <p className="text-black/60 max-w-sm text-sm leading-relaxed">
-              USC&apos;s premier professional business society. Building leaders
-              through mentorship, community, and professional development.
+              USC&apos;s premier co-ed business fraternity. Building leaders
+              through brotherhood, mentorship, and professional development.
             </p>
           </div>
 

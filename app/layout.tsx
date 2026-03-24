@@ -80,7 +80,7 @@ export default function RootLayout({
     name: "Alpha Kappa Psi",
     alternateName: "Alpha Kappa Psi USC",
     url: "https://usc-akpsi.com",
-    logo: "https://usc-akpsi.com/azlogo.png",
+    logo: "https://usc-akpsi.com/akpsi_logo_transparent.png",
     description:
       "USC's premier co-ed professional business society focused on career development, mentorship, and brotherhood since 1922.",
     foundingDate: "1922",

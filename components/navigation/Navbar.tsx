@@ -64,11 +64,11 @@ export default function Navbar() {
           `}
         >
           <Image
-            src="/azlogo.png"
+            src="/akpsi_logo_transparent.png"
             alt="Alpha Kappa Psi Logo"
-            width={32}
-            height={32}
-            className="w-8 h-8"
+            width={56}
+            height={56}
+            className="w-14 h-14"
           />
           ALPHA KAPPA PSI
         </Link>
