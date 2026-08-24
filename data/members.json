@@ -361,6 +361,17 @@
     "description": "Hannah is a Junior majoring in Artificial Intelligence for Business. She enjoys bridging technology and business to make a social impact. She aims to work in product management or consulting."
   },
   {
+    "id": "88",
+    "name": "Kara McKittrick",
+    "major": "Business Administration",
+    "photo": "/images/members/kara.png",
+    "linkedin": "https://www.linkedin.com/in/kara-cayce-mckittrick",
+    "pledgeClass": "Spring 2025",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Kara is a Junior majoring in Business Administration with minors in AI Applications and Health Administration. She is interested in pursuing a career in finance or consulting. In her free time, she enjoys going to new cafes and doing pilates."
+  },
+  {
     "id": "57",
     "name": "Mia Lee",
     "major": "Business Administration",

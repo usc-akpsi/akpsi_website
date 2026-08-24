@@ -60,8 +60,8 @@ export default function Hero() {
             ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
           `}
         >
-          <Button href="https://tally.so/r/GxR5Rk" variant="primary" size="lg">
-            Apply for Spring 2026
+          <Button href="https://docs.google.com/forms/d/e/1FAIpQLSdtQL_h0xRDNws5YqujJSCgKdGHK-yTaxwwUZCGC6Ncjyeryg/viewform" variant="primary" size="lg">
+            Fall 2026 Interest Form
           </Button>
           <Button href="/careers" variant="outline" size="lg">
             Explore Careers
