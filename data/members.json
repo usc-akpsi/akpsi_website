@@ -6,8 +6,7 @@
     "photo": "/images/members/amelie.png",
     "linkedin": "https://www.linkedin.com/in/amelienah",
     "pledgeClass": "Spring 2024",
-    "isExec": true,
-    "role": "President",
+    "isExec": false,
     "isAlumni": false,
     "description": "Amelie is a Junior majoring in Biopharmaceutical Sciences. She is interested in healthcare consulting and enjoys hiking, swimming, and being active."
   },
@@ -18,8 +17,7 @@
     "photo": "/images/members/bella.png",
     "linkedin": "https://www.linkedin.com/in/isabellaamartinez/",
     "pledgeClass": "Spring 2024",
-    "isExec": true,
-    "role": "Vice President of Professional Development",
+    "isExec": false,
     "isAlumni": false,
     "description": "Isabella, or Bella, is a Junior majoring in Business Administration and minoring in Legal Studies. She's passionate about the intersection of business and law. When not studying, she loves exploring LA with friends, skiing back in Colorado, and diving into new cultural experiences."
   },
@@ -30,8 +28,7 @@
     "photo": "/images/members/selina.png",
     "linkedin": "https://www.linkedin.com/in/selina-ho",
     "pledgeClass": "Fall 2024",
-    "isExec": true,
-    "role": "Co-Vice President of Public Relations",
+    "isExec": false,
     "isAlumni": false,
     "description": "Selina is a Junior majoring in Business Administration. She is passionate how innovation thrives as it allows her to craft solutions that enhance human experiences."
   },
@@ -43,7 +40,7 @@
     "linkedin": "https://www.linkedin.com/in/maivan-doan",
     "pledgeClass": "Fall 2024",
     "isExec": true,
-    "role": "Co-Vice President of Public Relations",
+    "role": "Co-President",
     "isAlumni": false,
     "description": "Vanessa is a Junior majoring in Business Administration, with an interest in consulting. Aside from school, she enjoys traveling, engaging in new experiences, going to cafes, and binge watching shows."
   },
@@ -55,7 +52,7 @@
     "linkedin": "https://www.linkedin.com/in/sahil-harjani-6b1632238",
     "pledgeClass": "Spring 2025",
     "isExec": true,
-    "role": "Vice President of Finance",
+    "role": "Co-President",
     "isAlumni": false,
     "description": "Sahil Harjani is a Sophomore studying Economics and Data Science. He's passionate about consulting, social impact, and leveraging data-driven insights to create meaningful, community-centered change."
   },
@@ -66,8 +63,7 @@
     "photo": "/images/members/sunny.png",
     "linkedin": "https://www.linkedin.com/in/sunny-r-wang",
     "pledgeClass": "Spring 2025",
-    "isExec": true,
-    "role": "Secretary",
+    "isExec": false,
     "isAlumni": false,
     "description": "Sunny is a Junior majoring in Business Administration and minoring in AI Applications. She's interested in tech, consulting, and social impact. In her free time, she enjoys soccer and rock climbing."
   },
@@ -78,8 +74,7 @@
     "photo": "/images/members/jasonliu.png",
     "linkedin": "https://www.linkedin.com/in/jasonpaulliu",
     "pledgeClass": "Spring 2025",
-    "isExec": true,
-    "role": "Co-Vice President of Social Affairs",
+    "isExec": false,
     "isAlumni": false,
     "description": "Jason is majoring in Business Administration and, in his free time, he loves to attend festivals and explore new music, hang out with friends and family, and unwind by spending time outdoors."
   },
@@ -90,8 +85,7 @@
     "photo": "/images/members/jadon.png",
     "linkedin": "https://www.linkedin.com/in/jadon-leung/",
     "pledgeClass": "Spring 2025",
-    "isExec": true,
-    "role": "Co-Vice President of Social Affairs",
+    "isExec": false,
     "isAlumni": false,
     "description": "Jadon is a junior majoring in Computational and Applied Mathematics. He is currently pursuing a career in software engineering. In his free time, he enjoys playing volleyball and cooking."
   },
@@ -102,8 +96,7 @@
     "photo": "/images/members/myke.png",
     "linkedin": "https://www.linkedin.com/in/myke-angelo-chen/",
     "pledgeClass": "Spring 2025",
-    "isExec": true,
-    "role": "Vice President of Administration",
+    "isExec": false,
     "isAlumni": false,
     "description": "Myke is a junior majoring in Computer Science and Business Administration. He is currently pursuing a career in tech. In his free time, he enjoys playing golf, basketball, and poker."
   },
@@ -114,8 +107,7 @@
     "photo": "/images/members/kelvin.png",
     "linkedin": "https://www.linkedin.com/in/kelvindn",
     "pledgeClass": "Spring 2025",
-    "isExec": true,
-    "role": "Master of Rituals",
+    "isExec": false,
     "isAlumni": false,
     "description": "Kelvin is a junior majoring in Business Administration. He is currently pursuing a career in consulting & finance. In his free time, he enjoys golf, volleyball, films, and cafes."
   },
@@ -533,9 +525,10 @@
     "photo": "/images/members/angela.png",
     "linkedin": "https://www.linkedin.com/in/angela-ren/",
     "pledgeClass": "Fall 2024",
-    "isExec": false,
+    "isExec": true,
     "isAlumni": false,
-    "description": "Angela is a Junior studying Business Administration. In her free time, she loves trying new cuisines, skiing, and going to the beach with friends."
+    "description": "Angela is a Junior studying Business Administration. In her free time, she loves trying new cuisines, skiing, and going to the beach with friends.",
+    "role": "Co-Vice President of Social Affairs"
   },
   {
     "id": "49",
@@ -610,9 +603,10 @@
     "photo": "/images/members/anita.png",
     "linkedin": "https://www.linkedin.com/in/anitacao/",
     "pledgeClass": "Spring 2025",
-    "isExec": false,
+    "isExec": true,
     "isAlumni": false,
-    "description": "Anita is a Junior at USC majoring in Business Administration with minors in Sports Media Industries and Legal Studies. She enjoys tennis, hiking, and spending time with friends and family."
+    "description": "Anita is a Junior at USC majoring in Business Administration with minors in Sports Media Industries and Legal Studies. She enjoys tennis, hiking, and spending time with friends and family.",
+    "role": "Co-Vice President of Social Affairs"
   },
   {
     "id": "56",
@@ -621,9 +615,10 @@
     "photo": "/images/members/hannahy.png",
     "linkedin": "https://www.linkedin.com/in/hannahyujinlee",
     "pledgeClass": "Spring 2025",
-    "isExec": false,
+    "isExec": true,
     "isAlumni": false,
-    "description": "Hannah is a Sophomore majoring in Artificial Intelligence for Business. She enjoys bridging technology and business to make a social impact. She aims to work in product management or consulting."
+    "description": "Hannah is a Sophomore majoring in Artificial Intelligence for Business. She enjoys bridging technology and business to make a social impact. She aims to work in product management or consulting.",
+    "role": "Vice President of Professional Development"
   },
   {
     "id": "57",
@@ -676,9 +671,10 @@
     "photo": "/images/members/jenny.png",
     "linkedin": "https://www.linkedin.com/in/jenny-jiang2/",
     "pledgeClass": "Fall 2025",
-    "isExec": false,
+    "isExec": true,
     "isAlumni": false,
-    "description": "Jenny is a Sophomore majoring in Film and Television Production with a marketing minor. She enjoys traveling, skiing, playing field hockey, badminton, going to the beach."
+    "description": "Jenny is a Sophomore majoring in Film and Television Production with a marketing minor. She enjoys traveling, skiing, playing field hockey, badminton, going to the beach.",
+    "role": "Master of Rituals"
   },
   {
     "id": "62",
@@ -698,9 +694,10 @@
     "photo": "/images/members/puffo.png",
     "linkedin": "https://www.linkedin.com/in/danchaivijitr-piyaluk",
     "pledgeClass": "Fall 2025",
-    "isExec": false,
+    "isExec": true,
     "isAlumni": false,
-    "description": "Puffo is a Sophomore majoring in Biochemistry with a minor in Business Finance. In her free time, she enjoys traveling, exploring new restaurants, playing squash, and karaoke nights with friends."
+    "description": "Puffo is a Sophomore majoring in Biochemistry with a minor in Business Finance. In her free time, she enjoys traveling, exploring new restaurants, playing squash, and karaoke nights with friends.",
+    "role": "Co-Vice President of Public Relations"
   },
   {
     "id": "64",
@@ -753,9 +750,10 @@
     "photo": "/images/members/rohan.png",
     "linkedin": "https://www.linkedin.com/in/rohan-krishnan-436076209/",
     "pledgeClass": "Fall 2025",
-    "isExec": false,
+    "isExec": true,
     "isAlumni": false,
-    "description": "Rohan is a Sophomore majoring in Physics and Computer Science. He is currently pursuing a career in machine learning, and in his free time he enjoys lifting, hiking and thrifting."
+    "description": "Rohan is a Sophomore majoring in Physics and Computer Science. He is currently pursuing a career in machine learning, and in his free time he enjoys lifting, hiking and thrifting.",
+    "role": "Vice President of Administration"
   },
   {
     "id": "69",
@@ -764,8 +762,9 @@
     "photo": "/images/members/winnie.png",
     "linkedin": "https://www.linkedin.com/in/winniegandawidjaja",
     "pledgeClass": "Fall 2025",
-    "isExec": false,
+    "isExec": true,
     "isAlumni": false,
-    "description": "Winnie is a sophomore majoring in Business Administration. She is currently pursuing a career in marketing and entrepreneurship. In her free time, she enjoys trying new restaurants, spending time with friends and family, and traveling."
+    "description": "Winnie is a sophomore majoring in Business Administration. She is currently pursuing a career in marketing and entrepreneurship. In her free time, she enjoys trying new restaurants, spending time with friends and family, and traveling.",
+    "role": "Co-Vice President of Public Relations"
   }
 ]

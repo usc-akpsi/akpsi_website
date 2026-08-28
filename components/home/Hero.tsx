@@ -61,7 +61,7 @@ export default function Hero() {
           `}
         >
           <Button href="https://tally.so/r/GxR5Rk" variant="primary" size="lg">
-            Apply for Spring 2026
+            Apply for Fall 2026
           </Button>
           <Button href="/careers" variant="outline" size="lg">
             Explore Careers

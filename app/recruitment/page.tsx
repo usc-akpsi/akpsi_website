@@ -8,7 +8,7 @@ import Eligibility from "@/components/recruitment/Eligibility";
 export const metadata: Metadata = {
   title: "Recruitment | Alpha Kappa Psi USC",
   description:
-    "Join Alpha Kappa Psi - USC's premier professional business fraternity. Learn about our Spring 2026 Rush and apply today.",
+    "Join Alpha Kappa Psi - USC's premier professional business fraternity. Learn about our Fall 2026 Rush and apply today.",
 };
 
 export default function RecruitmentPage() {
