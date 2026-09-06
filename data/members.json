@@ -618,7 +618,7 @@
     "isExec": true,
     "isAlumni": false,
     "description": "Hannah is a Sophomore majoring in Artificial Intelligence for Business. She enjoys bridging technology and business to make a social impact. She aims to work in product management or consulting.",
-    "role": "Vice President of Professional Development"
+    "role": "Co-Vice President of Professional Development"
   },
   {
     "id": "57",
@@ -766,5 +766,29 @@
     "isAlumni": false,
     "description": "Winnie is a sophomore majoring in Business Administration. She is currently pursuing a career in marketing and entrepreneurship. In her free time, she enjoys trying new restaurants, spending time with friends and family, and traveling.",
     "role": "Co-Vice President of Public Relations"
+  },
+  {
+    "id": "70",
+    "name": "Kara McKittrick",
+    "major": "Business Administration",
+    "photo": "/images/members/kara.png",
+    "linkedin": "https://www.linkedin.com/in/kara-cayce-mckittrick",
+    "pledgeClass": "Spring 2025",
+    "isExec": true,
+    "isAlumni": false,
+    "description": "Kara is a Junior majoring in Business Administration with minors in AI Applications and Health Administration. She is interested in pursuing a career in finance or consulting.",
+    "role": "Secretary"
+  },
+  {
+    "id": "71",
+    "name": "Mandy Guo",
+    "major": "Business Administration and Narrative Studies",
+    "photo": "/images/members/mandy.png",
+    "linkedin": "https://www.linkedin.com/in/mandyguo2006/",
+    "pledgeClass": "Spring 2025",
+    "isExec": true,
+    "isAlumni": false,
+    "description": "Mandy is a Junior majoring in Business Administration and Narrative Studies, with a minor in AI Applications. She is passionate about finance, literature, and art, and enjoys exploring these fields during her free time.",
+    "role": "Co-Vice President of Professional Development"
   }
 ]

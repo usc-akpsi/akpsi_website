@@ -60,7 +60,7 @@ export default function Hero() {
             ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
           `}
         >
-          <Button href="https://tally.so/r/GxR5Rk" variant="primary" size="lg">
+          <Button href="https://forms.gle/KdCtcFGN2gywZwRY6" variant="primary" size="lg">
             Apply for Fall 2026
           </Button>
           <Button href="/careers" variant="outline" size="lg">
