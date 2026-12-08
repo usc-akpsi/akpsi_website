@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
-import { DM_Sans, DM_Serif_Display } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import Navbar from "@/components/navigation/Navbar";
 import Footer from "@/components/navigation/Footer";
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
+// Self-hosted (latin subset, from Fontsource) so dev and builds never depend on
+// reaching fonts.googleapis.com — when that fails, next/font silently falls back
+// to Arial/Times, whose wider metrics clip the hero heading.
+const dmSans = localFont({
+  src: "./fonts/DMSans-Variable.woff2",
   variable: "--font-dm-sans",
+  weight: "100 1000",
   display: "swap",
 });
 
-const dmSerifDisplay = DM_Serif_Display({
-  subsets: ["latin"],
+const dmSerifDisplay = localFont({
+  src: "./fonts/DMSerifDisplay-Regular.woff2",
   variable: "--font-dm-serif-display",
   weight: "400",
   display: "swap",
@@ -87,7 +91,7 @@ export default function RootLayout({
     sameAs: ["https://www.instagram.com/uscakpsi/"],
     contactPoint: {
       "@type": "ContactPoint",
-      email: "alphazeta.sc@gmail.com",
+      email: "sc.akpsi@gmail.com",
       contactType: "general",
     },
   };

@@ -8,7 +8,7 @@ A modern, responsive website for Alpha Kappa Psi, USC's professional business fr
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS 4
 - **Fonts**: Playfair Display (headings) + Outfit (body) via `next/font`
-- **Images**: `next/image` with Unsplash placeholders
+- **Images**: local files in `public/images/`; member photos are served from pre-optimized WebP (see below)
 
 ## Getting Started
 
@@ -125,13 +125,15 @@ Customize colors in `app/globals.css` under `@theme`:
 }
 ```
 
-## Replacing Placeholder Images
+## Adding or Updating Member Photos
 
-1. Add your images to `public/images/`
-2. Update the corresponding JSON files with the new paths
-3. For member photos: use 400x400px square images
-4. For company logos: use 200x80px images
-5. For photo grid: use various sizes based on the `size` field
+1. Drop the source photo in `assets/member-photos/<name>.png` (any size)
+2. Reference it in `data/members.json` or `data/mentors.json` as `/images/members/<name>.png`
+3. Run `./scripts/optimize-member-images.sh` (needs `brew install imagemagick webp`)
+
+The site only renders the generated `public/images/members/optimized/webp/<name>.webp`
+(the JSON path is just used for its `<name>`), so a photo won't appear until step 3 has run.
+Originals stay out of `public/` so they aren't deployed.
 
 ## Scripts
 

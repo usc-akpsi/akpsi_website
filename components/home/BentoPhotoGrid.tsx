@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 // Generate photo data from gallery images
 const galleryImages = Array.from({ length: 27 }, (_, i) => ({
   id: String(i + 1),
-  src: `/images/gallery/img${i + 1}.png`,
+  src: `/images/gallery/img${i + 1}.jpg`,
   caption: `Gallery Image ${i + 1}`,
 }));
 

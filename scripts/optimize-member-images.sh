@@ -13,8 +13,10 @@ BLUE='\033[0;34m'
 NC='\033[0m'
 
 # Configuration
-INPUT_DIR="${1:-public/images/members}"
-OUTPUT_DIR="${INPUT_DIR}/optimized"
+# Sources live outside public/ so the full-size originals aren't deployed;
+# the site only ever serves the generated files in OUTPUT_DIR.
+INPUT_DIR="${1:-assets/member-photos}"
+OUTPUT_DIR="public/images/members/optimized"
 MAX_WIDTH=400
 BLUR_WIDTH=20
 QUALITY=80

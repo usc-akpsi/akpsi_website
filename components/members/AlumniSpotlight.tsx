@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { optimizedMemberPhoto } from "@/lib/utils";
 import members from "@/data/members.json";
 import type { Member } from "@/types";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -22,7 +23,7 @@ export default function AlumniSpotlight() {
             <div key={member.id} className="group text-center">
               <div className="relative w-32 h-32 mx-auto overflow-hidden rounded-full border-2 border-secondary/10 transition-all duration-300 group-hover:border-accent/50">
                 <Image
-                  src={member.photo}
+                  src={optimizedMemberPhoto(member.photo)}
                   alt={member.name}
                   fill
                   className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500"

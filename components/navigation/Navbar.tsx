@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { APPLICATION_FORM_URL } from "@/lib/site";
 
 const navLinks = [
   { href: "/", label: "About Us" },
@@ -110,24 +111,28 @@ export default function Navbar() {
           })}
         </div>
 
-        {/* Interest Form Button */}
-        <a
-          href="https://docs.google.com/forms/d/e/1FAIpQLSdtQL_h0xRDNws5YqujJSCgKdGHK-yTaxwwUZCGC6Ncjyeryg/viewform"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`
-            hidden md:inline-flex items-center justify-center px-5 py-2
-            font-medium text-sm rounded-full
-            transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]
-            ${
-              isScrolled || !hasDarkHero
-                ? "bg-accent text-white hover:bg-accent-dark hover:-translate-y-0.5 hover:shadow-[0_8px_20px_-4px_rgba(37,99,235,0.4)]"
-                : "bg-white text-secondary-light hover:bg-white/90 hover:-translate-y-0.5"
-            }
-          `}
-        >
-          Interest Form
-        </a>
+        {/* Interest Form Button — when hidden, a same-width spacer keeps the nav links in place */}
+        {APPLICATION_FORM_URL ? (
+          <a
+            href={APPLICATION_FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`
+              hidden md:inline-flex items-center justify-center px-5 py-2
+              font-medium text-sm rounded-full
+              transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]
+              ${
+                isScrolled || !hasDarkHero
+                  ? "bg-accent text-white hover:bg-accent-dark hover:-translate-y-0.5 hover:shadow-[0_8px_20px_-4px_rgba(37,99,235,0.4)]"
+                  : "bg-white text-secondary-light hover:bg-white/90 hover:-translate-y-0.5"
+              }
+            `}
+          >
+            Interest Form
+          </a>
+        ) : (
+          <div className="hidden md:block w-32" aria-hidden="true" />
+        )}
 
         {/* Mobile Menu Button */}
         <button
@@ -205,28 +210,30 @@ export default function Navbar() {
               </Link>
             );
           })}
-          <a
-            href="https://docs.google.com/forms/d/e/1FAIpQLSdtQL_h0xRDNws5YqujJSCgKdGHK-yTaxwwUZCGC6Ncjyeryg/viewform"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className={`
-              mt-4 inline-flex items-center justify-center px-6 py-3 bg-accent text-white font-medium rounded-full hover:bg-accent-dark
-              transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]
-              ${
-                isMobileMenuOpen
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-4"
-              }
-            `}
-            style={{
-              transitionDelay: isMobileMenuOpen
-                ? `${navLinks.length * 50 + 100}ms`
-                : "0ms",
-            }}
-          >
-            Interest Form
-          </a>
+          {APPLICATION_FORM_URL && (
+            <a
+              href={APPLICATION_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className={`
+                mt-4 inline-flex items-center justify-center px-6 py-3 bg-accent text-white font-medium rounded-full hover:bg-accent-dark
+                transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]
+                ${
+                  isMobileMenuOpen
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 translate-y-4"
+                }
+              `}
+              style={{
+                transitionDelay: isMobileMenuOpen
+                  ? `${navLinks.length * 50 + 100}ms`
+                  : "0ms",
+              }}
+            >
+              Interest Form
+            </a>
+          )}
         </div>
       </div>
     </header>

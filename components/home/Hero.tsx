@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Button from "@/components/ui/Button";
+import { APPLICATION_FORM_URL } from "@/lib/site";
 import CloudBackground from "@/components/ui/CloudBackground";
 export default function Hero() {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -31,7 +32,7 @@ export default function Hero() {
         {/* Main heading */}
         <h1
           className={`
-            font-display text-[2.75rem] sm:text-[4.5rem] md:text-[6rem] lg:text-[8rem] xl:text-[10rem]
+            font-display text-[clamp(2.5rem,11vw,10rem)]
             tracking-wide text-secondary-light leading-[0.9] mb-8 whitespace-nowrap
             transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] delay-100
             ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}
@@ -60,9 +61,11 @@ export default function Hero() {
             ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
           `}
         >
-          <Button href="https://forms.gle/KdCtcFGN2gywZwRY6" variant="primary" size="lg">
-            Apply for Fall 2026
-          </Button>
+          {APPLICATION_FORM_URL && (
+            <Button href={APPLICATION_FORM_URL} variant="primary" size="lg">
+              Apply for Spring 2027
+            </Button>
+          )}
           <Button href="/careers" variant="outline" size="lg">
             Explore Careers
           </Button>

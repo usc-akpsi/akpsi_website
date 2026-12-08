@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { optimizedMemberPhoto } from "@/lib/utils";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import members from "@/data/members.json";
@@ -89,7 +90,7 @@ function MemberCard({ member }: { member: Member }) {
       {/* Photo */}
       <div className="relative w-20 h-20 shrink-0 overflow-hidden rounded-lg">
         <Image
-          src={member.photo}
+          src={optimizedMemberPhoto(member.photo)}
           alt={member.name}
           fill
           className="object-cover"

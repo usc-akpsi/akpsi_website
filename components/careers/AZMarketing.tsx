@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { optimizedMemberPhoto } from "@/lib/utils";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import mentorsData from "@/data/mentors.json";
@@ -105,7 +106,7 @@ function MentorCard({ mentor }: { mentor: (typeof mentors)[0] }) {
           className="relative shrink-0 rounded-xl overflow-hidden border border-secondary/10 bg-cloud-50 mx-auto md:mx-0 w-32 h-32 md:w-[120px] md:h-auto md:self-stretch"
         >
           <Image
-            src={mentor.picture}
+            src={optimizedMemberPhoto(mentor.picture)}
             alt={mentor.name}
             fill
             className="object-cover"
