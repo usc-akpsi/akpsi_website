@@ -110,9 +110,11 @@ export default function Navbar() {
           })}
         </div>
 
-        {/* Learn More Button */}
-        <Link
-          href="/"
+        {/* Interest Form Button */}
+        <a
+          href="https://docs.google.com/forms/d/e/1FAIpQLSdtQL_h0xRDNws5YqujJSCgKdGHK-yTaxwwUZCGC6Ncjyeryg/viewform"
+          target="_blank"
+          rel="noopener noreferrer"
           className={`
             hidden md:inline-flex items-center justify-center px-5 py-2
             font-medium text-sm rounded-full
@@ -124,8 +126,8 @@ export default function Navbar() {
             }
           `}
         >
-          Learn More
-        </Link>
+          Interest Form
+        </a>
 
         {/* Mobile Menu Button */}
         <button
@@ -203,8 +205,10 @@ export default function Navbar() {
               </Link>
             );
           })}
-          <Link
-            href="/"
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSdtQL_h0xRDNws5YqujJSCgKdGHK-yTaxwwUZCGC6Ncjyeryg/viewform"
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => setIsMobileMenuOpen(false)}
             className={`
               mt-4 inline-flex items-center justify-center px-6 py-3 bg-accent text-white font-medium rounded-full hover:bg-accent-dark
@@ -221,8 +225,8 @@ export default function Navbar() {
                 : "0ms",
             }}
           >
-            Learn More
-          </Link>
+            Interest Form
+          </a>
         </div>
       </div>
     </header>

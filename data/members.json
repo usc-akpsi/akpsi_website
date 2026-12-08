@@ -8,18 +8,7 @@
     "pledgeClass": "Spring 2024",
     "isExec": false,
     "isAlumni": false,
-    "description": "Amelie is a Junior majoring in Biopharmaceutical Sciences. She is interested in healthcare consulting and enjoys hiking, swimming, and being active."
-  },
-  {
-    "id": "2",
-    "name": "Isabella Martinez",
-    "major": "Business Administration",
-    "photo": "/images/members/bella.png",
-    "linkedin": "https://www.linkedin.com/in/isabellaamartinez/",
-    "pledgeClass": "Spring 2024",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Isabella, or Bella, is a Junior majoring in Business Administration and minoring in Legal Studies. She's passionate about the intersection of business and law. When not studying, she loves exploring LA with friends, skiing back in Colorado, and diving into new cultural experiences."
+    "description": "Amelie is a Senior majoring in Biopharmaceutical Sciences. She is interested in healthcare consulting and enjoys hiking, swimming, and being active."
   },
   {
     "id": "3",
@@ -30,7 +19,7 @@
     "pledgeClass": "Fall 2024",
     "isExec": false,
     "isAlumni": false,
-    "description": "Selina is a Junior majoring in Business Administration. She is passionate how innovation thrives as it allows her to craft solutions that enhance human experiences."
+    "description": "Selina is a Senior majoring in Business Administration. She is passionate how innovation thrives as it allows her to craft solutions that enhance human experiences."
   },
   {
     "id": "4",
@@ -42,7 +31,7 @@
     "isExec": true,
     "role": "Co-President",
     "isAlumni": false,
-    "description": "Vanessa is a Junior majoring in Business Administration, with an interest in consulting. Aside from school, she enjoys traveling, engaging in new experiences, going to cafes, and binge watching shows."
+    "description": "Vanessa is a Senior majoring in Business Administration, with an interest in consulting. Aside from school, she enjoys traveling, engaging in new experiences, going to cafes, and binge watching shows."
   },
   {
     "id": "5",
@@ -54,7 +43,7 @@
     "isExec": true,
     "role": "Co-President",
     "isAlumni": false,
-    "description": "Sahil Harjani is a Sophomore studying Economics and Data Science. He's passionate about consulting, social impact, and leveraging data-driven insights to create meaningful, community-centered change."
+    "description": "Sahil Harjani is a Junior studying Economics and Data Science. He's passionate about consulting, social impact, and leveraging data-driven insights to create meaningful, community-centered change."
   },
   {
     "id": "6",
@@ -65,7 +54,7 @@
     "pledgeClass": "Spring 2025",
     "isExec": false,
     "isAlumni": false,
-    "description": "Sunny is a Junior majoring in Business Administration and minoring in AI Applications. She's interested in tech, consulting, and social impact. In her free time, she enjoys soccer and rock climbing."
+    "description": "Sunny is a Senior majoring in Business Administration and minoring in AI Applications. She's interested in tech, consulting, and social impact. In her free time, she enjoys soccer and rock climbing."
   },
   {
     "id": "7",
@@ -76,7 +65,7 @@
     "pledgeClass": "Spring 2025",
     "isExec": false,
     "isAlumni": false,
-    "description": "Jason is majoring in Business Administration and, in his free time, he loves to attend festivals and explore new music, hang out with friends and family, and unwind by spending time outdoors."
+    "description": "Jason is a senior majoring in Business Administration and, in his free time, he loves to attend festivals and explore new music, hang out with friends and family, and unwind by spending time outdoors."
   },
   {
     "id": "8",
@@ -87,7 +76,7 @@
     "pledgeClass": "Spring 2025",
     "isExec": false,
     "isAlumni": false,
-    "description": "Jadon is a junior majoring in Computational and Applied Mathematics. He is currently pursuing a career in software engineering. In his free time, he enjoys playing volleyball and cooking."
+    "description": "Jadon is a senior majoring in Computational and Applied Mathematics. He is currently pursuing a career in software engineering. In his free time, he enjoys playing volleyball and cooking."
   },
   {
     "id": "9",
@@ -98,7 +87,7 @@
     "pledgeClass": "Spring 2025",
     "isExec": false,
     "isAlumni": false,
-    "description": "Myke is a junior majoring in Computer Science and Business Administration. He is currently pursuing a career in tech. In his free time, he enjoys playing golf, basketball, and poker."
+    "description": "Myke is a senior majoring in Computer Science and Business Administration. He is currently pursuing a career in tech. In his free time, he enjoys playing golf, basketball, and poker."
   },
   {
     "id": "10",
@@ -109,238 +98,7 @@
     "pledgeClass": "Spring 2025",
     "isExec": false,
     "isAlumni": false,
-    "description": "Kelvin is a junior majoring in Business Administration. He is currently pursuing a career in consulting & finance. In his free time, he enjoys golf, volleyball, films, and cafes."
-  },
-  {
-    "id": "11",
-    "name": "Charlie Huang",
-    "major": "Business Administration",
-    "photo": "/images/members/charlie.png",
-    "linkedin": "http://linkedin.com/in/charleshuang2004",
-    "pledgeClass": "Fall 2022",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Charlie is a Senior majoring in Business Administration with an emphasis on finance. He is pursuing a career in investment banking and enjoys playing basketball, tennis, golf, snowboarding, cooking, and going to the beach in his free time."
-  },
-  {
-    "id": "12",
-    "name": "Anya Yang",
-    "major": "Business Administration & Artificial Intelligence Applications",
-    "photo": "/images/members/anya.png",
-    "linkedin": "https://www.linkedin.com/in/anyayang",
-    "pledgeClass": "Fall 2022",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Anya is a Senior majoring in Business Administration and AI Applications. In her free time, she enjoys collecting blind boxes, trying new restaurants, and solving crossword puzzles. Her dream is to one day be on Family Feud."
-  },
-  {
-    "id": "13",
-    "name": "Elena Mao",
-    "major": "Business Administration & Accounting",
-    "photo": "/images/members/elena.png",
-    "linkedin": "https://www.linkedin.com/in/elenamao",
-    "pledgeClass": "Fall 2022",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Elena is a Senior double majoring in Business Administration and Accounting. She enjoys baking, thrifting, and road trips, and is passionate about exploring different artistic pursuits."
-  },
-  {
-    "id": "14",
-    "name": "Julia Purwadi",
-    "major": "Business Administration & Media Economics and Entrepreneurship",
-    "photo": "/images/members/julia.png",
-    "linkedin": "https://www.linkedin.com/in/juliapurwadi/",
-    "pledgeClass": "Spring 2023",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Julia is a Senior majoring in Business Administration with a focus on marketing. She has been a dedicated member of Alpha Kappa Psi since her freshman year. She enjoys traveling, snowboarding, attending music festivals, and spending time with her AZ brothers."
-  },
-  {
-    "id": "15",
-    "name": "Anson Chu",
-    "major": "Political Economy",
-    "photo": "/images/members/anson.png",
-    "linkedin": "https://www.linkedin.com/in/ansonsch/",
-    "pledgeClass": "Spring 2023",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Anson is a Senior majoring in Political Economy and minoring in Applied Analytics, LawTech, and AI Applications. He enjoys playing volleyball, watching trending shows, and discovering new music in his free time."
-  },
-  {
-    "id": "16",
-    "name": "Yuna Jang",
-    "major": "B.F.A Design",
-    "photo": "/images/members/yuna.png",
-    "linkedin": "https://www.linkedin.com/in/yunajang/",
-    "pledgeClass": "Spring 2023",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Yuna is a Senior majoring in B.F.A Design and minoring in Web Development. She is passionate about UI/UX design, with experience in graphic design, 3D modeling, and digital platforms. Yuna is focused on creating impactful visual branding and user experiences."
-  },
-  {
-    "id": "17",
-    "name": "Austin Lin",
-    "major": "Economics & Data Science",
-    "photo": "/images/members/austin.png",
-    "linkedin": "https://www.linkedin.com/in/austin-lin0405/",
-    "pledgeClass": "Spring 2023",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Austin is a Senior majoring in Economics and Data Science, with a master's in Applied Data Science. He is interested in machine learning and AI in finance. In his free time, he enjoys music (singing, producing, DJing), basketball, and exploring LA's restaurants."
-  },
-  {
-    "id": "18",
-    "name": "Lilian Nguyen",
-    "major": "Business Administration",
-    "photo": "/images/members/lilian.png",
-    "linkedin": "http://linkedin.com/in/lilian-t-nguyen",
-    "pledgeClass": "Spring 2023",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Lilian is a Senior majoring in Business Administration with a minor in Public Relations. She enjoys exploring corporate communications and influencer marketing, and in her free time, she enjoys visiting cafes, playing New York Times games, and watching YouTube."
-  },
-  {
-    "id": "19",
-    "name": "Lorena Liu",
-    "major": "Business Administration",
-    "photo": "/images/members/lorena.png",
-    "linkedin": "http://www.linkedin.com/in/lorenaliu04",
-    "pledgeClass": "Spring 2023",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Lorena is a Senior majoring in Business Administration with a minor in Data Science. She enjoys movies, jazz dancing, badminton, and extreme sports for stress relief."
-  },
-  {
-    "id": "20",
-    "name": "Jacob Granados",
-    "major": "Business Administration",
-    "photo": "/images/members/jacob.png",
-    "linkedin": "https://www.linkedin.com/in/jacobgranados/",
-    "pledgeClass": "Fall 2023",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Jacob is a Senior majoring in Business Administration with a keen interest in investment banking. He is passionate about financial markets and enjoys staying up-to-date with the latest industry trends. In his free time, he loves playing soccer and exploring opportunities to grow both personally and professionally."
-  },
-  {
-    "id": "21",
-    "name": "Aaditya Surya",
-    "major": "Computer Science and Business Administration",
-    "photo": "/images/members/aaditya.png",
-    "linkedin": "https://www.linkedin.com/in/aadityasurya/",
-    "pledgeClass": "Fall 2023",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Aaditya is a Senior majoring in Computer Science and Business Administration. He enjoys developing innovative tech solutions and collaborating on projects that address real-world challenges."
-  },
-  {
-    "id": "22",
-    "name": "Julie Wan",
-    "major": "Business Administration",
-    "photo": "/images/members/julie.png",
-    "linkedin": "https://www.linkedin.com/in/julie-wan-usc/",
-    "pledgeClass": "Fall 2023",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Julie is a Senior majoring in Business Administration and minoring in Digital Studies. She is interested in marketing and the beauty industry."
-  },
-  {
-    "id": "23",
-    "name": "Ella Kang",
-    "major": "Business Administration",
-    "photo": "/images/members/ella.png",
-    "linkedin": "https://www.linkedin.com/in/ella-kang/",
-    "pledgeClass": "Fall 2023",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Ella is a Junior majoring in Business Administration from Redondo Beach. She is involved in Trojan Investing Society and she is looking for stim :)"
-  },
-  {
-    "id": "24",
-    "name": "Fiona Ko",
-    "major": "Business Administration & Human Biology",
-    "photo": "/images/members/fiona.png",
-    "linkedin": "https://www.linkedin.com/in/fionako923",
-    "pledgeClass": "Fall 2023",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Fiona is a Senior double majoring in Business Administration and Human Biology. She is passionate about finance, biology, fashion, and art history, and enjoys exploring these fields during her free time."
-  },
-  {
-    "id": "25",
-    "name": "Brandon Chung",
-    "major": "Business Administration",
-    "photo": "/images/members/brandon.png",
-    "linkedin": "http://www.linkedin.com/in/-brandon-chung-",
-    "pledgeClass": "Fall 2023",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Brandon is a Senior majoring in Business Administration. He is passionate about finance and enjoys playing basketball and poker in his free time."
-  },
-  {
-    "id": "26",
-    "name": "Justin Xiang",
-    "major": "Business Administration",
-    "photo": "/images/members/justin.png",
-    "linkedin": "https://www.linkedin.com/in/justin-xiang12/",
-    "pledgeClass": "Fall 2023",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Justin is a Senior majoring in Business Administration. He is from New Zealand and enjoys snowboarding in his spare time. Justin joined Alpha Kappa Psi in his sophomore year and is interested in Investment Banking."
-  },
-  {
-    "id": "27",
-    "name": "Eddie Wang",
-    "major": "Business Administration",
-    "photo": "/images/members/eddie.png",
-    "linkedin": "https://www.linkedin.com/in/edwardwngg",
-    "pledgeClass": "Fall 2023",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Eddie is a Senior majoring in Business Administration. He is interested in a career in consulting and enjoys spending his free time outdoors, playing pickleball, and hiking."
-  },
-  {
-    "id": "28",
-    "name": "Jocelyn Tang",
-    "major": "Business Administration",
-    "photo": "/images/members/jocelyn.png",
-    "linkedin": "https://www.linkedin.com/in/jocelyntang45",
-    "pledgeClass": "Fall 2023",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Jocelyn is a Senior majoring in Business Administration with an emphasis in finance. She has been an active member of Alpha Kappa Psi since her sophomore year and enjoys traveling, kickboxing, and watching F1 in her free time."
-  },
-  {
-    "id": "29",
-    "name": "Walker Blackwell",
-    "major": "Business Administration and Theatre",
-    "photo": "/images/members/walker.png",
-    "linkedin": "https://www.linkedin.com/in/walker-blackwell/",
-    "pledgeClass": "Fall 2023",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Walker is a Junior majoring in Business Administration and Theatre. He is passionate about investment banking, acting, and public speaking. He co-founded the Prison Mathematics Project, combining his interests to create meaningful impact."
-  },
-  {
-    "id": "30",
-    "name": "Aidan Han",
-    "major": "Music Industry",
-    "photo": "/images/members/aidan.png",
-    "linkedin": "https://www.linkedin.com/in/aidanhan123",
-    "pledgeClass": "Fall 2023",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Aidan is a Senior majoring in Music Industry. He has produced Billboard hits for artists like Polo G and enjoys playing billiards, exploring the city, and DJing in his free time."
-  },
-  {
-    "id": "31",
-    "name": "Esther Ji",
-    "major": "Business Administration",
-    "photo": "/images/members/esther.png",
-    "linkedin": "https://www.linkedin.com/in/estherxrji/",
-    "pledgeClass": "Fall 2023",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Esther is a Senior majoring in Business Administration with a minor in Health Innovation. She is pursuing a career in healthcare strategy and enjoys trying new restaurants, film photography, and gymnastics."
+    "description": "Kelvin is a senior majoring in Business Administration. He is currently pursuing a career in consulting & finance. In his free time, he enjoys golf, volleyball, films, and cafes."
   },
   {
     "id": "32",
@@ -351,18 +109,7 @@
     "pledgeClass": "Spring 2024",
     "isExec": false,
     "isAlumni": false,
-    "description": "Jason is a Junior majoring in Economics with a minor in Musical Studies. He enjoys practicing piano and guitar, hiking, reading, and attending concerts."
-  },
-  {
-    "id": "33",
-    "name": "Nayeon Koo",
-    "major": "Sociology & Data Science",
-    "photo": "/images/members/nayeon.png",
-    "linkedin": "www.linkedin.com/in/Nayeon-Koo",
-    "pledgeClass": "Spring 2024",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Nayeon is a Senior double majoring in Sociology and Data Science. She spends her free time building model kits, going on road trips, and hiking with friends. Nayeon is always on the lookout for new places to explore and enjoys the challenge of discovering remote hiking trails."
+    "description": "Jason is a Senior majoring in Economics with a minor in Musical Studies. He enjoys practicing piano and guitar, hiking, reading, and attending concerts."
   },
   {
     "id": "34",
@@ -373,7 +120,7 @@
     "pledgeClass": "Spring 2024",
     "isExec": false,
     "isAlumni": false,
-    "description": "Claire is a Junior majoring in Applied Mathematics. She is passionate about the intersection of business and quantitative problem-solving and enjoys exploring new cafes, nail art, and spending quality time with family and friends."
+    "description": "Claire is a Senior majoring in Applied Mathematics. She is passionate about the intersection of business and quantitative problem-solving and enjoys exploring new cafes, nail art, and spending quality time with family and friends."
   },
   {
     "id": "35",
@@ -384,18 +131,7 @@
     "pledgeClass": "Spring 2024",
     "isExec": false,
     "isAlumni": false,
-    "description": "Gloria is a Junior majoring in Business Administration with interests in marketing and design. She enjoys film, photography, visiting art museums, and spending time with family and friends."
-  },
-  {
-    "id": "36",
-    "name": "Evan Zhang",
-    "major": "Business Administration",
-    "photo": "/images/members/evan.png",
-    "linkedin": "https://www.linkedin.com/in/evanzhang7",
-    "pledgeClass": "Spring 2024",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Evan is a Senior majoring in Business Administration with a minor in AI Applications. He is passionate about product management and enjoys hiking, traveling, and discovering new cafes."
+    "description": "Gloria is a Senior majoring in Business Administration with interests in marketing and design. She enjoys film, photography, visiting art museums, and spending time with family and friends."
   },
   {
     "id": "37",
@@ -406,7 +142,7 @@
     "pledgeClass": "Spring 2024",
     "isExec": false,
     "isAlumni": false,
-    "description": "Daniel is a Junior majoring in Artificial Intelligence for Business with a minor in Philosophy. He enjoys technology and business for social impact, along with gardening, camping, and cooking."
+    "description": "Daniel is a Senior majoring in Artificial Intelligence for Business with a minor in Philosophy. He enjoys technology and business for social impact, along with gardening, camping, and cooking."
   },
   {
     "id": "38",
@@ -417,7 +153,7 @@
     "pledgeClass": "Spring 2024",
     "isExec": false,
     "isAlumni": false,
-    "description": "Shania is a Junior double-majoring in Business Administration and Accounting. She loves to bake and play water polo in her free time."
+    "description": "Shania is a Senior double-majoring in Business Administration and Accounting. She loves to bake and play water polo in her free time."
   },
   {
     "id": "39",
@@ -428,7 +164,7 @@
     "pledgeClass": "Spring 2024",
     "isExec": false,
     "isAlumni": false,
-    "description": "Chris is a Junior majoring in Business Administration. He loves playing volleyball, exploring new places, and going to raves. In his free time, he stays active by joining friends for weekend adventures, whether it's discovering new cafes or hiking nearby trails."
+    "description": "Chris is a Senior majoring in Business Administration. He loves playing volleyball, exploring new places, and going to raves. In his free time, he stays active by joining friends for weekend adventures, whether it's discovering new cafes or hiking nearby trails."
   },
   {
     "id": "40",
@@ -439,7 +175,7 @@
     "pledgeClass": "Spring 2024",
     "isExec": false,
     "isAlumni": false,
-    "description": "Jason is a Junior majoring in Physics and Computer Science. After crossing last semester, he has been eager to apply his new skills in various areas. He enjoys thrifting, singing, watching TV shows, and experimenting with different activities to stay creative."
+    "description": "Jason is a Senior majoring in Physics and Computer Science. After crossing last semester, he has been eager to apply his new skills in various areas. He enjoys thrifting, singing, watching TV shows, and experimenting with different activities to stay creative."
   },
   {
     "id": "41",
@@ -450,7 +186,7 @@
     "pledgeClass": "Spring 2024",
     "isExec": false,
     "isAlumni": false,
-    "description": "Leena is a Junior majoring in Business Administration with a minor in Artificial Intelligence Applications. She hails from Dallas, TX, and loves listening to jazz and RnB, reading webtoons, and cooking for friends and family. A fun fact about Leena is that she has a dorm cat named Soju, who keeps her company."
+    "description": "Leena is a Senior majoring in Business Administration with a minor in Artificial Intelligence Applications. She hails from Dallas, TX, and loves listening to jazz and RnB, reading webtoons, and cooking for friends and family. A fun fact about Leena is that she has a dorm cat named Soju, who keeps her company."
   },
   {
     "id": "42",
@@ -461,7 +197,7 @@
     "pledgeClass": "Fall 2024",
     "isExec": false,
     "isAlumni": false,
-    "description": "Leia is a Junior majoring in Economics and minoring in AI Applications. She is passionate about innovation and the intersection of business, tech, and design."
+    "description": "Leia is a Senior majoring in Economics and minoring in AI Applications. She is passionate about innovation and the intersection of business, tech, and design."
   },
   {
     "id": "43",
@@ -472,7 +208,7 @@
     "pledgeClass": "Fall 2024",
     "isExec": false,
     "isAlumni": false,
-    "description": "Bea is a Sophomore majoring in Business Administration. She was born and raised in the Philippines and enjoys painting, photography and playing badminton in her free time."
+    "description": "Bea is a Junior majoring in Business Administration. She was born and raised in the Philippines and enjoys painting, photography and playing badminton in her free time."
   },
   {
     "id": "44",
@@ -483,7 +219,7 @@
     "pledgeClass": "Fall 2024",
     "isExec": false,
     "isAlumni": false,
-    "description": "Josh is a Junior studying accounting and finance. He is originally from Irvine, California and enjoys playing basketball, going to the beach, and exploring new musical artists."
+    "description": "Josh is a Senior studying accounting and finance. He is originally from Irvine, California and enjoys playing basketball, going to the beach, and exploring new musical artists."
   },
   {
     "id": "45",
@@ -494,7 +230,7 @@
     "pledgeClass": "Fall 2024",
     "isExec": false,
     "isAlumni": false,
-    "description": "Beomsoo is a Junior majoring in Business Administration with a strong interest in consulting, particularly at the intersection of technology and AI. Outside academics, he enjoys snowboarding, exploring new restaurants, and traveling."
+    "description": "Beomsoo is a Senior majoring in Business Administration with a strong interest in consulting, particularly at the intersection of technology and AI. Outside academics, he enjoys snowboarding, exploring new restaurants, and traveling."
   },
   {
     "id": "46",
@@ -505,7 +241,7 @@
     "pledgeClass": "Fall 2024",
     "isExec": false,
     "isAlumni": false,
-    "description": "Andy is a Sophomore majoring in mathematics/economics. Professionally, he is interested in pursuing a career in investment banking. He enjoys attending sports games, trying out new restaurants, and thrifting in his free time."
+    "description": "Andy is a Junior majoring in mathematics/economics. Professionally, he is interested in pursuing a career in investment banking. He enjoys attending sports games, trying out new restaurants, and thrifting in his free time."
   },
   {
     "id": "47",
@@ -516,7 +252,7 @@
     "pledgeClass": "Fall 2024",
     "isExec": false,
     "isAlumni": false,
-    "description": "Spencer is a Junior majoring in Business Administration. He is interested in the intersection between finance and technology, bouldering, and films."
+    "description": "Spencer is a Senior majoring in Business Administration. He is interested in the intersection between finance and technology, bouldering, and films."
   },
   {
     "id": "48",
@@ -527,7 +263,7 @@
     "pledgeClass": "Fall 2024",
     "isExec": true,
     "isAlumni": false,
-    "description": "Angela is a Junior studying Business Administration. In her free time, she loves trying new cuisines, skiing, and going to the beach with friends.",
+    "description": "Angela is a Senior studying Business Administration. In her free time, she loves trying new cuisines, skiing, and going to the beach with friends.",
     "role": "Co-Vice President of Social Affairs"
   },
   {
@@ -539,7 +275,7 @@
     "pledgeClass": "Fall 2024",
     "isExec": false,
     "isAlumni": false,
-    "description": "Joaquin is a Junior majoring in Business Administration and minoring in Artificial Intelligence Applications. He is passionate about combining his interests in consulting and technology to develop solutions that drive business growth."
+    "description": "Joaquin is a Senior majoring in Business Administration and minoring in Artificial Intelligence Applications. He is passionate about combining his interests in consulting and technology to develop solutions that drive business growth."
   },
   {
     "id": "50",
@@ -550,7 +286,7 @@
     "pledgeClass": "Fall 2024",
     "isExec": false,
     "isAlumni": false,
-    "description": "Jeffery is a Junior majoring in Political Economy with a minor in AI Applications. In his free time, he enjoys outdoor activities such as going to the beach, running, or golfing."
+    "description": "Jeffery is a Senior majoring in Political Economy with a minor in AI Applications. In his free time, he enjoys outdoor activities such as going to the beach, running, or golfing."
   },
   {
     "id": "51",
@@ -561,7 +297,7 @@
     "pledgeClass": "Fall 2024",
     "isExec": false,
     "isAlumni": false,
-    "description": "Lance is a Junior majoring in Business Administration with an interest in consulting. He was born and raised in Chicago and in his free time he likes to play volleyball, golf and poker."
+    "description": "Lance is a Senior majoring in Business Administration with an interest in consulting. He was born and raised in Chicago and in his free time he likes to play volleyball, golf and poker."
   },
   {
     "id": "52",
@@ -572,7 +308,7 @@
     "pledgeClass": "Spring 2025",
     "isExec": false,
     "isAlumni": false,
-    "description": "Ronan is a Sophomore majoring in AI for Business. Passionate about climate change and finance, he enjoys building and creating products that address issues in these fields."
+    "description": "Ronan is a Junior majoring in AI for Business. Passionate about climate change and finance, he enjoys building and creating products that address issues in these fields."
   },
   {
     "id": "53",
@@ -583,7 +319,7 @@
     "pledgeClass": "Spring 2025",
     "isExec": false,
     "isAlumni": false,
-    "description": "Hannah is a Sophomore majoring in Business Administration with a minor in Applied Analytics with an interest in finance. From Michigan, she enjoys playing tennis, pilates, and hanging with friends."
+    "description": "Hannah is a Junior majoring in Business Administration with a minor in Applied Analytics with an interest in finance. From Michigan, she enjoys playing tennis, pilates, and hanging with friends."
   },
   {
     "id": "54",
@@ -594,7 +330,7 @@
     "pledgeClass": "Spring 2025",
     "isExec": false,
     "isAlumni": false,
-    "description": "Charles is a Junior majoring in Business Administration with passions for health, fitness, and investing. He enjoys attending music festivals and playing poker."
+    "description": "Charles is a Senior majoring in Business Administration with passions for health, fitness, and investing. He enjoys attending music festivals and playing poker."
   },
   {
     "id": "55",
@@ -605,7 +341,7 @@
     "pledgeClass": "Spring 2025",
     "isExec": true,
     "isAlumni": false,
-    "description": "Anita is a Junior at USC majoring in Business Administration with minors in Sports Media Industries and Legal Studies. She enjoys tennis, hiking, and spending time with friends and family.",
+    "description": "Anita is a Senior at USC majoring in Business Administration with minors in Sports Media Industries and Legal Studies. She enjoys tennis, hiking, and spending time with friends and family.",
     "role": "Co-Vice President of Social Affairs"
   },
   {
@@ -617,52 +353,8 @@
     "pledgeClass": "Spring 2025",
     "isExec": true,
     "isAlumni": false,
-    "description": "Hannah is a Sophomore majoring in Artificial Intelligence for Business. She enjoys bridging technology and business to make a social impact. She aims to work in product management or consulting.",
+    "description": "Hannah is a Junior majoring in Artificial Intelligence for Business. She enjoys bridging technology and business to make a social impact. She aims to work in product management or consulting.",
     "role": "Co-Vice President of Professional Development"
-  },
-  {
-    "id": "57",
-    "name": "Mia Lee",
-    "major": "Business Administration",
-    "photo": "/images/members/mia.png",
-    "linkedin": "https://www.linkedin.com/in/mialee787",
-    "pledgeClass": "Fall 2025",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Mia is a Freshman majoring in Business Administration with interests in finance and fashion. In her free time, she enjoys photography, arts and crafts, and exploring LA."
-  },
-  {
-    "id": "58",
-    "name": "Dilen Kakar",
-    "major": "Business Administration",
-    "photo": "/images/members/dilen.png",
-    "linkedin": "https://www.linkedin.com/in/dilenkakar",
-    "pledgeClass": "Fall 2025",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Dilen is a freshman majoring in Business Administration with an emphasis in finance. He is pursuing a career in investment banking and enjoys playing tennis, running, hiking, eating sushi, and giving back to the community."
-  },
-  {
-    "id": "59",
-    "name": "Andre Anggala",
-    "major": "Business Administration",
-    "photo": "/images/members/andre.png",
-    "linkedin": "https://www.linkedin.com/in/andre-anggala/",
-    "pledgeClass": "Fall 2025",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Andre is a freshman majoring in Business Administration and pursuing an emphasis in finance. From Manila, he enjoys golf, basketball, poker, and spending time with family and friends."
-  },
-  {
-    "id": "60",
-    "name": "Iren Han",
-    "major": "Business Administration",
-    "photo": "/images/members/iren.png",
-    "linkedin": "https://www.linkedin.com/in/irenhan/",
-    "pledgeClass": "Fall 2025",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Iren is a sophomore majoring in Business Administration. She is currently pursuing a career in consulting. In her free time, she enjoys side questing with friends and running spontaneous plots."
   },
   {
     "id": "61",
@@ -673,19 +365,8 @@
     "pledgeClass": "Fall 2025",
     "isExec": true,
     "isAlumni": false,
-    "description": "Jenny is a Sophomore majoring in Film and Television Production with a marketing minor. She enjoys traveling, skiing, playing field hockey, badminton, going to the beach.",
+    "description": "Jenny is a Junior majoring in Film and Television Production with a marketing minor. She enjoys traveling, skiing, playing field hockey, badminton, going to the beach.",
     "role": "Master of Rituals"
-  },
-  {
-    "id": "62",
-    "name": "Pavan Nandhakumar",
-    "major": "Economics and Data Science",
-    "photo": "/images/members/pavan.png",
-    "linkedin": "https://www.linkedin.com/in/pavannandhakumar",
-    "pledgeClass": "Fall 2025",
-    "isExec": false,
-    "isAlumni": false,
-    "description": "Pavan is a Sophomore majoring in Economics & Data Science and minoring in AI Applications. He's passionate about tech and consulting. In his free time, he enjoys playing basketball, going on drives, and going to the beach."
   },
   {
     "id": "63",
@@ -696,7 +377,86 @@
     "pledgeClass": "Fall 2025",
     "isExec": true,
     "isAlumni": false,
-    "description": "Puffo is a Sophomore majoring in Biochemistry with a minor in Business Finance. In her free time, she enjoys traveling, exploring new restaurants, playing squash, and karaoke nights with friends.",
+    "description": "Puffo is a Junior majoring in Biochemistry with a minor in Business Finance. In her free time, she enjoys traveling, exploring new restaurants, playing squash, and karaoke nights with friends.",
+    "role": "Co-Vice President of Public Relations"
+  },
+  {
+    "id": "57",
+    "name": "Mia Lee",
+    "major": "Business Administration",
+    "photo": "/images/members/mia.png",
+    "linkedin": "https://www.linkedin.com/in/mialee787",
+    "pledgeClass": "Fall 2025",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Mia is a Sophomore majoring in Business Administration with interests in finance and fashion. In her free time, she enjoys photography, arts and crafts, and exploring LA."
+  },
+  {
+    "id": "58",
+    "name": "Dilen Kakar",
+    "major": "Business Administration",
+    "photo": "/images/members/dilen.png",
+    "linkedin": "https://www.linkedin.com/in/dilenkakar",
+    "pledgeClass": "Fall 2025",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Dilen is a sophomore majoring in Business Administration with an emphasis in finance. He is pursuing a career in investment banking and enjoys playing tennis, running, hiking, eating sushi, and giving back to the community."
+  },
+  {
+    "id": "59",
+    "name": "Andre Anggala",
+    "major": "Business Administration",
+    "photo": "/images/members/andre.png",
+    "linkedin": "https://www.linkedin.com/in/andre-anggala/",
+    "pledgeClass": "Fall 2025",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Andre is a sophomore majoring in Business Administration and pursuing an emphasis in finance. From Manila, he enjoys golf, basketball, poker, and spending time with family and friends."
+  },
+  {
+    "id": "60",
+    "name": "Iren Han",
+    "major": "Business Administration",
+    "photo": "/images/members/iren.png",
+    "linkedin": "https://www.linkedin.com/in/irenhan/",
+    "pledgeClass": "Fall 2025",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Iren is a junior majoring in Business Administration. She is currently pursuing a career in consulting. In her free time, she enjoys side questing with friends and running spontaneous plots."
+  },
+  {
+    "id": "68",
+    "name": "Rohan Krishnan",
+    "major": "Physics and Computer Science",
+    "photo": "/images/members/rohan.png",
+    "linkedin": "https://www.linkedin.com/in/rohan-krishnan-436076209/",
+    "pledgeClass": "Fall 2025",
+    "isExec": true,
+    "isAlumni": false,
+    "description": "Rohan is a Junior majoring in Physics and Computer Science. He is currently pursuing a career in machine learning, and in his free time he enjoys lifting, hiking and thrifting.",
+    "role": "Vice President of Administration"
+  },
+  {
+    "id": "62",
+    "name": "Pavan Nandhakumar",
+    "major": "Economics and Data Science",
+    "photo": "/images/members/pavan.png",
+    "linkedin": "https://www.linkedin.com/in/pavannandhakumar",
+    "pledgeClass": "Fall 2025",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Pavan is a Junior majoring in Economics & Data Science and minoring in AI Applications. He's passionate about tech and consulting. In his free time, he enjoys playing basketball, going on drives, and going to the beach."
+  },
+  {
+    "id": "69",
+    "name": "Winnie Gandawidjaja",
+    "major": "Business Administration",
+    "photo": "/images/members/winnie.png",
+    "linkedin": "https://www.linkedin.com/in/winniegandawidjaja",
+    "pledgeClass": "Fall 2025",
+    "isExec": true,
+    "isAlumni": false,
+    "description": "Winnie is a junior majoring in Business Administration. She is currently pursuing a career in marketing and entrepreneurship. In her free time, she enjoys trying new restaurants, spending time with friends and family, and traveling.",
     "role": "Co-Vice President of Public Relations"
   },
   {
@@ -708,7 +468,7 @@
     "pledgeClass": "Fall 2025",
     "isExec": false,
     "isAlumni": false,
-    "description": "Ryan is a Freshman majoring in Accounting. He is pursuing a career in investment banking. He likes to be active, read, and be in nature."
+    "description": "Ryan is a Sophomore majoring in Accounting. He is pursuing a career in investment banking. He likes to be active, read, and be in nature."
   },
   {
     "id": "65",
@@ -719,7 +479,7 @@
     "pledgeClass": "Fall 2025",
     "isExec": false,
     "isAlumni": false,
-    "description": "Joey is a freshman majoring in Business Administration. He is interested in pursuing a career in finance and enjoys playing basketball, golf, volleyball, and lifting."
+    "description": "Joey is a sophomore majoring in Business Administration. He is interested in pursuing a career in finance and enjoys playing basketball, golf, volleyball, and lifting."
   },
   {
     "id": "66",
@@ -730,7 +490,7 @@
     "pledgeClass": "Fall 2025",
     "isExec": false,
     "isAlumni": false,
-    "description": "Tommy is a sophomore majoring in Computer Science and Business Administration. He's interested in technology and consulting with a long-term interest in venture capital. He enjoys watching soccer, staying active, and learning new languages."
+    "description": "Tommy is a junior majoring in Computer Science and Business Administration. He's interested in technology and consulting with a long-term interest in venture capital. He enjoys watching soccer, staying active, and learning new languages."
   },
   {
     "id": "67",
@@ -741,34 +501,10 @@
     "pledgeClass": "Fall 2025",
     "isExec": false,
     "isAlumni": false,
-    "description": "Rosabel is a Freshman majoring in Cognitive Science, with an emphasis in Computer Science. She is currently pursuing a career in SWE. In her free time, she enjoys baking, pottery, and trying new cosmetics."
+    "description": "Rosabel is a Sophomore majoring in Cognitive Science, with an emphasis in Computer Science. She is currently pursuing a career in SWE. In her free time, she enjoys baking, pottery, and trying new cosmetics."
   },
   {
-    "id": "68",
-    "name": "Rohan Krishnan",
-    "major": "Physics and Computer Science",
-    "photo": "/images/members/rohan.png",
-    "linkedin": "https://www.linkedin.com/in/rohan-krishnan-436076209/",
-    "pledgeClass": "Fall 2025",
-    "isExec": true,
-    "isAlumni": false,
-    "description": "Rohan is a Sophomore majoring in Physics and Computer Science. He is currently pursuing a career in machine learning, and in his free time he enjoys lifting, hiking and thrifting.",
-    "role": "Vice President of Administration"
-  },
-  {
-    "id": "69",
-    "name": "Winnie Gandawidjaja",
-    "major": "Business Administration",
-    "photo": "/images/members/winnie.png",
-    "linkedin": "https://www.linkedin.com/in/winniegandawidjaja",
-    "pledgeClass": "Fall 2025",
-    "isExec": true,
-    "isAlumni": false,
-    "description": "Winnie is a sophomore majoring in Business Administration. She is currently pursuing a career in marketing and entrepreneurship. In her free time, she enjoys trying new restaurants, spending time with friends and family, and traveling.",
-    "role": "Co-Vice President of Public Relations"
-  },
-  {
-    "id": "70",
+    "id": "88",
     "name": "Kara McKittrick",
     "major": "Business Administration",
     "photo": "/images/members/kara.png",
@@ -776,11 +512,11 @@
     "pledgeClass": "Spring 2025",
     "isExec": true,
     "isAlumni": false,
-    "description": "Kara is a Junior majoring in Business Administration with minors in AI Applications and Health Administration. She is interested in pursuing a career in finance or consulting.",
+    "description": "Kara is a Junior majoring in Business Administration with minors in AI Applications and Health Administration. She is interested in pursuing a career in finance or consulting. In her free time, she enjoys going to new cafes and doing pilates.",
     "role": "Secretary"
   },
   {
-    "id": "71",
+    "id": "89",
     "name": "Mandy Guo",
     "major": "Business Administration and Narrative Studies",
     "photo": "/images/members/mandy.png",
@@ -790,5 +526,203 @@
     "isAlumni": false,
     "description": "Mandy is a Junior majoring in Business Administration and Narrative Studies, with a minor in AI Applications. She is passionate about finance, literature, and art, and enjoys exploring these fields during her free time.",
     "role": "Co-Vice President of Professional Development"
+  },
+  {
+    "id": "70",
+    "name": "Sunny Yu",
+    "major": "Artificial Intelligence for Business",
+    "photo": "/images/members/sunnyyu.png",
+    "linkedin": "https://www.linkedin.com/in/sunny-yu888/",
+    "pledgeClass": "Spring 2026",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Sunny is a junior studying AI for Business, interested in tech startups, product management, and AI innovation. In her free time, she enjoys traveling, Pilates, matcha runs, and creative projects."
+  },
+  {
+    "id": "71",
+    "name": "Cherish Kumala",
+    "major": "Biochemistry",
+    "photo": "/images/members/cherish.png",
+    "linkedin": "https://www.linkedin.com/in/cherish-kumala-680333268/",
+    "pledgeClass": "Spring 2026",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Cherish is a junior majoring in Biochemistry. She is interested in pursuing a career in biotechnology, research and development, medical science liaison roles or healthcare consulting. In her free time, she enjoys trying new restaurants, spending time with friends and family, and traveling."
+  },
+  {
+    "id": "72",
+    "name": "Harrison Chua",
+    "major": "Public Relations and Advertising",
+    "photo": "/images/members/harrison.png",
+    "linkedin": "www.linkedin.com/in/harrison-chua",
+    "pledgeClass": "Spring 2026",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Harrison is a USC student studying Public Relations and Advertising with a minor in Business Administration. He is interested in digital marketing, music, film, and storytelling. In his free time, he enjoys volleyball, filmmaking, and guitar."
+  },
+  {
+    "id": "73",
+    "name": "Zachary Song",
+    "major": "Public Relations and Advertising",
+    "photo": "/images/members/zach.png",
+    "linkedin": "www.linkedin.com/in/zacharydsong",
+    "pledgeClass": "Spring 2026",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Zach is a senior studying PR & Advertising and Business. He loves posting content on his Instagram foodie account, @zach.foodie. In his free time, he enjoys playing tennis and baking French desserts."
+  },
+  {
+    "id": "74",
+    "name": "Wilson Lee",
+    "major": "Human Biology",
+    "photo": "/images/members/wilson.png",
+    "linkedin": "www.linkedin.com/in/wilsonleemw",
+    "pledgeClass": "Spring 2026",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Wilson is a junior majoring in Human Biology. In his free time, he enjoys playing golf and volleyball, along with spontaneous side quests."
+  },
+  {
+    "id": "75",
+    "name": "Caleb Park",
+    "major": "Cognitive Science",
+    "photo": "/images/members/caleb.png",
+    "linkedin": "www.linkedin.com/in/calebsp07",
+    "pledgeClass": "Spring 2026",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Caleb is a sophomore majoring in Cognitive Science and minoring in User Experience. He is pursuing a career in Product Management, and he enjoys content creation, fashion, and rock climbing."
+  },
+  {
+    "id": "76",
+    "name": "Alex Chen",
+    "major": "Business Administration",
+    "photo": "/images/members/alex.png",
+    "linkedin": "www.linkedin.com/in/alexchhn",
+    "pledgeClass": "Spring 2026",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Alex is a Sophomore majoring in Business Administration with a minor in AI Applications. He is passionate about finance and enjoys spending time outdoors."
+  },
+  {
+    "id": "77",
+    "name": "Rohan Patel",
+    "major": "Artificial Intelligence for Business",
+    "photo": "/images/members/rohanp.png",
+    "linkedin": "www.linkedin.com/in/rohanp1",
+    "pledgeClass": "Spring 2026",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Rohan is a sophomore studying Artificial Intelligence for Business at Marshall and Viterbi. Raised in Paris, he's pursuing tech investment banking. He plays guitar in a band, hikes, and shoots street photography. He also enjoys basketball, skiing, and tennis."
+  },
+  {
+    "id": "78",
+    "name": "Lukas Newman",
+    "major": "Economics",
+    "photo": "/images/members/lukas.png",
+    "linkedin": "https://www.linkedin.com/in/lukas-newman",
+    "pledgeClass": "Spring 2026",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Lukas is a junior majoring in Economics. He is currently pursuing a career in investment banking. In his free time, he enjoys working out, hiking, and watching football and basketball."
+  },
+  {
+    "id": "79",
+    "name": "Emerald Lee",
+    "major": "Business Administration & Pre-Medicine",
+    "photo": "/images/members/emerald.png",
+    "linkedin": "https://www.linkedin.com/in/emerald-lee-5176553a7/",
+    "pledgeClass": "Spring 2026",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Emerald is a sophomore studying Business Administration and Pre-medicine. She is currently pursuing a career in medicine. In her free time, she enjoys going to the beach, traveling, rock climbing, and visiting new cafes."
+  },
+  {
+    "id": "80",
+    "name": "Vivian Le",
+    "major": "Business Administration",
+    "photo": "/images/members/vivian.png",
+    "linkedin": "www.linkedin.com/in/vivian-le-384353303/",
+    "pledgeClass": "Spring 2026",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Vivian is a senior majoring in Business Administration with an emphasis in Marketing. Her interests include all things beauty, music, entertainment, and traveling related. In her free time, she enjoys new experiences, shopping, eating out, volleyball, gaming, and spending time with friends."
+  },
+  {
+    "id": "81",
+    "name": "Ella Yoo",
+    "major": "Business Administration",
+    "photo": "/images/members/ellay.png",
+    "linkedin": "www.linkedin.com/in/ellayoo7",
+    "pledgeClass": "Spring 2026",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Ella is a sophomore majoring in Business Administration. She is interested in consulting and finance, and enjoys traveling, baking, and dancing in her free time."
+  },
+  {
+    "id": "82",
+    "name": "Eric Sung",
+    "major": "Economics and Data Science",
+    "photo": "/images/members/eric.png",
+    "linkedin": "https://www.linkedin.com/in/jihoon-sung1218",
+    "pledgeClass": "Spring 2026",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Eric is a Sophomore majoring in Economics and Data Science. He is currently pursuing a career in consulting. In his free time, he enjoys swimming and art."
+  },
+  {
+    "id": "83",
+    "name": "Celia Cai",
+    "major": "International Relations: Global Business",
+    "photo": "/images/members/celia.png",
+    "linkedin": "www.linkedin.com/in/cai-celia",
+    "pledgeClass": "Spring 2026",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Celia is a sophomore majoring in International Relations: Global Business, and is on the pre-law track. In her free time, she enjoys arts and crafts and exploring new restaurants."
+  },
+  {
+    "id": "84",
+    "name": "Shrey Lingampalli",
+    "major": "Business Administration",
+    "photo": "/images/members/shrey.png",
+    "linkedin": "linkedin.com/in/shreyanlingampalli",
+    "pledgeClass": "Spring 2026",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Shrey is a sophomore majoring in Business Administration with minors in AI and Applied Analytics. He is currently pursuing a career in investment banking. In his free time, he enjoys playing basketball, lifting, and watching horror movies."
+  },
+  {
+    "id": "85",
+    "name": "Ashley Yoon",
+    "major": "Business Administration",
+    "photo": "/images/members/ashley.png",
+    "linkedin": "www.linkedin.com/in/ashleyyoonn0516",
+    "pledgeClass": "Spring 2026",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Ashley is a sophomore majoring in Business Administration at USC Marshall. She is currently exploring a career in consulting. In her free time, she enjoys playing soccer, skiing, and trying new spots around LA."
+  },
+  {
+    "id": "86",
+    "name": "Rachel Yang",
+    "major": "Physics",
+    "photo": "/images/members/rachely.png",
+    "linkedin": "www.linkedin.com/in/rachel-hu-yang",
+    "pledgeClass": "Spring 2026",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Rachel is a sophomore majoring in Physics and minoring in Music Production. She is currently passionate about pursuing Product Management. Aside from that, she likes making music, playing tennis, skiing & snowboarding, and traveling around the world!"
+  },
+  {
+    "id": "87",
+    "name": "Derrick Kim",
+    "major": "Business Administration",
+    "photo": "/images/members/derrick.png",
+    "linkedin": "https://www.linkedin.com/in/derrick-kim324/",
+    "pledgeClass": "Spring 2026",
+    "isExec": false,
+    "isAlumni": false,
+    "description": "Derrick is a junior majoring in Business Administration. He is currently exploring a career in finance and consulting. In his free time he likes playing golf, poker, and skiing/snowboarding."
   }
 ]
