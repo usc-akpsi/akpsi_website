@@ -1,0 +1,26 @@
+{
+  "heroTagline": "USC's Premier Co-Ed Business Fraternity",
+  "heroSubtitle": "Building future leaders through professional development, lifelong brotherhood, and career excellence since 1922.",
+  "aboutHeading": "USC's premier co-ed business fraternity",
+  "aboutParagraphs": [
+    "Alpha Kappa Psi is USC's premier co-ed business fraternity. Since our founding in 1922, we've built a thriving community of students across 15+ different majors and established an extensive alumni network, paving the way for future leaders.",
+    "At Alpha Kappa Psi, we believe in the power of collective growth. We empower our brothers to excel in their careers, foster lifelong friendships, and advance in every aspect of their lives."
+  ],
+  "stats": [
+    {
+      "value": "100+",
+      "label": "Years of Legacy"
+    },
+    {
+      "value": "15+",
+      "label": "Majors Represented"
+    },
+    {
+      "value": "500+",
+      "label": "Alumni Network"
+    }
+  ],
+  "footerTagline": "USC's premier co-ed business fraternity. Building leaders through brotherhood, mentorship, and professional development.",
+  "contactEmail": "sc.akpsi@gmail.com",
+  "instagramHandle": "uscakpsi"
+}

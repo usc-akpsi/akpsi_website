@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import companies from "@/data/companies.json";
 import type { Company } from "@/types";
 
 // Register plugin
@@ -12,7 +11,6 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const companiesData: Company[] = companies;
 
 // Company logo with GSAP hover
 function CompanyLogo({ company }: { company: Company }) {
@@ -83,7 +81,9 @@ function CompanyLogo({ company }: { company: Company }) {
   );
 }
 
-export default function WhereOurMembersWork() {
+export default function WhereOurMembersWork({
+  companies: companiesData,
+}: Readonly<{ companies: Company[] }>) {
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);

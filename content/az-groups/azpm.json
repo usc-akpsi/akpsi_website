@@ -1,0 +1,29 @@
+{
+  "badge": "AZPM",
+  "title": "Product Management",
+  "track": "Product Management",
+  "tagline": "Learn to build products users love with our comprehensive PM curriculum.",
+  "benefits": [
+    {
+      "title": "Product Management Essentials",
+      "description": "Understand core PM principles and strategies to effectively manage the lifecycle of a product from concept to launch."
+    },
+    {
+      "title": "Market Research & User Insights",
+      "description": "Learn techniques for gathering and analyzing market data and user feedback to make informed product decisions."
+    },
+    {
+      "title": "Product Development & Design",
+      "description": "Gain hands-on experience developing product features, creating wireframes, and designing prototypes."
+    },
+    {
+      "title": "Roadmap & Strategy Planning",
+      "description": "Develop skills in crafting product roadmaps, setting milestones, and preparing strategic plans for market entry."
+    },
+    {
+      "title": "Interview Preparation",
+      "description": "Prepare for PM interviews by mastering common questions, case studies, and interview techniques."
+    }
+  ],
+  "order": 3
+}

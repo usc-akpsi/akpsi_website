@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import Navbar from "@/components/navigation/Navbar";
 import Footer from "@/components/navigation/Footer";
+import { getRecruitment, getSiteSettings } from "@/lib/content";
 
 // Self-hosted (latin subset, from Fontsource) so dev and builds never depend on
 // reaching fonts.googleapis.com — when that fails, next/font silently falls back
@@ -78,6 +79,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const settings = getSiteSettings();
+  const { applicationFormUrl } = getRecruitment();
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -88,10 +91,12 @@ export default function RootLayout({
     description:
       "USC's premier co-ed professional business society focused on career development, mentorship, and brotherhood since 1922.",
     foundingDate: "1922",
-    sameAs: ["https://www.instagram.com/uscakpsi/"],
+    sameAs: settings.instagramHandle
+      ? [`https://www.instagram.com/${settings.instagramHandle}/`]
+      : [],
     contactPoint: {
       "@type": "ContactPoint",
-      email: "sc.akpsi@gmail.com",
+      email: settings.contactEmail,
       contactType: "general",
     },
   };
@@ -105,9 +110,13 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-white text-secondary font-body antialiased">
-        <Navbar />
+        <Navbar applicationFormUrl={applicationFormUrl} />
         <main className="min-h-screen">{children}</main>
-        <Footer />
+        <Footer
+          tagline={settings.footerTagline}
+          contactEmail={settings.contactEmail}
+          instagramHandle={settings.instagramHandle}
+        />
         <Analytics />
       </body>
     </html>

@@ -9,15 +9,10 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const trackMap: { [key: string]: string } = {
-  "Investment Banking": "az13",
-  Consulting: "azc",
-  "Product Management": "azpm",
-  "Computer Science": "azcs",
-  Marketing: "azmarketing",
-};
-
-export default function WhatYouGet() {
+export default function WhatYouGet({
+  intro,
+  tracks,
+}: Readonly<{ intro: string; tracks: { id: string; track: string }[] }>) {
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const descriptionRef = useRef<HTMLParagraphElement>(null);
@@ -87,23 +82,19 @@ export default function WhatYouGet() {
     };
   }, []);
 
-  const handleScrollToSection = (track: string) => {
-    const sectionId = trackMap[track];
-    if (sectionId) {
-      const element = document.getElementById(sectionId);
-      if (element) {
-        const navbarHeight = 80; // h-20 = 5rem
-        const buffer = 32; // visual buffer below navbar
-        const skipPadding = 120; // skip most of the section's top padding
+  const handleScrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (!element) return;
 
-        const elementTop = element.getBoundingClientRect().top + window.scrollY;
+    const navbarHeight = 80; // h-20 = 5rem
+    const buffer = 32; // visual buffer below navbar
+    const skipPadding = 120; // skip most of the section's top padding
+    const elementTop = element.getBoundingClientRect().top + window.scrollY;
 
-        window.scrollTo({
-          top: elementTop - navbarHeight - buffer + skipPadding,
-          behavior: "smooth",
-        });
-      }
-    }
+    window.scrollTo({
+      top: elementTop - navbarHeight - buffer + skipPadding,
+      behavior: "smooth",
+    });
   };
 
   return (
@@ -126,10 +117,7 @@ export default function WhatYouGet() {
           ref={descriptionRef}
           className="text-lg md:text-xl text-secondary-dark/70 leading-relaxed max-w-2xl mx-auto text-center"
         >
-          Every member joins one of the specialized career tracks based on their
-          professional interests. Each track runs for 10 weeks per semester and
-          includes weekly workshops, mock interviews, case practice, and 1-on-1
-          mentorship from members who&apos;ve secured roles at top firms.
+          {intro}
         </p>
 
         {/* Visual elements */}
@@ -137,16 +125,10 @@ export default function WhatYouGet() {
           ref={buttonsRef}
           className="mt-16 flex flex-wrap justify-center gap-4"
         >
-          {[
-            "Investment Banking",
-            "Consulting",
-            "Product Management",
-            "Computer Science",
-            "Marketing",
-          ].map((track) => (
+          {tracks.map(({ id, track }) => (
             <button
-              key={track}
-              onClick={() => handleScrollToSection(track)}
+              key={id}
+              onClick={() => handleScrollToSection(id)}
               className="px-5 py-2.5 bg-white border border-secondary/10 rounded-full text-secondary-dark/70 text-sm font-medium shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] transition-[box-shadow,border-color,color,transform] duration-200 hover:border-accent/20 hover:text-accent hover:shadow-[0_4px_16px_-4px_rgba(37,99,235,0.1)] active:scale-95 cursor-pointer"
             >
               {track}

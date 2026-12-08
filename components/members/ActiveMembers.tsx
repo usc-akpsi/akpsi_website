@@ -1,14 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import members from "@/data/members.json";
 import type { Member } from "@/types";
 import SectionHeader from "@/components/ui/SectionHeader";
 import MemberModal from "./MemberModal";
 import OptimizedMemberCard from "./OptimizedMemberCard";
-
-const membersData: Member[] = members;
-const activeMembers = membersData.filter((member) => !member.isAlumni);
 
 // Function to sort pledge classes (Fall 2022, Spring 2023, Fall 2023, Spring 2024, etc.)
 // Spring comes after Fall of the previous year chronologically
@@ -36,25 +32,30 @@ function sortPledgeClasses(classes: string[]): string[] {
   });
 }
 
-// Group members by pledge class
-const membersByPledgeClass = activeMembers.reduce(
-  (acc, member) => {
-    if (!member.pledgeClass) return acc;
-    if (!acc[member.pledgeClass]) {
-      acc[member.pledgeClass] = [];
-    }
-    acc[member.pledgeClass].push(member);
-    return acc;
-  },
-  {} as Record<string, Member[]>,
-);
+function groupByPledgeClass(activeMembers: Member[]): Record<string, Member[]> {
+  return activeMembers.reduce(
+    (acc, member) => {
+      if (!member.pledgeClass) return acc;
+      if (!acc[member.pledgeClass]) {
+        acc[member.pledgeClass] = [];
+      }
+      acc[member.pledgeClass].push(member);
+      return acc;
+    },
+    {} as Record<string, Member[]>,
+  );
+}
 
-// Get sorted pledge classes
-const sortedPledgeClasses = sortPledgeClasses(
-  Object.keys(membersByPledgeClass),
-);
+export default function ActiveMembers({
+  members,
+}: Readonly<{ members: Member[] }>) {
+  const membersByPledgeClass = groupByPledgeClass(
+    members.filter((member) => !member.isAlumni),
+  );
+  const sortedPledgeClasses = sortPledgeClasses(
+    Object.keys(membersByPledgeClass),
+  );
 
-export default function ActiveMembers() {
   const [selectedMember, setSelectedMember] = useState<Member | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 

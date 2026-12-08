@@ -1,0 +1,29 @@
+{
+  "badge": "AZ Consulting",
+  "title": "Consulting",
+  "track": "Consulting",
+  "tagline": "Build the analytical and problem-solving skills to excel in consulting.",
+  "benefits": [
+    {
+      "title": "Industry Overview",
+      "description": "Learn about consulting as an industry, what the job entails, and the opportunities available."
+    },
+    {
+      "title": "Casing",
+      "description": "Through hands-on workshops, learn the foundations of case interviews: market sizing, frameworks, analysis, and brainstorming."
+    },
+    {
+      "title": "Recruiting Prep",
+      "description": "Get a detailed timeline of what you can do to maximize your chances at success in consulting recruitment."
+    },
+    {
+      "title": "Networking",
+      "description": "Gain a deep network of Alpha Kappa Psi actives and alumni who have landed offers at MBB and Big 4 firms."
+    },
+    {
+      "title": "Interview Preparation",
+      "description": "Receive guidance on how to best prepare for consulting interviews, including mock interviews and feedback."
+    }
+  ],
+  "order": 2
+}

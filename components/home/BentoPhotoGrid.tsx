@@ -2,15 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import type { Photo } from "@/types";
 
-// Generate photo data from gallery images
-const galleryImages = Array.from({ length: 27 }, (_, i) => ({
-  id: String(i + 1),
-  src: `/images/gallery/img${i + 1}.jpg`,
-  caption: `Gallery Image ${i + 1}`,
-}));
-
-export default function BentoPhotoGrid() {
+export default function BentoPhotoGrid({
+  photos: galleryImages,
+}: Readonly<{ photos: Photo[] }>) {
   const sectionRef = useRef<HTMLElement>(null);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -35,6 +31,8 @@ export default function BentoPhotoGrid() {
     return () => observer.disconnect();
   }, []);
 
+  if (galleryImages.length === 0) return null;
+
   return (
     <section
       ref={sectionRef}
@@ -53,7 +51,7 @@ export default function BentoPhotoGrid() {
             >
               <Image
                 src={photo.src}
-                alt={photo.caption}
+                alt={photo.alt}
                 fill
                 sizes="288px"
                 className="object-cover"
@@ -77,7 +75,7 @@ export default function BentoPhotoGrid() {
             >
               <Image
                 src={photo.src}
-                alt={photo.caption}
+                alt={photo.alt}
                 fill
                 sizes="288px"
                 className="object-cover"

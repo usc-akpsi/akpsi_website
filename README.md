@@ -61,14 +61,14 @@ alphazeta/
 │   ├── recruitment/        # Recruitment page sections
 │   ├── members/            # Members page sections
 │   └── ui/                 # Reusable UI components
-├── data/                   # JSON data files
-│   ├── members.json
-│   ├── events.json
-│   ├── testimonials.json
-│   ├── faq.json
-│   ├── companies.json
-│   ├── values.json
-│   └── photos.json
+├── content/                # All editable site content (JSON, one file per member)
+│   ├── members/            # One file per member; exec board = isExec + execOrder
+│   ├── mentors/            # One file per AZ group mentor
+│   ├── az-groups/          # One file per AZ group (careers page)
+│   ├── recruitment.json    # Semester, form link, deadline, events, FAQ, …
+│   ├── settings.json       # Hero/about text, stats, footer, contact info
+│   └── home.json, careers.json, companies.json, gallery.json
+├── lib/content.ts          # Loads and validates content/ at build time
 ├── types/                  # TypeScript interfaces
 └── public/images/          # Static images (add your own)
 ```
@@ -83,36 +83,18 @@ alphazeta/
 
 ## Customization
 
-### Adding Members
+### Editing content
 
-Edit `data/members.json`:
-```json
-{
-  "id": "unique-id",
-  "name": "Full Name",
-  "role": "Position (for exec)",
-  "major": "Major",
-  "photo": "/images/members/name.jpg",
-  "linkedin": "https://linkedin.com/in/username",
-  "pledgeClass": "Fall 2024",
-  "isExec": true,
-  "isAlumni": false
-}
-```
+Everything the site says lives in `content/`; components never hardcode copy.
+`lib/content.ts` reads it at build time and fails the build with the file name
+if a required field is missing.
 
-### Adding Events
-
-Edit `data/events.json`:
-```json
-{
-  "id": "unique-id",
-  "name": "Event Name",
-  "date": "January 15, 2026",
-  "time": "7:00 PM",
-  "location": "Location",
-  "description": "Event description..."
-}
-```
+- **Add a member:** create `content/members/<first-last>.json` (copy an existing
+  one). `order` sets position in the list; exec members also need `isExec: true`
+  and `execOrder`.
+- **Rush:** edit `content/recruitment.json`. Leaving `applicationFormUrl` or
+  `applicationDeadline` empty hides the apply buttons and the countdown.
+- **Icons** used by cards are named keys from `lib/icons.tsx`.
 
 ### Colors
 
@@ -128,7 +110,7 @@ Customize colors in `app/globals.css` under `@theme`:
 ## Adding or Updating Member Photos
 
 1. Drop the source photo in `assets/member-photos/<name>.png` (any size)
-2. Reference it in `data/members.json` or `data/mentors.json` as `/images/members/<name>.png`
+2. Reference it in `content/members/<slug>.json` or `content/mentors/<slug>.json` as `/images/members/<name>.png`
 3. Run `./scripts/optimize-member-images.sh` (needs `brew install imagemagick webp`)
 
 The site only renders the generated `public/images/members/optimized/webp/<name>.webp`

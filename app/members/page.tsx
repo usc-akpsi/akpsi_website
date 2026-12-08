@@ -3,6 +3,7 @@ import MembersHero from "@/components/members/MembersHero";
 import ExecutiveBoardFull from "@/components/members/ExecutiveBoardFull";
 import ActiveMembers from "@/components/members/ActiveMembers";
 import AlumniSpotlight from "@/components/members/AlumniSpotlight";
+import { getExecBoard, getMembers } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Members",
@@ -11,12 +12,14 @@ export const metadata: Metadata = {
 };
 
 export default function MembersPage() {
+  const members = getMembers();
+
   return (
     <>
       <MembersHero />
-      <ExecutiveBoardFull />
-      <ActiveMembers />
-      <AlumniSpotlight />
+      <ExecutiveBoardFull execMembers={getExecBoard()} />
+      <ActiveMembers members={members} />
+      <AlumniSpotlight members={members} />
     </>
   );
 }

@@ -1,0 +1,88 @@
+{
+  "companies": [
+    {
+      "name": "Goldman Sachs",
+      "logo": "/images/companies/goldman.png"
+    },
+    {
+      "name": "McKinsey & Company",
+      "logo": "/images/companies/mckinsey.png"
+    },
+    {
+      "name": "Google",
+      "logo": "/images/companies/google.png"
+    },
+    {
+      "name": "Bank of America",
+      "logo": "/images/companies/bofa.png"
+    },
+    {
+      "name": "Boston Consulting Group",
+      "logo": "/images/companies/bcg.png"
+    },
+    {
+      "name": "JPMorgan Chase",
+      "logo": "/images/companies/jpm.png"
+    },
+    {
+      "name": "Deloitte",
+      "logo": "/images/companies/deloitte.png"
+    },
+    {
+      "name": "Bloomberg",
+      "logo": "/images/companies/bloomberg.png"
+    },
+    {
+      "name": "Amazon",
+      "logo": "/images/companies/amazon.png"
+    },
+    {
+      "name": "Bain & Company",
+      "logo": "/images/companies/bain.png"
+    },
+    {
+      "name": "Apple",
+      "logo": "/images/companies/apple.png"
+    },
+    {
+      "name": "SpaceX",
+      "logo": "/images/companies/spacex.png"
+    },
+    {
+      "name": "KPMG",
+      "logo": "/images/companies/kpmg.png"
+    },
+    {
+      "name": "EY",
+      "logo": "/images/companies/ey.png"
+    },
+    {
+      "name": "Evercore",
+      "logo": "/images/companies/evercore.png"
+    },
+    {
+      "name": "Lazard",
+      "logo": "/images/companies/lazard.png"
+    },
+    {
+      "name": "Meta",
+      "logo": "/images/companies/meta.png"
+    },
+    {
+      "name": "PwC",
+      "logo": "/images/companies/pwc.png"
+    },
+    {
+      "name": "Roblox",
+      "logo": "/images/companies/roblox.png"
+    },
+    {
+      "name": "Spotify",
+      "logo": "/images/companies/spotify.png"
+    },
+    {
+      "name": "Warner Bros",
+      "logo": "/images/companies/warnerbros.svg"
+    }
+  ]
+}

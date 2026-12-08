@@ -1,0 +1,29 @@
+{
+  "badge": "AZ 13",
+  "title": "Investment Banking",
+  "track": "Investment Banking",
+  "tagline": "Master the skills needed to break into investment banking.",
+  "benefits": [
+    {
+      "title": "Behaviorals",
+      "description": "Preparation for common interview questions about leadership, teamwork, and problem-solving experiences."
+    },
+    {
+      "title": "Technicals",
+      "description": "In-depth coverage of financial modeling, valuation techniques, and accounting concepts crucial for IB roles."
+    },
+    {
+      "title": "Interview Prep",
+      "description": "Guidance on structuring answers, mock interviews, and strategies to stand out in competitive IB recruitment."
+    },
+    {
+      "title": "IB Overview",
+      "description": "Comprehensive introduction to investment banking, including deal types, industry trends, and day-to-day responsibilities."
+    },
+    {
+      "title": "Recruiting",
+      "description": "Insights into networking strategies, resume optimization, and navigating the recruitment timeline for top firms."
+    }
+  ],
+  "order": 1
+}

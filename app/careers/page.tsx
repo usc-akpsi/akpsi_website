@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 import CareersHero from "@/components/careers/CareersHero";
-import AZ13 from "@/components/careers/AZ13";
-import AZB4 from "@/components/careers/AZB4";
-import AZCS from "@/components/careers/AZCS";
-import AZC from "@/components/careers/AZC";
-import AZPM from "@/components/careers/AZPM";
-import AZMarketing from "@/components/careers/AZMarketing";
+import AzGroupSection from "@/components/careers/AzGroupSection";
 import WhatYouGet from "@/components/careers/WhatYouGet";
 import WhereOurMembersWork from "@/components/careers/WhereOurMembersWork";
 import Testimonials from "@/components/careers/Testimonials";
+import { getAzGroups, getCareersContent, getCompanies } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -17,18 +13,21 @@ export const metadata: Metadata = {
 };
 
 export default function CareersPage() {
+  const groups = getAzGroups();
+  const careers = getCareersContent();
+
   return (
     <>
       <CareersHero />
-      <WhatYouGet />
-      <AZ13 />
-      {/* <AZB4 /> */}
-      <AZC />
-      <AZPM />
-      <AZCS />
-      <AZMarketing />
-      <WhereOurMembersWork />
-      <Testimonials />
+      <WhatYouGet
+        intro={careers.azGroupsIntro}
+        tracks={groups.map((group) => ({ id: group.id, track: group.track }))}
+      />
+      {groups.map((group) => (
+        <AzGroupSection key={group.id} group={group} />
+      ))}
+      <WhereOurMembersWork companies={getCompanies()} />
+      <Testimonials testimonials={careers.testimonials} />
     </>
   );
 }
