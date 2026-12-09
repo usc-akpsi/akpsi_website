@@ -5,7 +5,5 @@
   "photo": "/images/members/wilson-lee/photo.png",
   "linkedin": "www.linkedin.com/in/wilsonleemw",
   "description": "Wilson is a junior majoring in Human Biology. In his free time, he enjoys playing golf and volleyball, along with spontaneous side quests.",
-  "isExec": false,
-  "isAlumni": false,
-  "order": 52
+  "isAlumni": false
 }

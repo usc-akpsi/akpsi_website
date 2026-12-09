@@ -6,8 +6,5 @@
   "photo": "/images/members/winnie-gandawidjaja/photo.png",
   "linkedin": "https://www.linkedin.com/in/winniegandawidjaja",
   "description": "Winnie is a junior majoring in Business Administration. She is currently pursuing a career in marketing and entrepreneurship. In her free time, she enjoys trying new restaurants, spending time with friends and family, and traveling.",
-  "isExec": true,
-  "isAlumni": false,
-  "order": 41,
-  "execOrder": 9
+  "isAlumni": false
 }

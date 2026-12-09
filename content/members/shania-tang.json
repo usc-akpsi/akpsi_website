@@ -5,7 +5,5 @@
   "photo": "/images/members/shania-tang/photo.png",
   "linkedin": "https://www.linkedin.com/in/shania-tang",
   "description": "Shania is a Senior double-majoring in Business Administration and Accounting. She loves to bake and play water polo in her free time.",
-  "isExec": false,
-  "isAlumni": false,
-  "order": 14
+  "isAlumni": false
 }

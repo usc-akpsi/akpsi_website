@@ -261,7 +261,7 @@ export default function BulkMembers() {
                     disabled={busy}
                     className={buttonClass}
                     onClick={() =>
-                      act({ action: "leave-exec" }, `Remove ${them} from the exec board? Their exec role and board order are cleared.`)
+                      act({ action: "leave-exec" }, `Remove ${them} from the exec board? Their exec role is cleared.`)
                     }
                   >
                     Remove from exec board

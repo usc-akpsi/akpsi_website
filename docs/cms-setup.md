@@ -148,9 +148,9 @@ then choose an action. Each action asks to confirm and saves as one update.
 
 ## Exec board roles
 
-Pick each exec member's **Exec role** from the dropdown. When two people hold the
-same position, both show as "Co-<position>" on the site. Leave **Exec board order**
-empty to list the board in the dropdown's order.
+Pick a member's **Exec role** from the dropdown to put them on the exec board;
+"Not on the exec board" takes them off. The board is shown in the dropdown's
+order, and when two people hold the same position both show as "Co-<position>".
 
 ## Alumni
 

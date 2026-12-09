@@ -5,7 +5,5 @@
   "photo": "/images/members/jason-zhang/photo.png",
   "linkedin": "https://www.linkedin.com/in/jczhang05/",
   "description": "Jason is a Senior majoring in Economics with a minor in Musical Studies. He enjoys practicing piano and guitar, hiking, reading, and attending concerts.",
-  "isExec": false,
-  "isAlumni": true,
-  "order": 10
+  "isAlumni": true
 }

@@ -6,8 +6,5 @@
   "photo": "/images/members/hannah-y-lee/photo.png",
   "linkedin": "https://www.linkedin.com/in/hannahyujinlee",
   "description": "Hannah is a Junior majoring in Artificial Intelligence for Business. She enjoys bridging technology and business to make a social impact. She aims to work in product management or consulting.",
-  "isExec": true,
-  "isAlumni": false,
-  "order": 32,
-  "execOrder": 5
+  "isAlumni": false
 }

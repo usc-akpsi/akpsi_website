@@ -128,10 +128,10 @@ export function getMembers(): Member[] {
       photo: optionalString(data, "photo"),
       linkedin: optionalString(data, "linkedin"),
       description: optionalString(data, "description"),
-      isExec: data.isExec === true,
+      // A role from the dropdown is what puts someone on the exec board.
+      isExec: optionalString(data, "role") !== undefined,
       isAlumni: data.isAlumni === true,
       order: optionalNumber(data, "order"),
-      execOrder: optionalNumber(data, "execOrder"),
     }))
     .sort(
       byOrderThenLabel(
@@ -160,7 +160,6 @@ export function getExecBoard(): Member[] {
     .filter((member) => member.isExec)
     .sort(
       (a, b) =>
-        (a.execOrder ?? Number.POSITIVE_INFINITY) - (b.execOrder ?? Number.POSITIVE_INFINITY) ||
         execPositionRank(a.role?.replace(/^Co-/, "")) - execPositionRank(b.role?.replace(/^Co-/, "")) ||
         a.name.localeCompare(b.name),
     );

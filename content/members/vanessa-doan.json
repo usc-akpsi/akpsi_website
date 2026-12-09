@@ -6,8 +6,5 @@
   "photo": "/images/members/vanessa-doan/photo.png",
   "linkedin": "https://www.linkedin.com/in/maivan-doan",
   "description": "Vanessa is a Senior majoring in Business Administration, with an interest in consulting. Aside from school, she enjoys traveling, engaging in new experiences, going to cafes, and binge watching shows.",
-  "isExec": true,
-  "isAlumni": false,
-  "order": 3,
-  "execOrder": 1
+  "isAlumni": false
 }
