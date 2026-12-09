@@ -146,6 +146,17 @@ then choose an action. Each action asks to confirm and saves as one update.
 - **AZ Mentors**: add to or remove from an AZ group, or delete (also takes them
   out of every group and deletes the mentor photo; their member profile stays).
 
+## Exec board roles
+
+Pick each exec member's **Exec role** from the dropdown. When two people hold the
+same position, both show as "Co-<position>" on the site. Leave **Exec board order**
+empty to list the board in the dropdown's order.
+
+## Alumni
+
+Members marked **Alumni** aren't shown anywhere on the site for now; their entries
+stay in the editor.
+
 ## Hiding someone from the website
 
 Tick **Hide from website** on a member (or use **Select & edit**) to keep their

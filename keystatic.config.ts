@@ -3,6 +3,7 @@
 // order in step with those files so saving an untouched entry changes nothing.
 import { collection, config, fields, singleton } from "@keystatic/core";
 import { EDITOR_REPO, EDITOR_STORAGE } from "@/lib/editor";
+import { EXEC_POSITIONS } from "@/lib/exec-positions";
 import { ICONS } from "@/lib/icons";
 
 const iconOptions = Object.entries(ICONS).map(([value, icon]) => ({
@@ -62,9 +63,15 @@ export default config({
         name: fields.slug({
           name: { label: "Full name", validation: { isRequired: true } },
         }),
-        role: fields.text({
+        role: fields.select({
           label: "Exec role",
-          description: "Only for exec board members, e.g. “President”.",
+          description:
+            "Only for exec board members. If two people hold the same position, the site shows “Co-” before it for both.",
+          options: [
+            { label: "Not on the exec board", value: "" },
+            ...EXEC_POSITIONS.map((position) => ({ label: position, value: position })),
+          ],
+          defaultValue: "",
         }),
         major: fields.text({ label: "Major" }),
         pledgeClass: fields.text({
@@ -82,11 +89,11 @@ export default config({
         description: fields.text({ label: "Bio", multiline: true }),
         isExec: fields.checkbox({
           label: "On the executive board",
-          description: "Shows them in the exec board sections. Also set “Exec role” and “Exec board order”.",
+          description: "Shows them in the exec board sections. Also pick their “Exec role”.",
         }),
         isAlumni: fields.checkbox({
           label: "Alumni",
-          description: "Moves them from Active Members to the Alumni section.",
+          description: "Takes them off the website: alumni aren't shown for now.",
         }),
         isHidden: fields.checkbox({
           label: "Hide from website",
@@ -98,7 +105,8 @@ export default config({
         ),
         execOrder: fields.integer({
           label: "Exec board order",
-          description: "Position on the exec board (1 = first). Only used when “On the executive board” is checked.",
+          description:
+            "Position on the exec board (1 = first). Leave empty to follow the order of the Exec role list. Only used when “On the executive board” is checked.",
         }),
       },
     }),

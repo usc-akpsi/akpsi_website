@@ -4,6 +4,7 @@
 // half-broken page.
 import fs from "node:fs";
 import path from "node:path";
+import { execPositionRank, execTitle } from "@/lib/exec-positions";
 import { isIconName, type IconName } from "@/lib/icons";
 import { pacificTimeToIso } from "@/lib/time";
 import type {
@@ -111,10 +112,13 @@ function byOrderThenLabel<T>(
 
 // ---------------------------------------------------------------- members
 
-/** Members shown on the site; anyone marked "Hide from website" is left out entirely. */
+/**
+ * Members shown on the site. Anyone marked "Hide from website" is left out
+ * entirely, and so are alumni while the site doesn't feature them.
+ */
 export function getMembers(): Member[] {
-  return readCollection("members")
-    .filter(({ data }) => data.isHidden !== true)
+  const members = readCollection("members")
+    .filter(({ data }) => data.isHidden !== true && data.isAlumni !== true)
     .map(({ slug, file, data }) => ({
       id: slug,
       name: requireString(data, "name", file),
@@ -135,16 +139,30 @@ export function getMembers(): Member[] {
         (m) => m.name,
       ),
     );
+  return withCoTitles(members);
+}
+
+/** Two people in one exec position are both shown as "Co-<position>". */
+function withCoTitles(members: Member[]): Member[] {
+  const holders = new Map<string, number>();
+  for (const { isExec, role } of members) {
+    if (isExec && role) holders.set(role, (holders.get(role) ?? 0) + 1);
+  }
+  return members.map((member) =>
+    member.isExec && member.role
+      ? { ...member, role: execTitle(member.role, holders.get(member.role) ?? 1) }
+      : member,
+  );
 }
 
 export function getExecBoard(): Member[] {
   return getMembers()
     .filter((member) => member.isExec)
     .sort(
-      byOrderThenLabel(
-        (m) => m.execOrder,
-        (m) => m.name,
-      ),
+      (a, b) =>
+        (a.execOrder ?? Number.POSITIVE_INFINITY) - (b.execOrder ?? Number.POSITIVE_INFINITY) ||
+        execPositionRank(a.role?.replace(/^Co-/, "")) - execPositionRank(b.role?.replace(/^Co-/, "")) ||
+        a.name.localeCompare(b.name),
     );
 }
 
