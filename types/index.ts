@@ -21,7 +21,8 @@ export interface Mentor {
   name: string;
   /** Slug of the AZ group this mentor belongs to (e.g. "azc"). */
   group: string;
-  photo: string;
+  /** Missing when their member profile had no headshot; a placeholder renders. */
+  photo?: string;
   linkedin?: string;
   description: string;
   order?: number;

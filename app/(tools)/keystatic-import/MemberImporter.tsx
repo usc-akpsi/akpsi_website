@@ -1,7 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ImportResponse, PreviewRow } from "@/app/api/member-import/route";
+
+// The dev server reloads the page when local imports write files; keep the summary across that.
+const DONE_KEY = "member-import-done";
 
 type Phase =
   | { kind: "editing" }
@@ -41,6 +44,13 @@ export default function MemberImporter() {
   const [phase, setPhase] = useState<Phase>({ kind: "editing" });
   const [error, setError] = useState<ApiError | null>(null);
 
+  useEffect(() => {
+    const saved = sessionStorage.getItem(DONE_KEY);
+    if (!saved) return;
+    sessionStorage.removeItem(DONE_KEY);
+    setPhase({ kind: "done", result: JSON.parse(saved) as ImportResponse });
+  }, []);
+
   const working = phase.kind === "working";
   const preview = phase.kind === "previewed" || phase.kind === "done" ? phase.result : null;
   const newRows = preview?.rows.filter((r) => r.status === "new") ?? [];
@@ -55,6 +65,7 @@ export default function MemberImporter() {
     setPhase({ kind: "working", action });
     try {
       const result = await callImporter(action, text, pledgeClass);
+      if (action === "import") sessionStorage.setItem(DONE_KEY, JSON.stringify(result));
       setPhase(action === "import" ? { kind: "done", result } : { kind: "previewed", result });
     } catch (e) {
       setError(e as ApiError);

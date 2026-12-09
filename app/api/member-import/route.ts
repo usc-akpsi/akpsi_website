@@ -6,15 +6,16 @@ import {
   normalizePledgeClass,
   parseFormPaste,
   type ParsedRow,
-} from "@/lib/member-import/parse";
+} from "@/lib/import/members";
 import {
   fetchHeadshot,
   ImportError,
+  listSlugs,
   mapWithLimit,
   openStore,
   thumbnailDataUrl,
-  type FileToWrite,
-} from "@/lib/member-import/server";
+  type FileChange,
+} from "@/lib/import/server";
 
 // Headshots download one Drive file each; a 30-person class takes ~20s.
 export const maxDuration = 120;
@@ -80,7 +81,7 @@ export async function POST(request: Request) {
 
     const cookieStore = await cookies();
     const store = await openStore(cookieStore.get("keystatic-gh-access-token")?.value);
-    const existing = await store.existingMemberSlugs();
+    const existing = await listSlugs(store, "content/members");
 
     const headshots = await mapWithLimit(parsed.rows, DRIVE_CONCURRENCY, async (row) =>
       row.headshotDriveId && !existing.has(row.slug) ? fetchHeadshot(row.headshotDriveId) : null,
@@ -117,7 +118,7 @@ export async function POST(request: Request) {
         .filter(({ row }) => !existing.has(row.slug));
       if (toAdd.length === 0) throw new ImportError("Everyone in this paste is already on the site.", 400);
 
-      const files: FileToWrite[] = [];
+      const files: FileChange[] = [];
       const withoutPhoto: string[] = [];
       for (const { row, headshot } of toAdd) {
         let photo: string | undefined;

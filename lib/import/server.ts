@@ -1,11 +1,12 @@
-// Server side of the member importer: downloads headshots from Google Drive and
-// writes the new member files either to this checkout (local editor mode) or
-// as a single commit on GitHub with the signed-in editor's Keystatic token.
+// Server side shared by the importers: downloads headshots from Google Drive
+// and reads/writes content either in this checkout (local editor mode) or as a
+// single commit on GitHub with the signed-in editor's Keystatic token.
 import "server-only";
 import fs from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { EDITOR_REPO, EDITOR_STORAGE } from "@/lib/editor";
+import { IMAGE_EXTENSIONS, writePhotoVariants } from "@/scripts/photo-variants.mjs";
 
 const MAX_HEADSHOT_BYTES = 25 * 1024 * 1024;
 const HEADSHOT_WIDTH = 800;
@@ -84,33 +85,62 @@ export async function mapWithLimit<T, R>(items: T[], limit: number, task: (item:
 
 // ---------------------------------------------------------------- stores
 
-export interface FileToWrite {
-  path: string;
-  contents: Buffer;
-}
+/** New contents, or a copy of a file already in the site (a member's photo reused for a mentor). */
+export type FileChange = { path: string; contents: Buffer } | { path: string; copyFrom: string };
+
+type Json = Record<string, unknown>;
 
 export interface ContentStore {
   /** Who is importing, for the commit message. */
   readonly actor: string;
-  existingMemberSlugs(): Promise<Set<string>>;
-  write(files: FileToWrite[], message: string): Promise<{ commitUrl?: string }>;
+  /** File names directly inside a folder such as "content/members"; empty if it doesn't exist. */
+  listFiles(dir: string): Promise<string[]>;
+  /** A content JSON file, or null if it doesn't exist. */
+  readJson(filePath: string): Promise<Json | null>;
+  write(files: FileChange[], message: string): Promise<{ commitUrl?: string }>;
+}
+
+/** Entry slugs of a collection folder ("content/members" → ["hannah-y-lee", …]). */
+export async function listSlugs(store: ContentStore, dir: string): Promise<Set<string>> {
+  const files = await store.listFiles(dir);
+  return new Set(files.filter((n) => n.endsWith(".json")).map((n) => n.replace(/\.json$/, "")));
 }
 
 class LocalStore implements ContentStore {
   readonly actor = "local editor";
   private readonly root = process.cwd();
 
-  async existingMemberSlugs() {
-    const names = await fs.readdir(path.join(this.root, "content/members"));
-    return new Set(names.filter((n) => n.endsWith(".json")).map((n) => n.replace(/\.json$/, "")));
+  async listFiles(dir: string) {
+    try {
+      return await fs.readdir(path.join(this.root, dir));
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+      throw error;
+    }
   }
 
-  async write(files: FileToWrite[]) {
+  async readJson(filePath: string) {
+    try {
+      return JSON.parse(await fs.readFile(path.join(this.root, filePath), "utf8")) as Json;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+      throw error;
+    }
+  }
+
+  async write(files: FileChange[]) {
     for (const file of files) {
       const target = path.join(this.root, file.path);
       await fs.mkdir(path.dirname(target), { recursive: true });
-      await fs.writeFile(target, file.contents);
+      if ("copyFrom" in file) await fs.copyFile(path.join(this.root, file.copyFrom), target);
+      else await fs.writeFile(target, file.contents);
     }
+    // Deploys generate these in `prebuild`; locally do it now so the new
+    // photos show without restarting the dev server.
+    const photos = files.filter(
+      (f) => f.path.startsWith("assets/") && IMAGE_EXTENSIONS.has(path.extname(f.path).toLowerCase()),
+    );
+    for (const photo of photos) await writePhotoVariants(photo.path, { root: this.root });
     return {};
   }
 }
@@ -144,27 +174,47 @@ class GitHubStore implements ContentStore {
     return `/repos/${EDITOR_REPO.owner}/${EDITOR_REPO.name}${suffix}`;
   }
 
-  async existingMemberSlugs() {
-    const entries = await githubRequest<{ name: string }[]>(
-      this.token,
-      this.repoPath(`/contents/content/members?ref=${encodeURIComponent(this.branch)}`),
-    );
-    return new Set(entries.filter((e) => e.name.endsWith(".json")).map((e) => e.name.replace(/\.json$/, "")));
+  private contentsPath(filePath: string) {
+    const encoded = filePath.split("/").map(encodeURIComponent).join("/");
+    return this.repoPath(`/contents/${encoded}?ref=${encodeURIComponent(this.branch)}`);
   }
 
-  async write(files: FileToWrite[], message: string) {
-    const blobs = await mapWithLimit(files, 4, (file) =>
-      githubRequest<{ sha: string }>(this.token, this.repoPath("/git/blobs"), {
-        method: "POST",
-        body: { content: file.contents.toString("base64"), encoding: "base64" },
-      }),
-    );
-    const treeEntries = files.map((file, i) => ({
-      path: file.path,
-      mode: "100644",
-      type: "blob",
-      sha: blobs[i].sha,
-    }));
+  async listFiles(dir: string) {
+    try {
+      const entries = await githubRequest<{ name: string }[]>(this.token, this.contentsPath(dir));
+      return entries.map((e) => e.name);
+    } catch (error) {
+      if (error instanceof ImportError && error.status === 404) return [];
+      throw error;
+    }
+  }
+
+  async readJson(filePath: string) {
+    try {
+      const file = await githubRequest<{ content: string; encoding: string }>(this.token, this.contentsPath(filePath));
+      return JSON.parse(Buffer.from(file.content, "base64").toString("utf8")) as Json;
+    } catch (error) {
+      if (error instanceof ImportError && error.status === 404) return null;
+      throw error;
+    }
+  }
+
+  /** A copy points the new path at the existing blob, so no photo bytes are re-uploaded. */
+  private async blobSha(file: FileChange): Promise<string> {
+    if ("copyFrom" in file) {
+      const existing = await githubRequest<{ sha: string }>(this.token, this.contentsPath(file.copyFrom));
+      return existing.sha;
+    }
+    const blob = await githubRequest<{ sha: string }>(this.token, this.repoPath("/git/blobs"), {
+      method: "POST",
+      body: { content: file.contents.toString("base64"), encoding: "base64" },
+    });
+    return blob.sha;
+  }
+
+  async write(files: FileChange[], message: string) {
+    const shas = await mapWithLimit(files, 4, (file) => this.blobSha(file));
+    const treeEntries = files.map((file, i) => ({ path: file.path, mode: "100644", type: "blob", sha: shas[i] }));
 
     // Someone may save in the editor while we upload; rebuild on the new head once.
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -221,7 +271,10 @@ async function githubRequest<T = unknown>(
   }
   if (!response.ok) {
     const detail = await response.text().catch(() => "");
-    throw new ImportError(`GitHub returned ${response.status} for ${init.method ?? "GET"} ${apiPath}: ${detail.slice(0, 200)}`, response.status);
+    throw new ImportError(
+      `GitHub returned ${response.status} for ${init.method ?? "GET"} ${apiPath}: ${detail.slice(0, 200)}`,
+      response.status,
+    );
   }
   return (await response.json()) as T;
 }

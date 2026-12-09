@@ -137,13 +137,13 @@ function positionalFields(cells: string[]): (Field | null)[] {
   return startsWithTimestamp ? [null, ...FORM_ORDER] : FORM_ORDER;
 }
 
-function answer(value: string | undefined): string | undefined {
+export function answer(value: string | undefined): string | undefined {
   const cleaned = value?.replace(/\s+/g, " ").trim();
   return cleaned && !EMPTY_ANSWERS.has(cleaned.toLowerCase()) ? cleaned : undefined;
 }
 
 /** Bios keep their paragraph breaks; other answers are single-line. */
-function paragraphAnswer(value: string | undefined): string | undefined {
+export function paragraphAnswer(value: string | undefined): string | undefined {
   const cleaned = value
     ?.split(/\n\s*\n/)
     .map((p) => p.replace(/\s+/g, " ").trim())

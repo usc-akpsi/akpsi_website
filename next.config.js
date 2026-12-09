@@ -11,7 +11,7 @@ const nextConfig = {
       ? []
       : [
           { source: '/keystatic/:path*', destination: '/', permanent: false },
-          { source: '/keystatic-import', destination: '/', permanent: false },
+          { source: '/keystatic-import/:path*', destination: '/', permanent: false },
         ]
   },
   images: {

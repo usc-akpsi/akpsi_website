@@ -182,7 +182,7 @@ function getMentors(): Mentor[] {
       id: slug,
       name: requireString(data, "name", file),
       group: requireString(data, "group", file),
-      photo: requireString(data, "photo", file),
+      photo: optionalString(data, "photo"),
       linkedin: optionalString(data, "linkedin"),
       description: requireString(data, "description", file),
       order: optionalNumber(data, "order"),
