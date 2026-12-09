@@ -3,6 +3,7 @@
   "title": "Marketing & UI/UX",
   "track": "Marketing",
   "tagline": "Build creative and analytical skills for marketing and design roles.",
+  "hidden": false,
   "benefits": [
     {
       "title": "Marketing Fundamentals",
@@ -24,6 +25,10 @@
       "title": "Consumer Behavior",
       "description": "Understand the motivations and decision-making processes of consumers to create targeted strategies."
     }
+  ],
+  "mentors": [
+    "jenny-jiang",
+    "iren-han"
   ],
   "order": 5
 }

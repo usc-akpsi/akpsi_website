@@ -98,10 +98,20 @@ async function readGroups(store: ContentStore) {
     .sort((a, b) => a.order - b.order);
 }
 
-/** Highest "order" among current mentors, so new ones sort after them within their group. */
-async function highestMentorOrder(store: ContentStore, slugs: Set<string>): Promise<number> {
-  const files = await mapWithLimit([...slugs], READ_CONCURRENCY, (slug) => store.readJson(`content/mentors/${slug}.json`));
-  return Math.max(0, ...files.map((f) => (typeof f?.order === "number" ? f.order : 0)));
+/** Each touched group file with the new mentors added to the end of its list, keeping its other fields as they are. */
+async function groupFilesWithNewMentors(store: ContentStore, added: { group: string; slug: string }[]) {
+  const byGroup = new Map<string, string[]>();
+  for (const { group, slug } of added) byGroup.set(group, [...(byGroup.get(group) ?? []), slug]);
+  return Promise.all(
+    [...byGroup].map(async ([group, slugs]): Promise<FileChange> => {
+      const path = `content/az-groups/${group}.json`;
+      const data = await store.readJson(path);
+      if (!data) throw new ImportError(`The AZ group "${group}" no longer exists. Preview again.`, 409);
+      const current = Array.isArray(data.mentors) ? data.mentors.filter((m): m is string => typeof m === "string") : [];
+      const updated = { ...data, mentors: [...current, ...slugs.filter((s) => !current.includes(s))] };
+      return { path, contents: Buffer.from(`${JSON.stringify(updated, null, 2)}\n`) };
+    }),
+  );
 }
 
 export async function POST(request: Request) {
@@ -178,7 +188,6 @@ export async function POST(request: Request) {
       }
       if (toAdd.length === 0) throw new ImportError("Everyone here is already an AZ mentor on the site.", 400);
 
-      let order = await highestMentorOrder(store, existingMentors);
       const files: FileChange[] = [];
       for (const { row, member, slug } of toAdd) {
         const source = memberPhotoAsset(member);
@@ -189,16 +198,16 @@ export async function POST(request: Request) {
           contents: Buffer.from(
             mentorFileContents({
               name: member.name,
-              group: row.group!,
               photo,
               // Older member files hold links like "www.linkedin.com/in/x"; store a full URL.
               linkedin: member.linkedin ? (normalizeLinkedin(member.linkedin) ?? undefined) : undefined,
               description: row.description,
-              order: ++order,
             }),
           ),
         });
       }
+
+      files.push(...(await groupFilesWithNewMentors(store, toAdd.map(({ row, slug }) => ({ group: row.group!, slug })))));
 
       const message = `Add ${toAdd.length} AZ mentor${toAdd.length === 1 ? "" : "s"} via importer\n\nImported by ${store.actor}:\n${toAdd.map(({ member, row }) => `- ${member.name} (${row.group})`).join("\n")}`;
       const { commitUrl } = await store.write(files, message);

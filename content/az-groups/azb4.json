@@ -3,6 +3,7 @@
   "title": "Accounting",
   "track": "Accounting",
   "tagline": "Explore accounting careers and prepare to land offers at top firms, including the Big 4.",
+  "hidden": true,
   "benefits": [
     {
       "title": "Understanding the Industry",
@@ -24,6 +25,9 @@
       "title": "Professional Certifications and Development",
       "description": "Explore the benefits of earning certifications such as CPA, CFA, and CMA. Understand the requirements, preparation strategies, and career advantages of these certifications to set yourself apart and build a successful long-term accounting career."
     }
+  ],
+  "mentors": [
+    "charles-tam"
   ],
   "order": 7
 }

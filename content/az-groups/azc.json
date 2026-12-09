@@ -3,6 +3,7 @@
   "title": "Consulting",
   "track": "Consulting",
   "tagline": "Build the analytical and problem-solving skills to excel in consulting.",
+  "hidden": false,
   "benefits": [
     {
       "title": "Industry Overview",
@@ -24,6 +25,10 @@
       "title": "Interview Preparation",
       "description": "Receive guidance on how to best prepare for consulting interviews, including mock interviews and feedback."
     }
+  ],
+  "mentors": [
+    "sunny-wang",
+    "sahil-harjani"
   ],
   "order": 2
 }

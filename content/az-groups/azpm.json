@@ -3,6 +3,7 @@
   "title": "Product Management",
   "track": "Product Management",
   "tagline": "Learn to build products users love with our comprehensive PM curriculum.",
+  "hidden": false,
   "benefits": [
     {
       "title": "Product Management Essentials",
@@ -24,6 +25,9 @@
       "title": "Interview Preparation",
       "description": "Prepare for PM interviews by mastering common questions, case studies, and interview techniques."
     }
+  ],
+  "mentors": [
+    "leena-van"
   ],
   "order": 3
 }

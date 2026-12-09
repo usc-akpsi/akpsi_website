@@ -19,13 +19,10 @@ export interface Member {
 export interface Mentor {
   id: string;
   name: string;
-  /** Slug of the AZ group this mentor belongs to (e.g. "azc"). */
-  group: string;
   /** Missing when their member profile had no headshot; a placeholder renders. */
   photo?: string;
   linkedin?: string;
   description?: string;
-  order?: number;
 }
 
 export interface AzGroup {
@@ -37,7 +34,10 @@ export interface AzGroup {
   track: string;
   tagline: string;
   benefits: { title: string; description: string }[];
+  /** Kept in the editor but left off the careers page. */
+  hidden: boolean;
   order?: number;
+  /** In the order the group lists them; one mentor may teach several groups. */
   mentors: Mentor[];
 }
 

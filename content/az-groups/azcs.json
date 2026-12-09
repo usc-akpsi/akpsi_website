@@ -3,6 +3,7 @@
   "title": "Computer Science",
   "track": "Computer Science",
   "tagline": "Build technical skills and land top roles in the tech industry.",
+  "hidden": false,
   "benefits": [
     {
       "title": "Fundamentals of Coding",
@@ -24,6 +25,10 @@
       "title": "Building Your Own Project",
       "description": "Gain practical experience by working on your own projects, a crucial step for success in the tech industry."
     }
+  ],
+  "mentors": [
+    "tommy-wickersham",
+    "rohan-krishnan"
   ],
   "order": 4
 }

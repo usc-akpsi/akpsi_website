@@ -105,9 +105,32 @@ In the editor, open **AZ Mentors** and press **Import AZ heads** (or go to
 `/keystatic-import/mentors`). Paste each person's name and short description
 (a header row and an "AZ group" column are optional), then pick the AZ group.
 
-Each name is matched to the member directory, and the LinkedIn and headshot are
+New AZ heads are added to the end of their group's mentor list. Each name is matched to the member directory, and the LinkedIn and headshot are
 copied from that member's profile. A name that fits one member exactly is
 matched automatically ("Hannah Lee" also finds "Hannah Y Lee" when she's the only
 one). When several members fit, or none, the preview asks you to choose or to
 skip that person. People already on the AZ pages are skipped.
+
+## AZ groups and their mentors
+
+Each AZ group's page (under **AZ Groups**) has:
+
+- **Hide from the careers page**: leaves the group in the editor but off the site.
+- **Mentors teaching this group**: the mentors shown in that section, in order
+  (drag to reorder). Pick from **AZ Mentors**; one person can teach several
+  groups. A mentor who isn't listed in any group doesn't appear on the site.
+
+## Who can edit
+
+Anyone with write access to `usc-akpsi/akpsi_website` can sign in at `/keystatic`
+and save. The **usc-akpsi** GitHub account (sc.akpsi@gmail.com) is the admin and
+manages that list: sign in as usc-akpsi, open the editor's dashboard and press
+**Manage editors** (or go to `/keystatic-editors`). Invite people by GitHub
+username; they accept the email from GitHub, then sign in. Removing someone
+takes effect immediately.
+
+The page needs one permission on the editor's GitHub app, set once by the app's
+owner: github.com/settings/apps → **USC AKPsi Website Editor** → Permissions &
+events → Repository permissions → **Administration: Read and write** → Save. Then
+the usc-akpsi account approves the change at github.com/settings/installations.
 

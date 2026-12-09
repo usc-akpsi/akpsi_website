@@ -1,12 +1,15 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { EDITOR_STORAGE } from "@/lib/editor";
 
 // Keystatic has no hook for custom actions, so the importers are reached from a
 // floating button on the collection lists they add to.
 const SHORTCUTS: Record<string, { href: string; label: string }> = {
   "/keystatic/collection/members": { href: "/keystatic-import", label: "Import from Google Form" },
   "/keystatic/collection/mentors": { href: "/keystatic-import/mentors", label: "Import AZ heads" },
+  // GitHub mode only: in local mode anyone at the keyboard is the editor.
+  ...(EDITOR_STORAGE === "github" ? { "/keystatic": { href: "/keystatic-editors", label: "Manage editors" } } : {}),
 };
 
 export default function ImportShortcut() {
