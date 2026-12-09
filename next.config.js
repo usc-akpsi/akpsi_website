@@ -13,6 +13,7 @@ const nextConfig = {
           { source: '/keystatic/:path*', destination: '/', permanent: false },
           { source: '/keystatic-import/:path*', destination: '/', permanent: false },
           { source: '/keystatic-editors', destination: '/', permanent: false },
+          { source: '/keystatic-bulk/:path*', destination: '/', permanent: false },
         ]
   },
   images: {

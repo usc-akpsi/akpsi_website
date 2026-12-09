@@ -134,3 +134,14 @@ owner: github.com/settings/apps → **USC AKPsi Website Editor** → Permissions
 events → Repository permissions → **Administration: Read and write** → Save. Then
 the usc-akpsi account approves the change at github.com/settings/installations.
 
+## Changing many people at once
+
+On the **Members** and **AZ Mentors** lists in the editor, press **Select & edit**
+(bottom right). Filter and sort the list, tick people (or a whole pledge class),
+then choose an action. Each action asks to confirm and saves as one update.
+
+- **Members** (sorted oldest pledge class first): mark as alumni or active, set
+  the pledge class, remove from the exec board, or delete (also deletes the photo).
+- **AZ Mentors**: add to or remove from an AZ group, or delete (also takes them
+  out of every group and deletes the mentor photo; their member profile stays).
+
