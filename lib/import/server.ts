@@ -250,7 +250,7 @@ class GitHubStore implements ContentStore {
   }
 }
 
-async function githubRequest<T = unknown>(
+export async function githubRequest<T = unknown>(
   token: string,
   apiPath: string,
   init: { method?: string; body?: unknown } = {},
@@ -276,6 +276,8 @@ async function githubRequest<T = unknown>(
       response.status,
     );
   }
+  // DELETE and some PUTs answer 204 with no body.
+  if (response.status === 204) return undefined as T;
   return (await response.json()) as T;
 }
 

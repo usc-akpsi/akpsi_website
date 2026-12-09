@@ -102,15 +102,9 @@ export default config({
       path: "content/mentors/*",
       format: { data: "json" },
       slugField: "name",
-      columns: ["group"],
       schema: {
         name: fields.slug({
           name: { label: "Full name", validation: { isRequired: true } },
-        }),
-        group: fields.relationship({
-          label: "AZ group",
-          collection: "azGroups",
-          validation: { isRequired: true },
         }),
         photo: fields.image({
           label: "Photo",
@@ -120,8 +114,11 @@ export default config({
           publicPath: "/images/mentors/",
         }),
         linkedin: linkedinField,
-        description: fields.text({ label: "Bio", multiline: true }),
-        order: orderField("Position within their AZ group (lower first)."),
+        description: fields.text({
+          label: "Bio",
+          multiline: true,
+          description: "Which AZ groups they teach is chosen on each group's page, under AZ Groups.",
+        }),
       },
     }),
     azGroups: collection({
@@ -129,7 +126,7 @@ export default config({
       path: "content/az-groups/*",
       format: { data: "json" },
       slugField: "badge",
-      columns: ["track"],
+      columns: ["track", "hidden"],
       schema: {
         badge: fields.slug({
           name: {
@@ -153,6 +150,10 @@ export default config({
           multiline: true,
           validation: { isRequired: true },
         }),
+        hidden: fields.checkbox({
+          label: "Hide from the careers page",
+          description: "The group stays here in the editor, ready to show again by unchecking this.",
+        }),
         benefits: fields.array(
           fields.object({
             title: fields.text({ label: "Title", validation: { isRequired: true } }),
@@ -165,6 +166,22 @@ export default config({
           {
             label: "What members get",
             itemLabel: (props) => props.fields.title.value || "Benefit",
+          },
+        ),
+        mentors: fields.array(
+          fields.relationship({
+            label: "Mentor",
+            collection: "mentors",
+            validation: { isRequired: true },
+          }),
+          {
+            label: "Mentors teaching this group",
+            description: "Shown in this order; drag to reorder. Add new people under AZ Mentors first.",
+            // The field holds the mentor's file name ("charlie-huang"); show it as a name.
+            itemLabel: (props) =>
+              props.value
+                ? props.value.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
+                : "Choose a mentor",
           },
         ),
         order: orderField("Position on the careers page (lower first)."),

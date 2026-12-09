@@ -16,11 +16,9 @@ export interface DirectoryMember {
 /** Fields of a mentor file, in the key order Keystatic writes. */
 export interface ImportedMentorData {
   name: string;
-  group: string;
   photo?: string;
   linkedin?: string;
   description?: string;
-  order: number;
 }
 
 export interface ParsedMentorRow {

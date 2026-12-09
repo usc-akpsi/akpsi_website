@@ -3,6 +3,7 @@
   "title": "Entrepreneurship",
   "track": "Entrepreneurship",
   "tagline": "Learn to launch and grow a startup, from first idea to investor pitch.",
+  "hidden": false,
   "benefits": [
     {
       "title": "Startup Fundamentals",
@@ -24,6 +25,9 @@
       "title": "Workshops & Bootcamps",
       "description": "Participate in hands-on workshops and bootcamps that focus on key skills for entrepreneurs, including product development, business strategy, and marketing."
     }
+  ],
+  "mentors": [
+    "gurshaan"
   ],
   "order": 6
 }

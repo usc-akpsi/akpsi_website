@@ -86,6 +86,11 @@ function requireList(data: Json, key: string, file: string): Json[] {
   return value as Json[];
 }
 
+function optionalList(data: Json, key: string): unknown[] {
+  const value = data[key];
+  return Array.isArray(value) ? value : [];
+}
+
 function requireIcon(data: Json, file: string): IconName {
   const icon = requireString(data, "icon", file);
   if (!isIconName(icon)) throw new ContentError(file, `unknown icon "${icon}"`);
@@ -143,8 +148,9 @@ export function getExecBoard(): Member[] {
 
 // ---------------------------------------------------------------- careers
 
-export function getAzGroups(): AzGroup[] {
-  const mentors = getMentors();
+/** AZ groups for the careers page; pass includeHidden for editor tools that list every group. */
+export function getAzGroups({ includeHidden = false } = {}): AzGroup[] {
+  const mentors = new Map(getMentors().map((mentor) => [mentor.id, mentor]));
   const groups = readCollection("az-groups").map(({ slug, file, data }) => ({
     id: slug,
     badge: requireString(data, "badge", file),
@@ -155,44 +161,33 @@ export function getAzGroups(): AzGroup[] {
       title: requireString(benefit, "title", file),
       description: requireString(benefit, "description", file),
     })),
+    hidden: data.hidden === true,
     order: optionalNumber(data, "order"),
-    mentors: mentors.filter((mentor) => mentor.group === slug),
+    mentors: optionalList(data, "mentors").map((id) => {
+      const mentor = typeof id === "string" ? mentors.get(id) : undefined;
+      if (!mentor) throw new ContentError(file, `lists unknown mentor "${String(id)}"`);
+      return mentor;
+    }),
   }));
 
-  const groupIds = new Set(groups.map((group) => group.id));
-  for (const mentor of mentors) {
-    if (!groupIds.has(mentor.group)) {
-      throw new ContentError(
-        `mentors/${mentor.id}.json`,
-        `unknown AZ group "${mentor.group}"`,
-      );
-    }
-  }
-  return groups.sort(
-    byOrderThenLabel(
-      (g) => g.order,
-      (g) => g.title,
-    ),
-  );
+  return groups
+    .filter((group) => includeHidden || !group.hidden)
+    .sort(
+      byOrderThenLabel(
+        (g) => g.order,
+        (g) => g.title,
+      ),
+    );
 }
 
 function getMentors(): Mentor[] {
-  return readCollection("mentors")
-    .map(({ slug, file, data }) => ({
-      id: slug,
-      name: requireString(data, "name", file),
-      group: requireString(data, "group", file),
-      photo: optionalString(data, "photo"),
-      linkedin: optionalString(data, "linkedin"),
-      description: optionalString(data, "description"),
-      order: optionalNumber(data, "order"),
-    }))
-    .sort(
-      byOrderThenLabel(
-        (m) => m.order,
-        (m) => m.name,
-      ),
-    );
+  return readCollection("mentors").map(({ slug, file, data }) => ({
+    id: slug,
+    name: requireString(data, "name", file),
+    photo: optionalString(data, "photo"),
+    linkedin: optionalString(data, "linkedin"),
+    description: optionalString(data, "description"),
+  }));
 }
 
 export function getCareersContent(): {

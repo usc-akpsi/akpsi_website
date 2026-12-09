@@ -3,6 +3,7 @@
   "title": "Investment Banking",
   "track": "Investment Banking",
   "tagline": "Master the skills needed to break into investment banking.",
+  "hidden": false,
   "benefits": [
     {
       "title": "Behaviorals",
@@ -24,6 +25,10 @@
       "title": "Recruiting",
       "description": "Insights into networking strategies, resume optimization, and navigating the recruitment timeline for top firms."
     }
+  ],
+  "mentors": [
+    "charlie-huang",
+    "ella-kang"
   ],
   "order": 1
 }
