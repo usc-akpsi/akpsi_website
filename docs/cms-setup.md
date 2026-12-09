@@ -1,0 +1,82 @@
+# Content editor: one-time GitHub setup
+
+After this, exec members edit the site at **https://www.usc-akpsi.com/keystatic**.
+Each save is a commit to `main`, and Vercel puts it live in a minute or two.
+
+Only the repo owner does this, once. It takes about 15 minutes.
+
+## 1. Get the editor onto `main`
+
+The editor reads and writes `main`, so the CMS branches must be merged first
+(PR for `merge-prod-and-fixes`, then `cms-content-data`). Merging is safe before
+the rest of this setup: without the variables below, the site builds as usual
+and `/keystatic` just redirects to the home page.
+
+## 2. Create the GitHub App (Keystatic does most of it)
+
+1. In your checkout, create `.env.local` containing:
+
+   ```
+   NEXT_PUBLIC_KEYSTATIC_STORAGE=github
+   ```
+
+2. Restart `npm run dev`, then open **http://127.0.0.1:3000/keystatic**
+   (use `127.0.0.1`, not `localhost`).
+3. On the setup page, enter `https://www.usc-akpsi.com` as the deployed URL
+   (with `www`: GitHub only lets editors sign in on the exact address
+   registered here), then click **Create GitHub App**.
+4. GitHub opens. Create the app under your own account. Keystatic then writes
+   four variables to `.env` in the project folder. That file is gitignored.
+   **Never commit it or paste it anywhere public.**
+5. Follow the link to install the app. Choose **Only select repositories →
+   akpsi_website**.
+
+Your local `/keystatic` now saves to GitHub too. To go back to editing files
+locally, delete the line from `.env.local` and restart `npm run dev`.
+
+## 3. Give Vercel the same variables
+
+Vercel → the project → **Settings → Environment Variables**, environment
+**Production**. Add all five in one go:
+
+| Name | Value |
+| --- | --- |
+| `NEXT_PUBLIC_KEYSTATIC_STORAGE` | `github` |
+| `KEYSTATIC_GITHUB_CLIENT_ID` | from `.env` |
+| `KEYSTATIC_GITHUB_CLIENT_SECRET` | from `.env` |
+| `KEYSTATIC_SECRET` | from `.env` |
+| `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` | from `.env` |
+
+Then **Deployments → latest production → Redeploy**. Variables only apply to
+new builds. If the build fails with "Missing required config in Keystatic", one
+of the last four is missing or misspelled. The previous version stays live until
+a build succeeds.
+
+## 4. Add exec members
+
+For each editor: repo **Settings → Collaborators → Add people**, role **Write**.
+They need a GitHub account and must accept the email invite. The first time
+they open `/keystatic`, GitHub asks them to authorize the app.
+
+Write access also lets someone change code on GitHub directly, so add only
+current exec. Remove people when their term ends; the same page does that.
+
+## 5. Check it works
+
+Open https://www.usc-akpsi.com/keystatic, change one word somewhere, and save.
+A commit appears on `main`, and Vercel's Deployments page shows a new production
+build. Change the word back the same way.
+
+## If something goes wrong
+
+- **Can't sign in / "redirect_uri mismatch".** The address you're on isn't
+  registered with the app. Use `www.usc-akpsi.com`, or add the address under
+  the app's settings at github.com/settings/apps → Callback URLs, ending in
+  `/api/keystatic/github/oauth/callback`.
+- **Saving fails with a permissions error.** The person isn't a collaborator
+  with Write access, or the app isn't installed on the repo (step 2.5).
+- **Saved, but the site didn't change.** Check Vercel → Deployments. A failed
+  build shows the reason, usually a required field left empty, and names the file.
+- **`main` gets branch protection that requires pull requests.** Direct saves
+  will then fail. Editors can still use the branch picker at the top of the
+  editor to save to a branch and open a PR.

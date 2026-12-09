@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import type { Member } from "@/types";
-import { getMemberKey } from "@/lib/utils";
+import { photoVariants } from "@/lib/utils";
 
 interface OptimizedMemberCardProps {
   member: Member;
@@ -20,12 +20,7 @@ export default function OptimizedMemberCard({
   const [isInView, setIsInView] = useState(false);
   const [hasError, setHasError] = useState(false);
   const cardRef = useRef<HTMLButtonElement>(null);
-  const memberKey = getMemberKey(member.photo);
-
-  // Optimized image paths
-  const webpSrc = `/images/members/optimized/webp/${memberKey}.webp`;
-  const jpgSrc = `/images/members/optimized/jpg/${memberKey}.jpg`;
-  const blurSrc = `/images/members/optimized/blur/${memberKey}.jpg`;
+  const { webp: webpSrc, jpg: jpgSrc, blur: blurSrc } = photoVariants(member.photo);
 
   // Intersection Observer for lazy loading
   useEffect(() => {

@@ -9,6 +9,34 @@ export interface Member {
   isExec: boolean;
   isAlumni?: boolean;
   description?: string;
+  /** Position within its pledge class; unset entries sort last, by name. */
+  order?: number;
+  /** Position on the executive board; only meaningful when isExec. */
+  execOrder?: number;
+}
+
+export interface Mentor {
+  id: string;
+  name: string;
+  /** Slug of the AZ group this mentor belongs to (e.g. "azc"). */
+  group: string;
+  photo: string;
+  linkedin?: string;
+  description: string;
+  order?: number;
+}
+
+export interface AzGroup {
+  /** Slug; also the section's anchor id on the careers page (e.g. "azc"). */
+  id: string;
+  badge: string;
+  title: string;
+  /** Short name used for the track buttons and "<track> Mentor" labels. */
+  track: string;
+  tagline: string;
+  benefits: { title: string; description: string }[];
+  order?: number;
+  mentors: Mentor[];
 }
 
 export interface Event {
@@ -40,16 +68,8 @@ export interface Company {
   logo: string;
 }
 
-export interface Value {
-  id: string;
-  title: string;
-  description: string;
-  icon: string;
-}
-
 export interface Photo {
   id: string;
   src: string;
-  caption: string;
-  size: "small" | "medium" | "large";
+  alt: string;
 }

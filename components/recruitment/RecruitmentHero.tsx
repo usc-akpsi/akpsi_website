@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import Button from "@/components/ui/Button";
 
@@ -12,9 +12,6 @@ const FaultyTerminal = dynamic(() => import("../ui/FaultyTerminal"), {
   ),
 });
 
-// Application deadline: January 31, 2026 at 11:59 PM PST
-const DEADLINE = new Date("2026-02-01T07:59:00Z"); // UTC equivalent of Jan 31, 2026 11:59 PM PST
-
 interface TimeLeft {
   days: number;
   hours: number;
@@ -22,9 +19,8 @@ interface TimeLeft {
   seconds: number;
 }
 
-function calculateTimeLeft(): TimeLeft {
-  const now = new Date();
-  const difference = DEADLINE.getTime() - now.getTime();
+function calculateTimeLeft(deadline: Date): TimeLeft {
+  const difference = deadline.getTime() - Date.now();
 
   if (difference <= 0) {
     return { days: 0, hours: 0, minutes: 0, seconds: 0 };
@@ -38,20 +34,40 @@ function calculateTimeLeft(): TimeLeft {
   };
 }
 
-function CountdownTimer({ isLoaded }: Readonly<{ isLoaded: boolean }>) {
+// Fixed time zone so the server and browser render the same label.
+function formatDeadline(deadline: Date): string {
+  const date = deadline.toLocaleDateString("en-US", {
+    timeZone: "America/Los_Angeles",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+  const time = deadline.toLocaleTimeString("en-US", {
+    timeZone: "America/Los_Angeles",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZoneName: "short",
+  });
+  return `${date} at ${time}`;
+}
+
+function CountdownTimer({
+  deadline,
+  isLoaded,
+}: Readonly<{ deadline: Date; isLoaded: boolean }>) {
   // Initialize with null to avoid hydration mismatch - time will be calculated client-side only
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 
   useEffect(() => {
     // Set initial time on client
-    setTimeLeft(calculateTimeLeft());
+    setTimeLeft(calculateTimeLeft(deadline));
 
     const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft());
+      setTimeLeft(calculateTimeLeft(deadline));
     }, 1000);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [deadline]);
 
   const formatNumber = (num: number | undefined) =>
     num === undefined ? "--" : num.toString().padStart(2, "0");
@@ -119,8 +135,20 @@ function CountdownTimer({ isLoaded }: Readonly<{ isLoaded: boolean }>) {
   );
 }
 
-export default function RecruitmentHero() {
+export default function RecruitmentHero({
+  applicationFormUrl,
+  applicationDeadline,
+}: Readonly<{
+  applicationFormUrl: string | null;
+  /** ISO timestamp; the deadline label and countdown show only when set. */
+  applicationDeadline: string | null;
+}>) {
   const [isLoaded, setIsLoaded] = useState(false);
+  const deadline = useMemo(
+    () => (applicationDeadline ? new Date(applicationDeadline) : null),
+    [applicationDeadline],
+  );
+  const applicationsOpen = applicationFormUrl !== null;
 
   useEffect(() => {
     const timer = setTimeout(() => setIsLoaded(true), 100);
@@ -154,18 +182,20 @@ export default function RecruitmentHero() {
 
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
         {/* Application status badge */}
-        {/* <div
-          className={`
+        {applicationsOpen && (
+          <div
+            className={`
             inline-flex items-center gap-2 px-4 py-2 
             bg-white/10 backdrop-blur-md border border-white/30 rounded-full 
             text-white text-sm font-medium mb-8 shadow-lg
             transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]
             ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
           `}
-        >
-          <span className="w-2 h-2 bg-white rounded-full animate-pulse shadow-sm" />{" "}
-          Applications Open
-        </div> */}
+          >
+            <span className="w-2 h-2 bg-white rounded-full animate-pulse shadow-sm" />{" "}
+            Applications Open
+          </div>
+        )}
 
         {/* Main heading */}
         <h1
@@ -180,34 +210,40 @@ export default function RecruitmentHero() {
         </h1>
 
         {/* Deadline label */}
-        {/* <p
-          className={`
+        {deadline && (
+          <p
+            className={`
             text-xl md:text-2xl text-white mb-8
             flex flex-col md:block items-center md:items-start
             transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] delay-150
             ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
           `}
-        >
-          <span>Application Deadline:</span>
-          <span className="md:inline"> January 31, 2026 at 11:59 PM PST</span>
-        </p> */}
+          >
+            <span>Application Deadline:</span>
+            <span className="md:inline"> {formatDeadline(deadline)}</span>
+          </p>
+        )}
 
         {/* Countdown Timer */}
-        {/* <div className="mb-12">
-          <CountdownTimer isLoaded={isLoaded} />
-        </div> */}
+        {deadline && (
+          <div className="mb-12">
+            <CountdownTimer deadline={deadline} isLoaded={isLoaded} />
+          </div>
+        )}
 
         {/* CTA */}
-        {/* <div
-          className={`
+        {applicationFormUrl && (
+          <div
+            className={`
             transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] delay-300
             ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
           `}
-        >
-          <Button href="https://forms.gle/KdCtcFGN2gywZwRY6" variant="primary" size="lg">
-            Apply Now
-          </Button>
-        </div> */}
+          >
+            <Button href={applicationFormUrl} variant="primary" size="lg">
+              Apply Now
+            </Button>
+          </div>
+        )}
       </div>
       {/* Scroll indicator */}
       <div

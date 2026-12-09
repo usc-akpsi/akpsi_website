@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { APPLICATION_FORM_URL } from "@/lib/site";
 
 const navLinks = [
   { href: "/", label: "About Us" },
@@ -13,7 +12,9 @@ const navLinks = [
   { href: "/members", label: "Members" },
 ];
 
-export default function Navbar() {
+export default function Navbar({
+  applicationFormUrl,
+}: Readonly<{ applicationFormUrl: string | null }>) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
@@ -112,9 +113,9 @@ export default function Navbar() {
         </div>
 
         {/* Interest Form Button — when hidden, a same-width spacer keeps the nav links in place */}
-        {APPLICATION_FORM_URL ? (
+        {applicationFormUrl ? (
           <a
-            href={APPLICATION_FORM_URL}
+            href={applicationFormUrl}
             target="_blank"
             rel="noopener noreferrer"
             className={`
@@ -210,9 +211,9 @@ export default function Navbar() {
               </Link>
             );
           })}
-          {APPLICATION_FORM_URL && (
+          {applicationFormUrl && (
             <a
-              href={APPLICATION_FORM_URL}
+              href={applicationFormUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setIsMobileMenuOpen(false)}

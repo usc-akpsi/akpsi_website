@@ -1,13 +1,12 @@
 import Image from "next/image";
 import { optimizedMemberPhoto } from "@/lib/utils";
-import members from "@/data/members.json";
 import type { Member } from "@/types";
 import SectionHeader from "@/components/ui/SectionHeader";
 
-const membersData: Member[] = members;
-const alumni = membersData.filter((member) => member.isAlumni);
-
-export default function AlumniSpotlight() {
+export default function AlumniSpotlight({
+  members,
+}: Readonly<{ members: Member[] }>) {
+  const alumni = members.filter((member) => member.isAlumni);
   if (alumni.length === 0) return null;
 
   return (

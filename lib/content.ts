@@ -1,0 +1,367 @@
+// Build-time loaders for everything under content/. These files are edited
+// through the CMS, so each loader validates the fields the site depends on and
+// fails the build with the offending file's path rather than rendering a
+// half-broken page.
+import fs from "node:fs";
+import path from "node:path";
+import { isIconName, type IconName } from "@/lib/icons";
+import { pacificTimeToIso } from "@/lib/time";
+import type {
+  AzGroup,
+  Company,
+  Event,
+  FAQ,
+  Member,
+  Mentor,
+  Photo,
+  Testimonial,
+} from "@/types";
+
+const CONTENT_DIR = path.join(process.cwd(), "content");
+
+type Json = Record<string, unknown>;
+
+class ContentError extends Error {
+  constructor(file: string, problem: string) {
+    super(`content/${file}: ${problem}`);
+    this.name = "ContentError";
+  }
+}
+
+function readJson(file: string): Json {
+  const fullPath = path.join(CONTENT_DIR, file);
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(fs.readFileSync(fullPath, "utf8"));
+  } catch (error) {
+    throw new ContentError(
+      file,
+      `could not be read as JSON (${(error as Error).message})`,
+    );
+  }
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+    throw new ContentError(file, "expected a JSON object");
+  }
+  return parsed as Json;
+}
+
+/** Every entry of a collection folder, keyed by its file name (the slug). */
+function readCollection(
+  dir: string,
+): { slug: string; file: string; data: Json }[] {
+  return fs
+    .readdirSync(path.join(CONTENT_DIR, dir))
+    .filter((name) => name.endsWith(".json"))
+    .sort()
+    .map((name) => {
+      const file = `${dir}/${name}`;
+      return { slug: name.replace(/\.json$/, ""), file, data: readJson(file) };
+    });
+}
+
+function requireString(data: Json, key: string, file: string): string {
+  const value = data[key];
+  if (typeof value !== "string" || value.trim() === "") {
+    throw new ContentError(file, `"${key}" is required`);
+  }
+  return value;
+}
+
+function optionalString(data: Json, key: string): string | undefined {
+  const value = data[key];
+  return typeof value === "string" && value.trim() !== "" ? value : undefined;
+}
+
+function optionalNumber(data: Json, key: string): number | undefined {
+  const value = data[key];
+  return typeof value === "number" && Number.isFinite(value)
+    ? value
+    : undefined;
+}
+
+function requireList(data: Json, key: string, file: string): Json[] {
+  const value = data[key];
+  if (!Array.isArray(value))
+    throw new ContentError(file, `"${key}" must be a list`);
+  return value as Json[];
+}
+
+function requireIcon(data: Json, file: string): IconName {
+  const icon = requireString(data, "icon", file);
+  if (!isIconName(icon)) throw new ContentError(file, `unknown icon "${icon}"`);
+  return icon;
+}
+
+/** Entries with an explicit order come first (ascending); the rest follow alphabetically. */
+function byOrderThenLabel<T>(
+  order: (item: T) => number | undefined,
+  label: (item: T) => string,
+) {
+  return (a: T, b: T) => {
+    const oa = order(a) ?? Number.POSITIVE_INFINITY;
+    const ob = order(b) ?? Number.POSITIVE_INFINITY;
+    return oa === ob ? label(a).localeCompare(label(b)) : oa - ob;
+  };
+}
+
+// ---------------------------------------------------------------- members
+
+export function getMembers(): Member[] {
+  return readCollection("members")
+    .map(({ slug, file, data }) => ({
+      id: slug,
+      name: requireString(data, "name", file),
+      role: optionalString(data, "role"),
+      major: optionalString(data, "major"),
+      pledgeClass: optionalString(data, "pledgeClass"),
+      photo: requireString(data, "photo", file),
+      linkedin: optionalString(data, "linkedin"),
+      description: optionalString(data, "description"),
+      isExec: data.isExec === true,
+      isAlumni: data.isAlumni === true,
+      order: optionalNumber(data, "order"),
+      execOrder: optionalNumber(data, "execOrder"),
+    }))
+    .sort(
+      byOrderThenLabel(
+        (m) => m.order,
+        (m) => m.name,
+      ),
+    );
+}
+
+export function getExecBoard(): Member[] {
+  return getMembers()
+    .filter((member) => member.isExec)
+    .sort(
+      byOrderThenLabel(
+        (m) => m.execOrder,
+        (m) => m.name,
+      ),
+    );
+}
+
+// ---------------------------------------------------------------- careers
+
+export function getAzGroups(): AzGroup[] {
+  const mentors = getMentors();
+  const groups = readCollection("az-groups").map(({ slug, file, data }) => ({
+    id: slug,
+    badge: requireString(data, "badge", file),
+    title: requireString(data, "title", file),
+    track: requireString(data, "track", file),
+    tagline: requireString(data, "tagline", file),
+    benefits: requireList(data, "benefits", file).map((benefit) => ({
+      title: requireString(benefit, "title", file),
+      description: requireString(benefit, "description", file),
+    })),
+    order: optionalNumber(data, "order"),
+    mentors: mentors.filter((mentor) => mentor.group === slug),
+  }));
+
+  const groupIds = new Set(groups.map((group) => group.id));
+  for (const mentor of mentors) {
+    if (!groupIds.has(mentor.group)) {
+      throw new ContentError(
+        `mentors/${mentor.id}.json`,
+        `unknown AZ group "${mentor.group}"`,
+      );
+    }
+  }
+  return groups.sort(
+    byOrderThenLabel(
+      (g) => g.order,
+      (g) => g.title,
+    ),
+  );
+}
+
+function getMentors(): Mentor[] {
+  return readCollection("mentors")
+    .map(({ slug, file, data }) => ({
+      id: slug,
+      name: requireString(data, "name", file),
+      group: requireString(data, "group", file),
+      photo: requireString(data, "photo", file),
+      linkedin: optionalString(data, "linkedin"),
+      description: requireString(data, "description", file),
+      order: optionalNumber(data, "order"),
+    }))
+    .sort(
+      byOrderThenLabel(
+        (m) => m.order,
+        (m) => m.name,
+      ),
+    );
+}
+
+export function getCareersContent(): {
+  azGroupsIntro: string;
+  testimonials: Testimonial[];
+} {
+  const file = "careers.json";
+  const data = readJson(file);
+  return {
+    azGroupsIntro: requireString(data, "azGroupsIntro", file),
+    testimonials: requireList(data, "testimonials", file).map((t, i) => ({
+      id: String(i + 1),
+      name: requireString(t, "name", file),
+      photo: requireString(t, "photo", file),
+      quote: requireString(t, "quote", file),
+      title: requireString(t, "title", file),
+    })),
+  };
+}
+
+// ---------------------------------------------------------------- shared lists
+
+export function getCompanies(): Company[] {
+  const file = "companies.json";
+  return requireList(readJson(file), "companies", file).map((c, i) => ({
+    id: String(i + 1),
+    name: requireString(c, "name", file),
+    logo: requireString(c, "logo", file),
+  }));
+}
+
+export function getGallery(): Photo[] {
+  const file = "gallery.json";
+  return requireList(readJson(file), "photos", file).map((p, i) => ({
+    id: String(i + 1),
+    src: requireString(p, "src", file),
+    alt: requireString(p, "alt", file),
+  }));
+}
+
+// ---------------------------------------------------------------- recruitment
+
+export interface IconCard {
+  id: string;
+  title: string;
+  description: string;
+  icon: IconName;
+}
+
+export interface Requirement {
+  id: string;
+  title: string;
+  subtitle: string;
+  icon: IconName;
+}
+
+export interface RecruitmentContent {
+  semester: string;
+  applicationFormUrl: string | null;
+  /** ISO timestamp; null when no deadline is announced. */
+  applicationDeadline: string | null;
+  events: Event[];
+  whyJoin: IconCard[];
+  values: IconCard[];
+  eligibility: Requirement[];
+  eligibilityNote: string | null;
+  faq: FAQ[];
+}
+
+export function getRecruitment(): RecruitmentContent {
+  const file = "recruitment.json";
+  const data = readJson(file);
+
+  const rawDeadline = optionalString(data, "applicationDeadline");
+  const deadline = rawDeadline ? pacificTimeToIso(rawDeadline) : null;
+  if (rawDeadline && deadline === null) {
+    throw new ContentError(
+      file,
+      `"applicationDeadline" is not a valid date: ${rawDeadline}`,
+    );
+  }
+
+  const iconCards = (key: string): IconCard[] =>
+    requireList(data, key, file).map((card, i) => ({
+      id: String(i + 1),
+      title: requireString(card, "title", file),
+      description: requireString(card, "description", file),
+      icon: requireIcon(card, file),
+    }));
+
+  return {
+    semester: requireString(data, "semester", file),
+    applicationFormUrl: optionalString(data, "applicationFormUrl") ?? null,
+    applicationDeadline: deadline,
+    events: requireList(data, "events", file).map((e, i) => ({
+      id: String(i + 1),
+      name: requireString(e, "name", file),
+      date: requireString(e, "date", file),
+      time: optionalString(e, "time"),
+      location: optionalString(e, "location"),
+      description: requireString(e, "description", file),
+    })),
+    whyJoin: iconCards("whyJoin"),
+    values: iconCards("values"),
+    eligibility: requireList(data, "eligibility", file).map((r, i) => ({
+      id: String(i + 1),
+      title: requireString(r, "title", file),
+      subtitle: requireString(r, "subtitle", file),
+      icon: requireIcon(r, file),
+    })),
+    eligibilityNote: optionalString(data, "eligibilityNote") ?? null,
+    faq: requireList(data, "faq", file).map((q, i) => ({
+      id: String(i + 1),
+      question: requireString(q, "question", file),
+      answer: requireString(q, "answer", file),
+    })),
+  };
+}
+
+// ---------------------------------------------------------------- site-wide
+
+export interface Stat {
+  value: string;
+  label: string;
+}
+
+export interface SiteSettings {
+  heroTagline: string;
+  heroSubtitle: string;
+  aboutHeading: string;
+  aboutParagraphs: string[];
+  stats: Stat[];
+  footerTagline: string;
+  contactEmail: string;
+  instagramHandle: string | null;
+}
+
+export function getSiteSettings(): SiteSettings {
+  const file = "settings.json";
+  const data = readJson(file);
+  const paragraphs = requireList(data, "aboutParagraphs", file);
+  if (!paragraphs.every((p) => typeof p === "string")) {
+    throw new ContentError(file, `"aboutParagraphs" must be a list of text`);
+  }
+  return {
+    heroTagline: requireString(data, "heroTagline", file),
+    heroSubtitle: requireString(data, "heroSubtitle", file),
+    aboutHeading: requireString(data, "aboutHeading", file),
+    aboutParagraphs: paragraphs as unknown as string[],
+    stats: requireList(data, "stats", file).map((s) => ({
+      value: requireString(s, "value", file),
+      label: requireString(s, "label", file),
+    })),
+    footerTagline: requireString(data, "footerTagline", file),
+    contactEmail: requireString(data, "contactEmail", file),
+    instagramHandle:
+      optionalString(data, "instagramHandle")?.replace(/^@/, "") ?? null,
+  };
+}
+
+export function getHomeContent(): { whatYouGet: IconCard[] } {
+  const file = "home.json";
+  const data = readJson(file);
+  return {
+    whatYouGet: requireList(data, "whatYouGet", file).map((card, i) => ({
+      id: String(i + 1),
+      title: requireString(card, "title", file),
+      description: requireString(card, "description", file),
+      icon: requireIcon(card, file),
+    })),
+  };
+}

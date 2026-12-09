@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { Icon } from "@/lib/icons";
+import type { IconCard } from "@/lib/content";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 // Register plugin
@@ -9,74 +11,11 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const cards = [
-  {
-    id: "1",
-    title: "5+ Career Tracks",
-    icon: (
-      <svg
-        className="w-8 h-8"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={1.5}
-          d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"
-        />
-      </svg>
-    ),
-    content:
-      "Specialized programs in Investment Banking, Consulting, Product Management, Computer Science, Marketing and more to accelerate your career.",
-  },
-  {
-    id: "2",
-    title: "Lasting Brotherhood",
-    icon: (
-      <svg
-        className="w-8 h-8"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={1.5}
-          d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-        />
-      </svg>
-    ),
-    content:
-      "Join a network of 500+ alumni at top firms. Build genuine friendships that extend far beyond your time at USC. From your time in Alpha Kappa Psi to your future career, we're here for you.",
-  },
-  {
-    id: "3",
-    title: "Close Cohorts",
-    icon: (
-      <svg
-        className="w-8 h-8"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={1.5}
-          d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
-        />
-      </svg>
-    ),
-    content:
-      "Intimate class sizes ensure personalized mentorship, deeper connections, and more meaningful professional development. You'll be part of a small group of brothers who are there for you every step of the way.",
-  },
-];
-
 // Card component with glassmorphism design
-function Card({ card, index }: { card: (typeof cards)[0]; index: number }) {
+function Card({
+  card,
+  index,
+}: Readonly<{ card: IconCard; index: number }>) {
   const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -168,7 +107,9 @@ function Card({ card, index }: { card: (typeof cards)[0]; index: number }) {
             boxShadow: "0 8px 24px -4px rgba(37, 99, 235, 0.5)",
           }}
         />
-        <span className="relative z-10">{card.icon}</span>
+        <span className="relative z-10">
+          <Icon name={card.icon} className="w-8 h-8" />
+        </span>
       </div>
 
       {/* Title */}
@@ -177,7 +118,7 @@ function Card({ card, index }: { card: (typeof cards)[0]; index: number }) {
       </h3>
 
       {/* Content */}
-      <p className="relative z-10 text-secondary-dark/70 leading-relaxed">{card.content}</p>
+      <p className="relative z-10 text-secondary-dark/70 leading-relaxed">{card.description}</p>
 
       {/* Accent light beam on hover */}
       <div
@@ -190,7 +131,9 @@ function Card({ card, index }: { card: (typeof cards)[0]; index: number }) {
   );
 }
 
-export default function WhatYouWillGet() {
+export default function WhatYouWillGet({
+  cards,
+}: Readonly<{ cards: IconCard[] }>) {
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);

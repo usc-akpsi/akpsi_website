@@ -3,7 +3,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import events from "@/data/events.json";
 import type { Event } from "@/types";
 
 // Register plugin
@@ -11,7 +10,6 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const eventsData: Event[] = events;
 
 // Individual event card with scroll detection
 function TimelineEvent({
@@ -176,7 +174,10 @@ function TimelineEvent({
   );
 }
 
-export default function RushTimeline() {
+export default function RushTimeline({
+  semester,
+  events: eventsData,
+}: Readonly<{ semester: string; events: Event[] }>) {
   const [expandedEvent, setExpandedEvent] = useState<string | null>(
     eventsData[0]?.id || null
   );
@@ -236,7 +237,7 @@ export default function RushTimeline() {
         {/* Header */}
         <div ref={headerRef} className="text-center mb-16 md:mb-20">
           <span className="inline-block text-sm font-medium tracking-[0.2em] uppercase text-accent mb-4">
-            Spring 2027
+            {semester}
           </span>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-secondary-light mb-4 uppercase">
             Rush Timeline

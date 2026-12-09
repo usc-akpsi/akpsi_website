@@ -1,0 +1,19 @@
+{
+  "whatYouGet": [
+    {
+      "title": "5+ Career Tracks",
+      "description": "Specialized programs in Investment Banking, Consulting, Product Management, Computer Science, Marketing and more to accelerate your career.",
+      "icon": "badge-check"
+    },
+    {
+      "title": "Lasting Brotherhood",
+      "description": "Join a network of 500+ alumni at top firms. Build genuine friendships that extend far beyond your time at USC. From your time in Alpha Kappa Psi to your future career, we're here for you.",
+      "icon": "users"
+    },
+    {
+      "title": "Close Cohorts",
+      "description": "Intimate class sizes ensure personalized mentorship, deeper connections, and more meaningful professional development. You'll be part of a small group of brothers who are there for you every step of the way.",
+      "icon": "user-group"
+    }
+  ]
+}

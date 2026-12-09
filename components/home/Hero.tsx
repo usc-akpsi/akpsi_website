@@ -2,9 +2,19 @@
 
 import { useEffect, useState } from "react";
 import Button from "@/components/ui/Button";
-import { APPLICATION_FORM_URL } from "@/lib/site";
 import CloudBackground from "@/components/ui/CloudBackground";
-export default function Hero() {
+
+export default function Hero({
+  tagline,
+  subtitle,
+  semester,
+  applicationFormUrl,
+}: Readonly<{
+  tagline: string;
+  subtitle: string;
+  semester: string;
+  applicationFormUrl: string | null;
+}>) {
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
@@ -26,7 +36,7 @@ export default function Hero() {
             ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
           `}
         >
-          USC's Premier Co-Ed Business Fraternity
+          {tagline}
         </p>
 
         {/* Main heading */}
@@ -49,8 +59,7 @@ export default function Hero() {
             ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
           `}
         >
-          Building future leaders through professional development, lifelong
-          brotherhood, and career excellence since 1922.
+          {subtitle}
         </p>
 
         {/* CTA */}
@@ -61,9 +70,9 @@ export default function Hero() {
             ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
           `}
         >
-          {APPLICATION_FORM_URL && (
-            <Button href={APPLICATION_FORM_URL} variant="primary" size="lg">
-              Apply for Spring 2027
+          {applicationFormUrl && (
+            <Button href={applicationFormUrl} variant="primary" size="lg">
+              Apply for {semester}
             </Button>
           )}
           <Button href="/careers" variant="outline" size="lg">
