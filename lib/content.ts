@@ -114,7 +114,7 @@ export function getMembers(): Member[] {
       role: optionalString(data, "role"),
       major: optionalString(data, "major"),
       pledgeClass: optionalString(data, "pledgeClass"),
-      photo: requireString(data, "photo", file),
+      photo: optionalString(data, "photo"),
       linkedin: optionalString(data, "linkedin"),
       description: optionalString(data, "description"),
       isExec: data.isExec === true,

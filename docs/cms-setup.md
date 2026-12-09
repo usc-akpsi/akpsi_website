@@ -80,3 +80,21 @@ build. Change the word back the same way.
 - **`main` gets branch protection that requires pull requests.** Direct saves
   will then fail. Editors can still use the branch picker at the top of the
   editor to save to a branch and open a PR.
+
+## Importing a new pledge class
+
+Exec can add a whole class from the new-member Google Form at
+**https://www.usc-akpsi.com/keystatic-import** (sign in at `/keystatic` first):
+
+1. In Drive, set the form's uploads folder to **Anyone with the link → Viewer**.
+2. In the response sheet, copy the header row and the new people's rows, then
+   paste them on the import page with the pledge class.
+3. Check the preview (real headshots appear as thumbnails), then press **Add**.
+   Everyone lands in one commit; people already on the site are skipped.
+4. Turn link sharing off again.
+
+Emails and phone numbers in the paste are ignored and never saved. Anyone whose
+headshot couldn't be downloaded shows a placeholder until a photo is uploaded in
+the editor. With the local `.env.local` switch on, this page on your machine
+also commits to `main`.
+

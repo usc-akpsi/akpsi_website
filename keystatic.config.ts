@@ -73,10 +73,10 @@ export default config({
         }),
         photo: fields.image({
           label: "Photo",
-          description: "A square headshot works best; it is resized automatically.",
+          description:
+            "A square headshot works best; it is resized automatically. Without one, a placeholder shows.",
           directory: "assets/members",
           publicPath: "/images/members/",
-          validation: { isRequired: true },
         }),
         linkedin: linkedinField,
         description: fields.text({ label: "Bio", multiline: true }),

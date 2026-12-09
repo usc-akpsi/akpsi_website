@@ -9,7 +9,10 @@ const nextConfig = {
   async redirects() {
     return editorAvailable
       ? []
-      : [{ source: '/keystatic/:path*', destination: '/', permanent: false }]
+      : [
+          { source: '/keystatic/:path*', destination: '/', permanent: false },
+          { source: '/keystatic-import', destination: '/', permanent: false },
+        ]
   },
   images: {
     // Optimize image formats

@@ -3,7 +3,8 @@ export interface Member {
   name: string;
   role?: string;
   major?: string;
-  photo: string;
+  /** Missing for members imported without a headshot; a placeholder renders. */
+  photo?: string;
   linkedin?: string;
   pledgeClass?: string;
   isExec: boolean;
