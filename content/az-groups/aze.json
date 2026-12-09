@@ -1,0 +1,29 @@
+{
+  "badge": "AZ Entrepreneurship",
+  "title": "Entrepreneurship",
+  "track": "Entrepreneurship",
+  "tagline": "Learn to launch and grow a startup, from first idea to investor pitch.",
+  "benefits": [
+    {
+      "title": "Startup Fundamentals",
+      "description": "Learn essential startup concepts and business formation methodologies to build a solid foundation for your venture."
+    },
+    {
+      "title": "Venture Capital Basics",
+      "description": "Gain an understanding of venture capital principles and funding strategies crucial for securing investment and scaling your startup."
+    },
+    {
+      "title": "Practical Experience",
+      "description": "Engage in hands-on activities and projects, including creating a startup pitch deck, financial statements, and a Figma mockup."
+    },
+    {
+      "title": "Product Development",
+      "description": "Develop a tangible product, prepare a comprehensive VC ask, and create a trajectory plan, equipping you with practical skills for launching and managing a startup."
+    },
+    {
+      "title": "Workshops & Bootcamps",
+      "description": "Participate in hands-on workshops and bootcamps that focus on key skills for entrepreneurs, including product development, business strategy, and marketing."
+    }
+  ],
+  "order": 6
+}

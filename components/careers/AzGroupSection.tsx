@@ -93,9 +93,11 @@ function MentorCard({
           <p className="text-accent text-sm font-medium mb-2">
             {`${track} Mentor`}
           </p>
-          <p className="text-secondary-dark/60 text-sm leading-relaxed">
-            {mentor.description}
-          </p>
+          {mentor.description && (
+            <p className="text-secondary-dark/60 text-sm leading-relaxed">
+              {mentor.description}
+            </p>
+          )}
 
           {/* LinkedIn */}
           {mentor.linkedin && (

@@ -19,14 +19,14 @@ export interface ImportedMentorData {
   group: string;
   photo?: string;
   linkedin?: string;
-  description: string;
+  description?: string;
   order: number;
 }
 
 export interface ParsedMentorRow {
   row: number;
   name: string;
-  description: string;
+  description?: string;
   /** Raw answer from an optional "AZ group" column, resolved against the groups later. */
   groupAnswer?: string;
 }
@@ -78,10 +78,7 @@ export function parseMentorPaste(text: string): MentorParseResult {
     const key = normalizeName(name);
     if (seen.has(key)) return void rejected.push({ row, name, reason: "Appears more than once in this paste" });
     seen.add(key);
-    const description = paragraphAnswer(get("description"));
-    if (!description) return void rejected.push({ row, name, reason: "Description is empty (the site needs one)" });
-
-    rows.push({ row, name, description, groupAnswer: answer(get("group")) });
+    rows.push({ row, name, description: paragraphAnswer(get("description")), groupAnswer: answer(get("group")) });
   });
 
   return { rows, rejected, headerFound: header !== null };

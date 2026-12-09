@@ -24,7 +24,7 @@ export interface Mentor {
   /** Missing when their member profile had no headshot; a placeholder renders. */
   photo?: string;
   linkedin?: string;
-  description: string;
+  description?: string;
   order?: number;
 }
 
