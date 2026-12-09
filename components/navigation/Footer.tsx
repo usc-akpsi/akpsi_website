@@ -208,18 +208,6 @@ export default function Footer({
             &copy; {new Date().getFullYear()} Alpha Kappa Psi — University of
             Southern California
           </p>
-          <p className="text-black/40 text-xs mt-2">
-            Made by{" "}
-            <a
-              href="https://mykeachen.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:text-black/60 transition-colors"
-            >
-              Myke Chen
-            </a>{" "}
-            S25
-          </p>
         </div>
       </div>
     </footer>
