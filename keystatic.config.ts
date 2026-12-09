@@ -120,11 +120,7 @@ export default config({
           publicPath: "/images/mentors/",
         }),
         linkedin: linkedinField,
-        description: fields.text({
-          label: "Bio",
-          multiline: true,
-          validation: { isRequired: true },
-        }),
+        description: fields.text({ label: "Bio", multiline: true }),
         order: orderField("Position within their AZ group (lower first)."),
       },
     }),

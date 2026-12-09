@@ -22,7 +22,7 @@ const READ_CONCURRENCY = 8;
 export interface MentorPreviewRow {
   row: number;
   name: string;
-  description: string;
+  description?: string;
   matches: { slug: string; strength: MatchStrength }[];
   /** The member chosen for this person: the editor's choice, else the automatic match. */
   member?: string;

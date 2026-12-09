@@ -1,0 +1,29 @@
+{
+  "badge": "AZ Accounting",
+  "title": "Accounting",
+  "track": "Accounting",
+  "tagline": "Explore accounting careers and prepare to land offers at top firms, including the Big 4.",
+  "benefits": [
+    {
+      "title": "Understanding the Industry",
+      "description": "Explore various accounting career paths, including audit, tax, advisory, and financial due diligence (FDD), and gain insights into top firms such as the Big 4. Learn how these specializations impact different industries and what skills are required to excel in each field."
+    },
+    {
+      "title": "Expanding Your Network",
+      "description": "Build a strong professional network by connecting with fellow accounting students, firm recruiters, and seasoned professionals. Discover opportunities for networking events, career fairs, and coffee chats that can open doors to internships and full-time roles."
+    },
+    {
+      "title": "Navigating the Recruiting Process",
+      "description": "Understand the recruiting timeline for accounting positions and learn how to prepare for each phase. Get tips on optimizing your resume, securing internships, and attending recruiting events to stand out and increase your chances of landing offers at top firms."
+    },
+    {
+      "title": "Coffee Chat and Interview Prep",
+      "description": "Prepare for interviews by participating in mock sessions, learning behavioral interview techniques, and practicing common technical questions. Gain insights into what firms are looking for during the interview process and how to showcase your strengths effectively."
+    },
+    {
+      "title": "Professional Certifications and Development",
+      "description": "Explore the benefits of earning certifications such as CPA, CFA, and CMA. Understand the requirements, preparation strategies, and career advantages of these certifications to set yourself apart and build a successful long-term accounting career."
+    }
+  ],
+  "order": 7
+}

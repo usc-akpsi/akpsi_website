@@ -184,7 +184,7 @@ function getMentors(): Mentor[] {
       group: requireString(data, "group", file),
       photo: optionalString(data, "photo"),
       linkedin: optionalString(data, "linkedin"),
-      description: requireString(data, "description", file),
+      description: optionalString(data, "description"),
       order: optionalNumber(data, "order"),
     }))
     .sort(

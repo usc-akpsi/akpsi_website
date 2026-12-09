@@ -372,7 +372,7 @@ function MentorRow({
         </select>
       </td>
       <td className="px-4 py-3 align-top text-slate-700 max-w-md">
-        <p className="line-clamp-3 whitespace-pre-line">{row.description}</p>
+        <p className="line-clamp-3 whitespace-pre-line">{row.description ?? "—"}</p>
       </td>
     </tr>
   );
