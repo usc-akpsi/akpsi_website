@@ -124,8 +124,8 @@ Each AZ group's page (under **AZ Groups**) has:
 
 Anyone with write access to `usc-akpsi/akpsi_website` can sign in at `/keystatic`
 and save. The **usc-akpsi** GitHub account (sc.akpsi@gmail.com) is the admin and
-manages that list: sign in as usc-akpsi, open the editor's dashboard and press
-**Manage editors** (or go to `/keystatic-editors`). Invite people by GitHub
+manages that list: sign in as usc-akpsi, open the editor's account menu (your GitHub picture,
+the menu with **Log out**) and choose **Manage editors** (or go to `/keystatic-editors`). Invite people by GitHub
 username; they accept the email from GitHub, then sign in. Removing someone
 takes effect immediately.
 

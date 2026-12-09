@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AccountMenuLink from "./AccountMenuLink";
 import ImportShortcut from "./ImportShortcut";
 import KeystaticApp from "./keystatic";
 
@@ -13,6 +14,7 @@ export default function KeystaticLayout() {
       <body>
         <KeystaticApp />
         <ImportShortcut />
+        <AccountMenuLink />
       </body>
     </html>
   );

@@ -133,7 +133,17 @@ function errorResponse(error: unknown) {
   return Response.json({ error: "Something went wrong on the server. Nothing was changed." }, { status: 500 });
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  // ?check=1: whether to offer "Manage editors" in the editor's account menu.
+  if (new URL(request.url).searchParams.has("check")) {
+    try {
+      await signedInAdmin();
+      return Response.json({ isAdmin: true });
+    } catch (error) {
+      if (error instanceof ImportError && [401, 403, 404].includes(error.status)) return Response.json({ isAdmin: false });
+      return errorResponse(error);
+    }
+  }
   try {
     const { token, viewer } = await signedInAdmin();
     return Response.json(await listEditors(token, viewer));
