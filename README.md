@@ -88,7 +88,8 @@ alphazeta/
 Run `npm run dev` and open **http://localhost:3000/keystatic** to edit members,
 mentors, AZ groups, recruitment, page text, logos and the gallery in a form.
 Saving writes straight to the files in `content/` and `assets/`; commit them as usual.
-(Editing on the live site without a local checkout comes with GitHub mode.)
+Exec members edit the live site at `/keystatic` once GitHub mode is set up:
+see [docs/cms-setup.md](docs/cms-setup.md).
 
 The files can also be edited by hand. `lib/content.ts` reads them at build time and
 fails the build naming the file if a required field is missing. Leaving

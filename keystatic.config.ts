@@ -2,6 +2,7 @@
 // file shape in content/ that lib/content.ts reads; keep field keys and their
 // order in step with those files so saving an untouched entry changes nothing.
 import { collection, config, fields, singleton } from "@keystatic/core";
+import { EDITOR_REPO, EDITOR_STORAGE } from "@/lib/editor";
 import { ICONS } from "@/lib/icons";
 
 const iconOptions = Object.entries(ICONS).map(([value, icon]) => ({
@@ -38,7 +39,10 @@ const orderField = (description: string) =>
 const linkedinField = fields.url({ label: "LinkedIn URL" });
 
 export default config({
-  storage: { kind: "local" },
+  storage:
+    EDITOR_STORAGE === "github"
+      ? { kind: "github", repo: EDITOR_REPO }
+      : { kind: "local" },
   ui: {
     brand: { name: "AKPsi USC" },
     navigation: {

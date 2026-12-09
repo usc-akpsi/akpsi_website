@@ -1,5 +1,16 @@
+// Mirrors isEditorAvailable in lib/editor.ts: the content editor exists in dev,
+// or anywhere GitHub mode is switched on. Otherwise /keystatic goes home.
+const editorAvailable =
+  process.env.NEXT_PUBLIC_KEYSTATIC_STORAGE === 'github' ||
+  process.env.NODE_ENV === 'development'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return editorAvailable
+      ? []
+      : [{ source: '/keystatic/:path*', destination: '/', permanent: false }]
+  },
   images: {
     // Optimize image formats
     formats: ['image/avif', 'image/webp'],
