@@ -1,0 +1,124 @@
+{
+  "semester": "Spring 2027",
+  "events": [
+    {
+      "name": "Coffee Chats",
+      "date": "January 20 - 26, 2026",
+      "description": "Appointment only. Dress casual."
+    },
+    {
+      "name": "Meet the Chapter",
+      "date": "January 26, 2026",
+      "time": "7:00 - 9:00 PM",
+      "location": "1301 W 22nd Street",
+      "description": "Come meet our members and learn about what makes Alpha Kappa Psi unique. Business casual attire."
+    },
+    {
+      "name": "Speed Dating",
+      "date": "January 27, 2026",
+      "time": "7:00 - 9:00 PM",
+      "location": "1301 W 22nd Street",
+      "description": "Quick conversations with current members to find your fit. Business casual attire."
+    },
+    {
+      "name": "Applications Due",
+      "date": "January 30, 2026",
+      "time": "11:59 PM",
+      "description": "Submit your application by the deadline. Make sure all materials are complete."
+    },
+    {
+      "name": "Interviews",
+      "date": "February 2 - 3, 2026",
+      "description": "Invite-only. Business professional attire."
+    },
+    {
+      "name": "Mystery Event",
+      "date": "February 5, 2026",
+      "description": "Invite-only. Dress casual."
+    }
+  ],
+  "whyJoin": [
+    {
+      "title": "Professional Development",
+      "description": "Gain access to exclusive workshops, networking events, and mentorship opportunities that will accelerate your career growth.",
+      "icon": "badge-check"
+    },
+    {
+      "title": "Lifelong Brotherhood",
+      "description": "Build meaningful relationships that extend far beyond USC. Our tight-knit community supports you from college to career and beyond.",
+      "icon": "users"
+    },
+    {
+      "title": "Exclusive Opportunities",
+      "description": "Access our extensive alumni network, company partnerships, and exclusive events that open doors to internships and jobs.",
+      "icon": "bolt"
+    }
+  ],
+  "values": [
+    {
+      "title": "Brotherhood",
+      "description": "Fostering lifelong connections and support among members.",
+      "icon": "users"
+    },
+    {
+      "title": "Integrity",
+      "description": "Upholding the highest ethical standards in all endeavors.",
+      "icon": "shield-check"
+    },
+    {
+      "title": "Knowledge",
+      "description": "Cultivating intellectual growth and professional development.",
+      "icon": "book-open"
+    },
+    {
+      "title": "Unity",
+      "description": "Promoting collaboration and a shared sense of purpose.",
+      "icon": "hand-raised"
+    },
+    {
+      "title": "Service",
+      "description": "Dedicating time and resources to positively impact the community.",
+      "icon": "heart"
+    }
+  ],
+  "eligibility": [
+    {
+      "title": "Freshman–Junior",
+      "subtitle": "3+ Semesters Remaining",
+      "icon": "academic-cap"
+    },
+    {
+      "title": "3.0+ GPA",
+      "subtitle": "Minimum",
+      "icon": "badge-check"
+    },
+    {
+      "title": "All Majors",
+      "subtitle": "Welcome",
+      "icon": "book-open"
+    }
+  ],
+  "eligibilityNote": "No prior business experience required — we welcome students from all backgrounds.",
+  "faq": [
+    {
+      "question": "Who can apply to Alpha Kappa Psi?",
+      "answer": "We welcome students from all majors. The heart of Alpha Kappa Psi is our diverse community, and we strive to build a varied and inclusive class each semester."
+    },
+    {
+      "question": "What does the recruitment process look like?",
+      "answer": "Our recruitment process involves a variety of events, from in-person networking events to 1-1 coffee chats with active members. (See the recruitment timeline above.) Rushees must attend at least one asterisked event to fill out the written application but are encouraged to go to as many as possible. The more we get to know you, the better!"
+    },
+    {
+      "question": "What is one piece of advice for rushees?",
+      "answer": "Focus on being yourself and showing a genuine willingness to grow. We’re not looking for perfection or existing professional excellence; instead, we value those who are eager to learn and contribute as a team player. Don’t hesitate to engage with others, ask questions, and discover something new in each conversation!"
+    },
+    {
+      "question": "What industries do members typically go into?",
+      "answer": "Our members pursue diverse paths including consulting, investment banking, tech, marketing, entrepreneurship, and more. Our alumni work at companies like Goldman Sachs, McKinsey, Google, and various startups."
+    },
+    {
+      "question": "Are there membership dues?",
+      "answer": "Yes, there is a fee. This supports the planning and execution of memorable events for our members, including retreats, formals, and professional development opportunities."
+    }
+  ]
+}

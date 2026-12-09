@@ -5,13 +5,14 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-// Source member photos are multi-MB PNGs; scripts/optimize-member-images.sh
-// generates 400px versions keyed by filename. Always render those.
-export function getMemberKey(photoPath: string): string {
-  const filename = photoPath.split("/").pop() || ""
-  return filename.replace(/\.(png|jpg|jpeg|webp)$/i, "")
+// Photos in content/ point at full-size originals under assets/ (e.g.
+// "/images/members/<slug>/photo.png"); scripts/optimize-photos.mjs generates
+// small variants at the mirrored path under /images/optimized. Always render those.
+export function photoVariants(photoPath: string) {
+  const base = `/images/optimized${photoPath.replace(/^\/images/, "").replace(/\.[^./]+$/, "")}`
+  return { webp: `${base}.webp`, jpg: `${base}.jpg`, blur: `${base}.blur.jpg` }
 }
 
 export function optimizedMemberPhoto(photoPath: string): string {
-  return `/images/members/optimized/webp/${getMemberKey(photoPath)}.webp`
+  return photoVariants(photoPath).webp
 }

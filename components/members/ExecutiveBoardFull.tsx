@@ -5,16 +5,12 @@ import Image from "next/image";
 import { optimizedMemberPhoto } from "@/lib/utils";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import members from "@/data/members.json";
 import type { Member } from "@/types";
 
 // Register plugin
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
-
-const membersData: Member[] = members;
-const execMembers = membersData.filter((member) => member.isExec);
 
 function formatPledgeClass(pledgeClass: string): string {
   const regex = /(Spring|Fall)\s+(\d{4})/;
@@ -111,7 +107,9 @@ function MemberCard({ member }: { member: Member }) {
   );
 }
 
-export default function ExecutiveBoardFull() {
+export default function ExecutiveBoardFull({
+  execMembers,
+}: Readonly<{ execMembers: Member[] }>) {
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);

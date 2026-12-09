@@ -1,0 +1,112 @@
+{
+  "photos": [
+    {
+      "src": "/images/gallery/photos/0/src.jpg",
+      "alt": "Gallery Image 1"
+    },
+    {
+      "src": "/images/gallery/photos/1/src.jpg",
+      "alt": "Gallery Image 2"
+    },
+    {
+      "src": "/images/gallery/photos/2/src.jpg",
+      "alt": "Gallery Image 3"
+    },
+    {
+      "src": "/images/gallery/photos/3/src.jpg",
+      "alt": "Gallery Image 4"
+    },
+    {
+      "src": "/images/gallery/photos/4/src.jpg",
+      "alt": "Gallery Image 5"
+    },
+    {
+      "src": "/images/gallery/photos/5/src.jpg",
+      "alt": "Gallery Image 6"
+    },
+    {
+      "src": "/images/gallery/photos/6/src.jpg",
+      "alt": "Gallery Image 7"
+    },
+    {
+      "src": "/images/gallery/photos/7/src.jpg",
+      "alt": "Gallery Image 8"
+    },
+    {
+      "src": "/images/gallery/photos/8/src.jpg",
+      "alt": "Gallery Image 9"
+    },
+    {
+      "src": "/images/gallery/photos/9/src.jpg",
+      "alt": "Gallery Image 10"
+    },
+    {
+      "src": "/images/gallery/photos/10/src.jpg",
+      "alt": "Gallery Image 11"
+    },
+    {
+      "src": "/images/gallery/photos/11/src.jpg",
+      "alt": "Gallery Image 12"
+    },
+    {
+      "src": "/images/gallery/photos/12/src.jpg",
+      "alt": "Gallery Image 13"
+    },
+    {
+      "src": "/images/gallery/photos/13/src.jpg",
+      "alt": "Gallery Image 14"
+    },
+    {
+      "src": "/images/gallery/photos/14/src.jpg",
+      "alt": "Gallery Image 15"
+    },
+    {
+      "src": "/images/gallery/photos/15/src.jpg",
+      "alt": "Gallery Image 16"
+    },
+    {
+      "src": "/images/gallery/photos/16/src.jpg",
+      "alt": "Gallery Image 17"
+    },
+    {
+      "src": "/images/gallery/photos/17/src.jpg",
+      "alt": "Gallery Image 18"
+    },
+    {
+      "src": "/images/gallery/photos/18/src.jpg",
+      "alt": "Gallery Image 19"
+    },
+    {
+      "src": "/images/gallery/photos/19/src.jpg",
+      "alt": "Gallery Image 20"
+    },
+    {
+      "src": "/images/gallery/photos/20/src.jpg",
+      "alt": "Gallery Image 21"
+    },
+    {
+      "src": "/images/gallery/photos/21/src.jpg",
+      "alt": "Gallery Image 22"
+    },
+    {
+      "src": "/images/gallery/photos/22/src.jpg",
+      "alt": "Gallery Image 23"
+    },
+    {
+      "src": "/images/gallery/photos/23/src.jpg",
+      "alt": "Gallery Image 24"
+    },
+    {
+      "src": "/images/gallery/photos/24/src.jpg",
+      "alt": "Gallery Image 25"
+    },
+    {
+      "src": "/images/gallery/photos/25/src.jpg",
+      "alt": "Gallery Image 26"
+    },
+    {
+      "src": "/images/gallery/photos/26/src.jpg",
+      "alt": "Gallery Image 27"
+    }
+  ]
+}

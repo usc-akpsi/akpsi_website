@@ -43,3 +43,6 @@ next-env.d.ts
 *.swp
 *.swo
 *~
+
+# Generated from assets/ by scripts/optimize-photos.mjs on dev/build
+public/images/optimized/

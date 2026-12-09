@@ -9,7 +9,13 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-export default function About() {
+import type { Stat } from "@/lib/content";
+
+export default function About({
+  heading,
+  paragraphs,
+  stats,
+}: Readonly<{ heading: string; paragraphs: string[]; stats: Stat[] }>) {
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const statsRef = useRef<HTMLDivElement>(null);
@@ -76,22 +82,14 @@ export default function About() {
 
           {/* Main statement */}
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-secondary-light leading-tight mb-8 uppercase">
-            USC's premier co-ed business fraternity
+            {heading}
           </h2>
 
           {/* Supporting paragraphs with proper spacing */}
           <div className="space-y-6 text-lg md:text-xl text-secondary-dark/80 leading-relaxed">
-            <p>
-              Alpha Kappa Psi is USC's premier co-ed business fraternity. Since
-              our founding in 1922, we've built a thriving community of students
-              across 15+ different majors and established an extensive alumni
-              network, paving the way for future leaders.
-            </p>
-            <p>
-              At Alpha Kappa Psi, we believe in the power of collective growth.
-              We empower our brothers to excel in their careers, foster lifelong
-              friendships, and advance in every aspect of their lives.
-            </p>
+            {paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
         </div>
 
@@ -100,30 +98,16 @@ export default function About() {
           ref={statsRef}
           className="mt-16 pt-12 border-t border-secondary/10 grid grid-cols-3 gap-8 text-center"
         >
-          <div>
-            <div className="text-3xl md:text-4xl font-bold text-accent mb-2">
-              100+
+          {stats.map((stat) => (
+            <div key={stat.label}>
+              <div className="text-3xl md:text-4xl font-bold text-accent mb-2">
+                {stat.value}
+              </div>
+              <div className="text-sm text-secondary-dark/60 uppercase tracking-wide">
+                {stat.label}
+              </div>
             </div>
-            <div className="text-sm text-secondary-dark/60 uppercase tracking-wide">
-              Years of Legacy
-            </div>
-          </div>
-          <div>
-            <div className="text-3xl md:text-4xl font-bold text-accent mb-2">
-              15+
-            </div>
-            <div className="text-sm text-secondary-dark/60 uppercase tracking-wide">
-              Majors Represented
-            </div>
-          </div>
-          <div>
-            <div className="text-3xl md:text-4xl font-bold text-accent mb-2">
-              500+
-            </div>
-            <div className="text-sm text-secondary-dark/60 uppercase tracking-wide">
-              Alumni Network
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

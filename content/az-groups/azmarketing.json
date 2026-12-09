@@ -1,0 +1,29 @@
+{
+  "badge": "AZ Marketing",
+  "title": "Marketing & UI/UX",
+  "track": "Marketing",
+  "tagline": "Build creative and analytical skills for marketing and design roles.",
+  "benefits": [
+    {
+      "title": "Marketing Fundamentals",
+      "description": "Gain an understanding of marketing strategies and concepts to prepare for future marketing roles."
+    },
+    {
+      "title": "UI/UX Principles",
+      "description": "Learn the foundations of user interface and user experience design to create intuitive digital experiences."
+    },
+    {
+      "title": "Creative Portfolio",
+      "description": "Develop a portfolio throughout the semester to effectively display creative works for recruitment."
+    },
+    {
+      "title": "Digital Marketing Channels",
+      "description": "Dive into various digital marketing channels including social media, email, and content marketing."
+    },
+    {
+      "title": "Consumer Behavior",
+      "description": "Understand the motivations and decision-making processes of consumers to create targeted strategies."
+    }
+  ],
+  "order": 5
+}

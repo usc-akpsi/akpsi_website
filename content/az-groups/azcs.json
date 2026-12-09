@@ -1,0 +1,29 @@
+{
+  "badge": "AZ CS",
+  "title": "Computer Science",
+  "track": "Computer Science",
+  "tagline": "Build technical skills and land top roles in the tech industry.",
+  "benefits": [
+    {
+      "title": "Fundamentals of Coding",
+      "description": "Master foundational concepts of computer science, including algorithms, data structures, and problem-solving techniques."
+    },
+    {
+      "title": "Leetcode & Interview Prep",
+      "description": "Prepare for coding interviews with hands-on practice on Leetcode, focusing on algorithmic challenges and whiteboard exercises."
+    },
+    {
+      "title": "Recruiting",
+      "description": "Get detailed insights into recruiting strategies, building a strong resume, and landing top technical roles."
+    },
+    {
+      "title": "Practical Research in ML",
+      "description": "Engage in machine learning research and complete a paper by semester's end to enhance your technical portfolio."
+    },
+    {
+      "title": "Building Your Own Project",
+      "description": "Gain practical experience by working on your own projects, a crucial step for success in the tech industry."
+    }
+  ],
+  "order": 4
+}

@@ -4,22 +4,12 @@ import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import testimonialsData from "@/data/testimonials.json";
+import type { Testimonial } from "@/types";
 
 // Register plugin
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
-
-interface Testimonial {
-  id: string;
-  name: string;
-  photo: string;
-  quote: string;
-  title: string;
-}
-
-const testimonials: Testimonial[] = testimonialsData;
 
 // Testimonial card - static, no hover effects
 function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
@@ -61,16 +51,16 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
 
 const VISIBLE_CARDS_DESKTOP = 3;
 const VISIBLE_CARDS_MOBILE = 1;
-const totalTestimonials = testimonials.length;
+export default function Testimonials({
+  testimonials,
+}: Readonly<{ testimonials: Testimonial[] }>) {
+  const totalTestimonials = testimonials.length;
+  // Circular index so the carousel wraps in both directions
+  const getTestimonial = (index: number) =>
+    testimonials[
+      ((index % totalTestimonials) + totalTestimonials) % totalTestimonials
+    ];
 
-// Helper to get testimonial at circular index
-const getTestimonial = (index: number) => {
-  return testimonials[
-    ((index % totalTestimonials) + totalTestimonials) % totalTestimonials
-  ];
-};
-
-export default function Testimonials() {
   const [startIndex, setStartIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -200,6 +190,8 @@ export default function Testimonials() {
       tl.kill();
     };
   }, []);
+
+  if (totalTestimonials === 0) return null;
 
   return (
     <section

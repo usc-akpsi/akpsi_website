@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import faq from "@/data/faq.json";
 import type { FAQ as FAQType } from "@/types";
 
 // Register plugin
@@ -11,7 +10,6 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const faqData: FAQType[] = faq;
 
 // Individual FAQ Item with GSAP animation
 function FAQItem({
@@ -104,7 +102,9 @@ function FAQItem({
   );
 }
 
-export default function FAQ() {
+export default function FAQ({
+  items: faqData,
+}: Readonly<{ items: FAQType[] }>) {
   const [openId, setOpenId] = useState<string | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);

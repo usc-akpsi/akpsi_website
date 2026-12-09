@@ -1,0 +1,88 @@
+{
+  "companies": [
+    {
+      "name": "Goldman Sachs",
+      "logo": "/images/companies/companies/0/logo.png"
+    },
+    {
+      "name": "McKinsey & Company",
+      "logo": "/images/companies/companies/1/logo.png"
+    },
+    {
+      "name": "Google",
+      "logo": "/images/companies/companies/2/logo.png"
+    },
+    {
+      "name": "Bank of America",
+      "logo": "/images/companies/companies/3/logo.png"
+    },
+    {
+      "name": "Boston Consulting Group",
+      "logo": "/images/companies/companies/4/logo.png"
+    },
+    {
+      "name": "JPMorgan Chase",
+      "logo": "/images/companies/companies/5/logo.png"
+    },
+    {
+      "name": "Deloitte",
+      "logo": "/images/companies/companies/6/logo.png"
+    },
+    {
+      "name": "Bloomberg",
+      "logo": "/images/companies/companies/7/logo.png"
+    },
+    {
+      "name": "Amazon",
+      "logo": "/images/companies/companies/8/logo.png"
+    },
+    {
+      "name": "Bain & Company",
+      "logo": "/images/companies/companies/9/logo.png"
+    },
+    {
+      "name": "Apple",
+      "logo": "/images/companies/companies/10/logo.png"
+    },
+    {
+      "name": "SpaceX",
+      "logo": "/images/companies/companies/11/logo.png"
+    },
+    {
+      "name": "KPMG",
+      "logo": "/images/companies/companies/12/logo.png"
+    },
+    {
+      "name": "EY",
+      "logo": "/images/companies/companies/13/logo.png"
+    },
+    {
+      "name": "Evercore",
+      "logo": "/images/companies/companies/14/logo.png"
+    },
+    {
+      "name": "Lazard",
+      "logo": "/images/companies/companies/15/logo.png"
+    },
+    {
+      "name": "Meta",
+      "logo": "/images/companies/companies/16/logo.png"
+    },
+    {
+      "name": "PwC",
+      "logo": "/images/companies/companies/17/logo.png"
+    },
+    {
+      "name": "Roblox",
+      "logo": "/images/companies/companies/18/logo.png"
+    },
+    {
+      "name": "Spotify",
+      "logo": "/images/companies/companies/19/logo.png"
+    },
+    {
+      "name": "Warner Bros",
+      "logo": "/images/companies/companies/20/logo.svg"
+    }
+  ]
+}
