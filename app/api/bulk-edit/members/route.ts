@@ -21,6 +21,8 @@ export interface BulkMember {
   role?: string;
   isExec: boolean;
   isAlumni: boolean;
+  /** "Hide from website": kept in the editor, left off every page. */
+  isHidden: boolean;
   photo?: string;
   hasBio: boolean;
   hasLinkedin: boolean;
@@ -35,7 +37,7 @@ export interface BulkMembersResponse {
 }
 
 export type MemberAction =
-  | { action: "alumni" | "active" | "leave-exec" | "delete"; slugs: string[] }
+  | { action: "alumni" | "active" | "hide" | "show" | "leave-exec" | "delete"; slugs: string[] }
   | { action: "pledge-class"; slugs: string[]; pledgeClass: string };
 
 async function listMembers(store: ContentStore, entries?: Entry[]): Promise<BulkMember[]> {
@@ -52,6 +54,7 @@ async function listMembers(store: ContentStore, entries?: Entry[]): Promise<Bulk
     role: text(data, "role"),
     isExec: data.isExec === true,
     isAlumni: data.isAlumni === true,
+    isHidden: data.isHidden === true,
     photo: text(data, "photo"),
     hasBio: text(data, "description") !== undefined,
     hasLinkedin: text(data, "linkedin") !== undefined,
@@ -84,6 +87,10 @@ function plan(body: MemberAction, selected: Entry[]): Plan {
       return update(`Mark ${count} as alumni`, (e) => withFields(e, { isAlumni: true }));
     case "active":
       return update(`Mark ${count} as active`, (e) => withFields(e, { isAlumni: false }));
+    case "hide":
+      return update(`Hide ${count} from the website`, (e) => withFields(e, { isHidden: true }));
+    case "show":
+      return update(`Show ${count} on the website`, (e) => withFields(e, { isHidden: false }));
     case "leave-exec":
       return update(`Remove ${count} from the exec board`, (e) =>
         withFields(e, { isExec: false }, ["role", "execOrder"]),

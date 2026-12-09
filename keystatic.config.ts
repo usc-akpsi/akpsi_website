@@ -88,6 +88,11 @@ export default config({
           label: "Alumni",
           description: "Moves them from Active Members to the Alumni section.",
         }),
+        isHidden: fields.checkbox({
+          label: "Hide from website",
+          description:
+            "Keeps their entry here but leaves them off every page of the site, exec board included. Use it for the VP of Membership, who stays anonymous.",
+        }),
         order: orderField(
           "Position in the members list (lower first). Leave empty to sort by name after numbered members.",
         ),

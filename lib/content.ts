@@ -111,8 +111,10 @@ function byOrderThenLabel<T>(
 
 // ---------------------------------------------------------------- members
 
+/** Members shown on the site; anyone marked "Hide from website" is left out entirely. */
 export function getMembers(): Member[] {
   return readCollection("members")
+    .filter(({ data }) => data.isHidden !== true)
     .map(({ slug, file, data }) => ({
       id: slug,
       name: requireString(data, "name", file),

@@ -6,7 +6,7 @@
 // the next deploy with no manual step. Up-to-date outputs are skipped.
 import fs from "node:fs/promises";
 import path from "node:path";
-import { IMAGE_EXTENSIONS, SOURCE_ROOT, writePhotoVariants } from "./photo-variants.mjs";
+import { IMAGE_EXTENSIONS, OUTPUT_ROOT, SOURCE_ROOT, writePhotoVariants } from "./photo-variants.mjs";
 
 const COLLECTIONS = ["members", "mentors"];
 
@@ -23,7 +23,32 @@ async function listImages(dir) {
     .map((e) => path.join(e.parentPath, e.name));
 }
 
-const sources = (await Promise.all(COLLECTIONS.map((c) => listImages(path.join(SOURCE_ROOT, c))))).flat();
+/**
+ * Slugs of members marked "Hide from website". Their photos must not be
+ * published either: the URL is guessable from their name.
+ */
+async function hiddenMemberSlugs() {
+  const dir = path.join("content", "members");
+  const files = (await fs.readdir(dir)).filter((f) => f.endsWith(".json"));
+  const hidden = await Promise.all(
+    files.map(async (f) => {
+      const data = JSON.parse(await fs.readFile(path.join(dir, f), "utf8"));
+      return data.isHidden === true ? f.slice(0, -".json".length) : null;
+    }),
+  );
+  return hidden.filter(Boolean);
+}
+
+const hidden = await hiddenMemberSlugs();
+const hiddenFolders = hidden.map((slug) => path.join(SOURCE_ROOT, "members", slug) + path.sep);
+// Variants left over from before someone was hidden.
+await Promise.all(
+  hidden.map((slug) => fs.rm(path.join(OUTPUT_ROOT, "members", slug), { recursive: true, force: true })),
+);
+
+const sources = (await Promise.all(COLLECTIONS.map((c) => listImages(path.join(SOURCE_ROOT, c)))))
+  .flat()
+  .filter((source) => !hiddenFolders.some((folder) => source.startsWith(folder)));
 let generated = 0;
 const failures = [];
 for (const source of sources) {
@@ -34,7 +59,10 @@ for (const source of sources) {
   }
 }
 
-console.log(`optimize-photos: ${generated} generated, ${sources.length - generated - failures.length} up to date`);
+console.log(
+  `optimize-photos: ${generated} generated, ${sources.length - generated - failures.length} up to date` +
+    (hidden.length > 0 ? `, ${hidden.length} hidden member(s) skipped` : ""),
+);
 if (failures.length > 0) {
   console.error(`optimize-photos: could not process ${failures.length} photo(s) — re-upload them as PNG or JPG:\n  ${failures.join("\n  ")}`);
   process.exit(1);
