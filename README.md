@@ -85,16 +85,15 @@ alphazeta/
 
 ### Editing content
 
-Everything the site says lives in `content/`; components never hardcode copy.
-`lib/content.ts` reads it at build time and fails the build with the file name
-if a required field is missing.
+Run `npm run dev` and open **http://localhost:3000/keystatic** to edit members,
+mentors, AZ groups, recruitment, page text, logos and the gallery in a form.
+Saving writes straight to the files in `content/` and `assets/`; commit them as usual.
+(Editing on the live site without a local checkout comes with GitHub mode.)
 
-- **Add a member:** create `content/members/<first-last>.json` (copy an existing
-  one). `order` sets position in the list; exec members also need `isExec: true`
-  and `execOrder`.
-- **Rush:** edit `content/recruitment.json`. Leaving `applicationFormUrl` or
-  `applicationDeadline` empty hides the apply buttons and the countdown.
-- **Icons** used by cards are named keys from `lib/icons.tsx`.
+The files can also be edited by hand. `lib/content.ts` reads them at build time and
+fails the build naming the file if a required field is missing. Leaving
+`applicationFormUrl` or `applicationDeadline` out of `content/recruitment.json`
+hides the apply buttons and the countdown; the deadline is Pacific time.
 
 ### Colors
 
@@ -107,15 +106,12 @@ Customize colors in `app/globals.css` under `@theme`:
 }
 ```
 
-## Adding or Updating Member Photos
+## Member Photos
 
-1. Drop the source photo in `assets/member-photos/<name>.png` (any size)
-2. Reference it in `content/members/<slug>.json` or `content/mentors/<slug>.json` as `/images/members/<name>.png`
-3. Run `./scripts/optimize-member-images.sh` (needs `brew install imagemagick webp`)
-
-The site only renders the generated `public/images/members/optimized/webp/<name>.webp`
-(the JSON path is just used for its `<name>`), so a photo won't appear until step 3 has run.
-Originals stay out of `public/` so they aren't deployed.
+Upload photos through the editor. Originals live in `assets/members/<slug>/` and
+`assets/mentors/<slug>/` and are never deployed; `scripts/optimize-photos.mjs`
+(run automatically before `dev` and `build`) writes the 400px WebP/JPG and blur
+variants the site renders to `public/images/optimized/`, which is gitignored.
 
 ## Scripts
 

@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { isIconName, type IconName } from "@/lib/icons";
+import { pacificTimeToIso } from "@/lib/time";
 import type {
   AzGroup,
   Company,
@@ -265,11 +266,12 @@ export function getRecruitment(): RecruitmentContent {
   const file = "recruitment.json";
   const data = readJson(file);
 
-  const deadline = optionalString(data, "applicationDeadline") ?? null;
-  if (deadline && Number.isNaN(Date.parse(deadline))) {
+  const rawDeadline = optionalString(data, "applicationDeadline");
+  const deadline = rawDeadline ? pacificTimeToIso(rawDeadline) : null;
+  if (rawDeadline && deadline === null) {
     throw new ContentError(
       file,
-      `"applicationDeadline" is not a valid date: ${deadline}`,
+      `"applicationDeadline" is not a valid date: ${rawDeadline}`,
     );
   }
 

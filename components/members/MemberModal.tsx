@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Member } from "@/types";
-import { getMemberKey } from "@/lib/utils";
+import { photoVariants } from "@/lib/utils";
 
 interface MemberModalProps {
   readonly member: Member | null;
@@ -15,10 +15,7 @@ interface MemberModalProps {
 // Optimized modal image component
 function ModalImage({ member }: { member: Member }) {
   const [isLoaded, setIsLoaded] = useState(false);
-  const memberKey = getMemberKey(member.photo);
-  const webpSrc = `/images/members/optimized/webp/${memberKey}.webp`;
-  const jpgSrc = `/images/members/optimized/jpg/${memberKey}.jpg`;
-  const blurSrc = `/images/members/optimized/blur/${memberKey}.jpg`;
+  const { webp: webpSrc, jpg: jpgSrc, blur: blurSrc } = photoVariants(member.photo);
 
   return (
     <div className="relative w-32 h-32 md:w-40 md:h-40 shrink-0 rounded-2xl overflow-hidden bg-cloud-50">
