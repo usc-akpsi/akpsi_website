@@ -140,8 +140,18 @@ On the **Members** and **AZ Mentors** lists in the editor, press **Select & edit
 (bottom right). Filter and sort the list, tick people (or a whole pledge class),
 then choose an action. Each action asks to confirm and saves as one update.
 
-- **Members** (sorted oldest pledge class first): mark as alumni or active, set
-  the pledge class, remove from the exec board, or delete (also deletes the photo).
+- **Members** (sorted oldest pledge class first): mark as alumni or active, hide
+  from or show on the website, set the pledge class, remove from the exec board,
+  or delete (also deletes the photo).
 - **AZ Mentors**: add to or remove from an AZ group, or delete (also takes them
   out of every group and deletes the mentor photo; their member profile stays).
 
+## Hiding someone from the website
+
+Tick **Hide from website** on a member (or use **Select & edit**) to keep their
+entry but leave them off every page: active members, alumni and the exec board.
+Their photo isn't published either. This is how the VP of Membership stays
+anonymous. Untick it to show them again.
+
+The site's content lives in a public GitHub repository, so a hidden member's
+entry can still be read there. Hiding only keeps them off the website.

@@ -17,7 +17,7 @@ import {
   useBulkApi,
 } from "../shared";
 
-type Status = "all" | "active" | "alumni" | "exec";
+type Status = "all" | "active" | "alumni" | "exec" | "hidden";
 type Missing = "any" | "photo" | "bio" | "linkedin" | "major";
 type Sort = "oldest" | "newest" | "name" | "major";
 
@@ -69,7 +69,13 @@ export default function BulkMembers() {
         words.every((w) => `${m.name} ${m.major ?? ""} ${m.role ?? ""}`.toLowerCase().includes(w)) &&
         (pledgeClass === "all" || (m.pledgeClass ?? NO_CLASS) === pledgeClass) &&
         (status === "all" ||
-          (status === "alumni" ? m.isAlumni : status === "active" ? !m.isAlumni : m.isExec)) &&
+          (status === "alumni"
+            ? m.isAlumni
+            : status === "active"
+              ? !m.isAlumni
+              : status === "hidden"
+                ? m.isHidden
+                : m.isExec)) &&
         (missing === "any" || missingChecks[missing](m)),
     );
     const byName = (a: BulkMember, b: BulkMember) => a.name.localeCompare(b.name);
@@ -158,6 +164,7 @@ export default function BulkMembers() {
                 <option value="active">Active</option>
                 <option value="alumni">Alumni</option>
                 <option value="exec">Exec board</option>
+                <option value="hidden">Hidden from website</option>
               </select>
             </label>
             <label className="flex flex-col gap-1 text-xs font-medium text-slate-600">
@@ -228,6 +235,26 @@ export default function BulkMembers() {
                     Set pledge class
                   </button>
                 </form>
+                {chosen.some((m) => !m.isHidden) && (
+                  <button
+                    type="button"
+                    disabled={busy}
+                    className={buttonClass}
+                    onClick={() =>
+                      act(
+                        { action: "hide" },
+                        `Hide ${them} from the website? They stay in the editor but are left off every page, exec board included.`,
+                      )
+                    }
+                  >
+                    Hide from website
+                  </button>
+                )}
+                {chosen.some((m) => m.isHidden) && (
+                  <button type="button" disabled={busy} className={buttonClass} onClick={() => act({ action: "show" }, `Show ${them} on the website again?`)}>
+                    Show on website
+                  </button>
+                )}
                 {chosen.some((m) => m.isExec) && (
                   <button
                     type="button"
@@ -286,6 +313,7 @@ function MemberRow({ member, checked, onCheck }: { member: BulkMember; checked: 
           >
             {member.name}
           </a>
+          {member.isHidden && <Badge>Hidden from website</Badge>}
           {member.isAlumni && <Badge tone="amber">Alumni</Badge>}
           {member.isExec && <Badge tone="blue">{member.role ?? "Exec board"}</Badge>}
           {member.isMentor && <Badge>AZ mentor</Badge>}
