@@ -1,0 +1,30 @@
+diff --git a/node_modules/@keystatic/core/dist/keystatic-core-ui.js b/node_modules/@keystatic/core/dist/keystatic-core-ui.js
+index d16d2e0..24388f8 100644
+--- a/node_modules/@keystatic/core/dist/keystatic-core-ui.js
++++ b/node_modules/@keystatic/core/dist/keystatic-core-ui.js
+@@ -212,11 +212,25 @@ function sortBy(direction, valueA, valueB) {
+   // the collator is only appropriate for strings, it fails in subtle
+   // ways for floats, dates, etc.
+   if (typeof valueA === 'string' && typeof valueB === 'string') {
++    // akpsi patch: order pledge classes ("Spring 2024") by year, then season.
++    const termA = termRank(valueA);
++    const termB = termRank(valueB);
++    if (termA !== null && termB !== null) return (termA - termB) * modifier;
+     return collator.compare(valueA, valueB) * modifier;
+   }
+   return compare(valueA, valueB) * modifier;
+ }
+ 
++const TERM_SEASONS = {
++  spring: 0,
++  summer: 1,
++  fall: 2
++};
++function termRank(value) {
++  const match = /^\s*(spring|summer|fall)\s+(\d{4})\s*$/i.exec(value);
++  return match ? Number(match[2]) * 3 + TERM_SEASONS[match[1].toLowerCase()] : null;
++}
++
+ /** Default comparison for non-string values */
+ function compare(a, b) {
+   if (a < b) return -1;
