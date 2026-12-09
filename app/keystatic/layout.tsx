@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ImportShortcut from "./ImportShortcut";
 import KeystaticApp from "./keystatic";
 
 export const metadata: Metadata = {
@@ -11,6 +12,7 @@ export default function KeystaticLayout() {
     <html lang="en">
       <body>
         <KeystaticApp />
+        <ImportShortcut />
       </body>
     </html>
   );

@@ -46,3 +46,4 @@ next-env.d.ts
 
 # Generated from assets/ by scripts/optimize-photos.mjs on dev/build
 public/images/optimized/
+.env*.local.off

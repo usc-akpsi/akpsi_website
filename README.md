@@ -90,6 +90,7 @@ mentors, AZ groups, recruitment, page text, logos and the gallery in a form.
 Saving writes straight to the files in `content/` and `assets/`; commit them as usual.
 Exec members edit the live site at `/keystatic` once GitHub mode is set up:
 see [docs/cms-setup.md](docs/cms-setup.md).
+A whole pledge class can be pasted in from the Google Form at `/keystatic-import`.
 
 The files can also be edited by hand. `lib/content.ts` reads them at build time and
 fails the build naming the file if a required field is missing. Leaving

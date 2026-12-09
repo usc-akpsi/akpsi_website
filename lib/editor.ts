@@ -14,4 +14,4 @@ export const EDITOR_STORAGE: "local" | "github" =
 export const isEditorAvailable =
   EDITOR_STORAGE === "github" || process.env.NODE_ENV === "development";
 
-export const EDITOR_REPO = { owner: "mykechen", name: "akpsi_website" } as const;
+export const EDITOR_REPO = { owner: "usc-akpsi", name: "akpsi_website" } as const;
