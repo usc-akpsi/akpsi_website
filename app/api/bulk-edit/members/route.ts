@@ -1,0 +1,141 @@
+import { ImportError, type ContentStore, type FileChange } from "@/lib/import/server";
+import { normalizePledgeClass } from "@/lib/import/members";
+import {
+  bulkErrorResponse,
+  commitMessage,
+  jsonFile,
+  openBulkStore,
+  photoDeletion,
+  plural,
+  readEntries,
+  selectedEntries,
+  text,
+  type Entry,
+} from "@/lib/bulk/server";
+
+export interface BulkMember {
+  slug: string;
+  name: string;
+  pledgeClass?: string;
+  major?: string;
+  role?: string;
+  isExec: boolean;
+  isAlumni: boolean;
+  photo?: string;
+  hasBio: boolean;
+  hasLinkedin: boolean;
+  /** Also on the AZ pages; deleting the member leaves that AZ mentor entry alone. */
+  isMentor: boolean;
+}
+
+export interface BulkMembersResponse {
+  members: BulkMember[];
+  done?: string;
+  commitUrl?: string;
+}
+
+export type MemberAction =
+  | { action: "alumni" | "active" | "leave-exec" | "delete"; slugs: string[] }
+  | { action: "pledge-class"; slugs: string[]; pledgeClass: string };
+
+async function listMembers(store: ContentStore, entries?: Entry[]): Promise<BulkMember[]> {
+  const [members, mentors] = await Promise.all([
+    entries ?? readEntries(store, "content/members"),
+    store.listFiles("content/mentors"),
+  ]);
+  const mentorSlugs = new Set(mentors.map((f) => f.replace(/\.json$/, "")));
+  return members.map(({ slug, data }) => ({
+    slug,
+    name: text(data, "name") ?? slug,
+    pledgeClass: text(data, "pledgeClass"),
+    major: text(data, "major"),
+    role: text(data, "role"),
+    isExec: data.isExec === true,
+    isAlumni: data.isAlumni === true,
+    photo: text(data, "photo"),
+    hasBio: text(data, "description") !== undefined,
+    hasLinkedin: text(data, "linkedin") !== undefined,
+    isMentor: mentorSlugs.has(slug),
+  }));
+}
+
+/** The entry with only these fields changed, keeping the rest and its key order. */
+function withFields(entry: Entry, changes: Record<string, unknown>, remove: string[] = []): Entry {
+  const data: Record<string, unknown> = { ...entry.data, ...changes };
+  for (const key of remove) delete data[key];
+  return { slug: entry.slug, data };
+}
+
+interface Plan {
+  summary: string;
+  updated: Entry[];
+  deleted: Entry[];
+}
+
+function plan(body: MemberAction, selected: Entry[]): Plan {
+  const count = plural(selected.length, "member");
+  const update = (summary: string, change: (e: Entry) => Entry): Plan => ({
+    summary,
+    updated: selected.map(change),
+    deleted: [],
+  });
+  switch (body.action) {
+    case "alumni":
+      return update(`Mark ${count} as alumni`, (e) => withFields(e, { isAlumni: true }));
+    case "active":
+      return update(`Mark ${count} as active`, (e) => withFields(e, { isAlumni: false }));
+    case "leave-exec":
+      return update(`Remove ${count} from the exec board`, (e) =>
+        withFields(e, { isExec: false }, ["role", "execOrder"]),
+      );
+    case "pledge-class": {
+      const pledgeClass = normalizePledgeClass(typeof body.pledgeClass === "string" ? body.pledgeClass : "");
+      if (!pledgeClass) throw new ImportError("Write the pledge class like “Fall 2025”.", 400);
+      return update(`Move ${count} to the ${pledgeClass} pledge class`, (e) => withFields(e, { pledgeClass }));
+    }
+    case "delete":
+      return { summary: `Delete ${count}`, updated: [], deleted: selected };
+    default:
+      throw new ImportError("Unknown action", 400);
+  }
+}
+
+export async function GET() {
+  try {
+    const store = await openBulkStore();
+    return Response.json({ members: await listMembers(store) } satisfies BulkMembersResponse);
+  } catch (error) {
+    return bulkErrorResponse(error, "members");
+  }
+}
+
+export async function POST(request: Request) {
+  try {
+    const body = (await request.json().catch(() => null)) as MemberAction | null;
+    if (!body || typeof body !== "object") throw new ImportError("Bad request", 400);
+    const store = await openBulkStore();
+    const entries = await readEntries(store, "content/members");
+    const selected = selectedEntries(body.slugs, entries, "member");
+    const { summary, updated, deleted } = plan(body, selected);
+    const photos = await Promise.all(deleted.map((e) => photoDeletion(store, "members", e.data.photo)));
+    const files: FileChange[] = [
+      ...updated.map((e) => jsonFile(`content/members/${e.slug}.json`, e.data)),
+      ...deleted.map((e): FileChange => ({ path: `content/members/${e.slug}.json`, delete: true })),
+      ...photos.flat(),
+    ];
+    const names = selected.map((e) => text(e.data, "name") ?? e.slug);
+    const { commitUrl } = await store.write(files, commitMessage(summary, store, names));
+
+    // The list as it is after this save, without reading every file again.
+    const changed = new Map(updated.map((e) => [e.slug, e]));
+    const gone = new Set(deleted.map((e) => e.slug));
+    const after = entries.filter((e) => !gone.has(e.slug)).map((e) => changed.get(e.slug) ?? e);
+    return Response.json({
+      members: await listMembers(store, after),
+      done: `${summary}. ${store.actor === "local editor" ? "Saved." : "Saved; the site updates in about a minute."}`,
+      commitUrl,
+    } satisfies BulkMembersResponse);
+  } catch (error) {
+    return bulkErrorResponse(error, "members");
+  }
+}

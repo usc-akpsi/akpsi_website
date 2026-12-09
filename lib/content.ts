@@ -163,10 +163,12 @@ export function getAzGroups({ includeHidden = false } = {}): AzGroup[] {
     })),
     hidden: data.hidden === true,
     order: optionalNumber(data, "order"),
-    mentors: optionalList(data, "mentors").map((id) => {
+    // Deleting a mentor in the editor leaves their id in group lists; skip it
+    // rather than failing the build over an entry that is gone on purpose.
+    mentors: optionalList(data, "mentors").flatMap((id) => {
       const mentor = typeof id === "string" ? mentors.get(id) : undefined;
-      if (!mentor) throw new ContentError(file, `lists unknown mentor "${String(id)}"`);
-      return mentor;
+      if (!mentor) console.warn(`content/${file}: skipping unknown mentor "${String(id)}"`);
+      return mentor ? [mentor] : [];
     }),
   }));
 

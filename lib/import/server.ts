@@ -85,8 +85,11 @@ export async function mapWithLimit<T, R>(items: T[], limit: number, task: (item:
 
 // ---------------------------------------------------------------- stores
 
-/** New contents, or a copy of a file already in the site (a member's photo reused for a mentor). */
-export type FileChange = { path: string; contents: Buffer } | { path: string; copyFrom: string };
+/** New contents, a copy of a file already in the site (a member's photo reused for a mentor), or a deletion. */
+export type FileChange =
+  | { path: string; contents: Buffer }
+  | { path: string; copyFrom: string }
+  | { path: string; delete: true };
 
 type Json = Record<string, unknown>;
 
@@ -131,6 +134,11 @@ class LocalStore implements ContentStore {
   async write(files: FileChange[]) {
     for (const file of files) {
       const target = path.join(this.root, file.path);
+      if ("delete" in file) {
+        await fs.rm(target, { force: true });
+        await removeEmptyFolder(path.dirname(target));
+        continue;
+      }
       await fs.mkdir(path.dirname(target), { recursive: true });
       if ("copyFrom" in file) await fs.copyFile(path.join(this.root, file.copyFrom), target);
       else await fs.writeFile(target, file.contents);
@@ -138,10 +146,23 @@ class LocalStore implements ContentStore {
     // Deploys generate these in `prebuild`; locally do it now so the new
     // photos show without restarting the dev server.
     const photos = files.filter(
-      (f) => f.path.startsWith("assets/") && IMAGE_EXTENSIONS.has(path.extname(f.path).toLowerCase()),
+      (f) =>
+        !("delete" in f) &&
+        f.path.startsWith("assets/") &&
+        IMAGE_EXTENSIONS.has(path.extname(f.path).toLowerCase()),
     );
     for (const photo of photos) await writePhotoVariants(photo.path, { root: this.root });
     return {};
+  }
+}
+
+/** Keystatic keeps each photo in a folder named after the entry; drop it once empty. */
+async function removeEmptyFolder(dir: string) {
+  try {
+    await fs.rmdir(dir);
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code !== "ENOTEMPTY" && code !== "ENOENT" && code !== "EEXIST") throw error;
   }
 }
 
@@ -199,8 +220,9 @@ class GitHubStore implements ContentStore {
     }
   }
 
-  /** A copy points the new path at the existing blob, so no photo bytes are re-uploaded. */
-  private async blobSha(file: FileChange): Promise<string> {
+  /** A copy points the new path at the existing blob, so no photo bytes are re-uploaded; null deletes. */
+  private async blobSha(file: FileChange): Promise<string | null> {
+    if ("delete" in file) return null;
     if ("copyFrom" in file) {
       const existing = await githubRequest<{ sha: string }>(this.token, this.contentsPath(file.copyFrom));
       return existing.sha;
