@@ -28,17 +28,3 @@ index d16d2e0..24388f8 100644
  /** Default comparison for non-string values */
  function compare(a, b) {
    if (a < b) return -1;
-diff --git a/node_modules/@keystatic/core/dist/keystatic-core.js b/node_modules/@keystatic/core/dist/keystatic-core.js
-index 6dc24ab..404e49e 100644
---- a/node_modules/@keystatic/core/dist/keystatic-core.js
-+++ b/node_modules/@keystatic/core/dist/keystatic-core.js
-@@ -203,7 +203,8 @@ function SelectFieldInput(props) {
-   } else {
-     t0 = $[1];
-   }
--  const t1 = fieldSpan === 12 ? "alias.singleLineWidth" : "auto";
-+  // akpsi patch: full-width dropdowns, so long options (exec roles) aren't cut off.
-+  const t1 = "100%";
-   let t2;
-   if ($[2] !== t1) {
-     t2 = {
