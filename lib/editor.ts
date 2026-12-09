@@ -14,4 +14,9 @@ export const EDITOR_STORAGE: "local" | "github" =
 export const isEditorAvailable =
   EDITOR_STORAGE === "github" || process.env.NODE_ENV === "development";
 
+/** A link into the editor. In GitHub mode its pages live under /keystatic/branch/<branch>/. */
+export function editorHref(path: `/${string}` | "" = ""): string {
+  return EDITOR_STORAGE === "github" ? `/keystatic/branch/main${path}` : `/keystatic${path}`;
+}
+
 export const EDITOR_REPO = { owner: "usc-akpsi", name: "akpsi_website" } as const;

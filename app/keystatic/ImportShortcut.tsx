@@ -10,7 +10,10 @@ const SHORTCUTS: Record<string, { href: string; label: string }> = {
 };
 
 export default function ImportShortcut() {
-  const pathname = usePathname().replace(/\/$/, "");
+  // GitHub mode puts the branch in the path: /keystatic/branch/main/collection/members.
+  const pathname = usePathname()
+    .replace(/^\/keystatic\/branch\/[^/]+/, "/keystatic")
+    .replace(/\/$/, "");
   const shortcut = SHORTCUTS[pathname];
   if (!shortcut) return null;
 

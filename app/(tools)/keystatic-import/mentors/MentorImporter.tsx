@@ -8,6 +8,7 @@ import type {
   MentorPreviewRow,
 } from "@/app/api/mentor-import/route";
 import type { GroupOption } from "@/lib/import/mentors";
+import { editorHref } from "@/lib/editor";
 import { optimizedMemberPhoto } from "@/lib/utils";
 
 const SKIP = "__skip__";
@@ -114,7 +115,7 @@ export default function MentorImporter({ groups }: Readonly<{ groups: GroupOptio
             Paste names and descriptions. Each person is matched to their member profile for their LinkedIn and headshot.
           </p>
         </div>
-        <a href="/keystatic/collection/mentors" className="text-sm text-blue-700 hover:underline whitespace-nowrap">
+        <a href={editorHref("/collection/mentors")} className="text-sm text-blue-700 hover:underline whitespace-nowrap">
           ← Back to editor
         </a>
       </header>

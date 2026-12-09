@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { editorHref } from "@/lib/editor";
 import type { ImportResponse, PreviewRow } from "@/app/api/member-import/route";
 
 // The dev server reloads the page when local imports write files; keep the summary across that.
@@ -82,7 +83,7 @@ export default function MemberImporter() {
             Paste responses from the new-member Google Form to add everyone at once.
           </p>
         </div>
-        <a href="/keystatic" className="text-sm text-blue-700 hover:underline whitespace-nowrap">
+        <a href={editorHref("/collection/members")} className="text-sm text-blue-700 hover:underline whitespace-nowrap">
           ← Back to editor
         </a>
       </header>
@@ -308,7 +309,7 @@ function ImportSummary({ result, onAnother }: Readonly<{ result: ImportResponse;
           <ul className="mt-1 list-disc pl-5">
             {missingPhotos.map((row) => (
               <li key={row.slug}>
-                <a href={`/keystatic/collection/members/item/${row.slug}`} className="text-blue-700 hover:underline">
+                <a href={editorHref(`/collection/members/item/${row.slug}`)} className="text-blue-700 hover:underline">
                   {row.name}
                 </a>
               </li>
