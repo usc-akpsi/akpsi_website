@@ -5,7 +5,5 @@
   "photo": "/images/members/daniel-yang/photo.png",
   "linkedin": "https://www.linkedin.com/in/danielyangdev/",
   "description": "Daniel is a Senior majoring in Artificial Intelligence for Business with a minor in Philosophy. He enjoys technology and business for social impact, along with gardening, camping, and cooking.",
-  "isExec": false,
-  "isAlumni": false,
-  "order": 13
+  "isAlumni": false
 }

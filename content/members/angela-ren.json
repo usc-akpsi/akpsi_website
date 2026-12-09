@@ -6,8 +6,5 @@
   "photo": "/images/members/angela-ren/photo.png",
   "linkedin": "https://www.linkedin.com/in/angela-ren/",
   "description": "Angela is a Senior studying Business Administration. In her free time, she loves trying new cuisines, skiing, and going to the beach with friends.",
-  "isExec": true,
-  "isAlumni": false,
-  "order": 24,
-  "execOrder": 3
+  "isAlumni": false
 }

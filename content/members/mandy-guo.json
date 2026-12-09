@@ -6,8 +6,5 @@
   "photo": "/images/members/mandy-guo/photo.png",
   "linkedin": "https://www.linkedin.com/in/mandyguo2006/",
   "description": "Mandy is a Junior majoring in Business Administration and Narrative Studies, with a minor in AI Applications. She is passionate about finance, literature, and art, and enjoys exploring these fields during her free time.",
-  "isExec": true,
-  "isAlumni": false,
-  "order": 47,
-  "execOrder": 11
+  "isAlumni": false
 }

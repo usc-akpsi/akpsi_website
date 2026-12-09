@@ -5,7 +5,5 @@
   "photo": "/images/members/ryan-anderson/photo.png",
   "linkedin": "https://www.linkedin.com/in/ryanaanderson",
   "description": "Ryan is a Sophomore majoring in Accounting. He is pursuing a career in investment banking. He likes to be active, read, and be in nature.",
-  "isExec": false,
-  "isAlumni": false,
-  "order": 42
+  "isAlumni": false
 }

@@ -11,7 +11,6 @@ export interface ImportedMemberData {
   photo?: string;
   linkedin?: string;
   description?: string;
-  isExec: false;
   isAlumni: false;
 }
 
@@ -248,7 +247,6 @@ export function memberFileData(row: ParsedRow, pledgeClass: string, photo?: stri
     photo,
     linkedin: row.linkedin,
     description: row.description,
-    isExec: false,
     isAlumni: false,
   };
 }

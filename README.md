@@ -62,7 +62,7 @@ alphazeta/
 │   ├── members/            # Members page sections
 │   └── ui/                 # Reusable UI components
 ├── content/                # All editable site content (JSON, one file per member)
-│   ├── members/            # One file per member; exec board = isExec + execOrder
+│   ├── members/            # One file per member; an exec role puts them on the board
 │   ├── mentors/            # One file per AZ group mentor
 │   ├── az-groups/          # One file per AZ group (careers page)
 │   ├── recruitment.json    # Semester, form link, deadline, events, FAQ, …

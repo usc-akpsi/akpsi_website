@@ -5,7 +5,5 @@
   "photo": "/images/members/jadon-leung/photo.png",
   "linkedin": "https://www.linkedin.com/in/jadon-leung/",
   "description": "Jadon is a senior majoring in Computational and Applied Mathematics. He is currently pursuing a career in software engineering. In his free time, he enjoys playing volleyball and cooking.",
-  "isExec": false,
-  "isAlumni": false,
-  "order": 7
+  "isAlumni": false
 }

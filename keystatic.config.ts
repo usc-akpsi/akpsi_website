@@ -66,7 +66,7 @@ export default config({
         role: fields.select({
           label: "Exec role",
           description:
-            "Only for exec board members. If two people hold the same position, the site shows “Co-” before it for both.",
+            "Picking a position puts them on the exec board, which follows this list's order. Two people in one position both show as “Co-”.",
           options: [
             { label: "Not on the exec board", value: "" },
             ...EXEC_POSITIONS.map((position) => ({ label: position, value: position })),
@@ -87,10 +87,6 @@ export default config({
         }),
         linkedin: linkedinField,
         description: fields.text({ label: "Bio", multiline: true }),
-        isExec: fields.checkbox({
-          label: "On the executive board",
-          description: "Shows them in the exec board sections. Also pick their “Exec role”.",
-        }),
         isAlumni: fields.checkbox({
           label: "Alumni",
           description: "Takes them off the website: alumni aren't shown for now.",
@@ -101,13 +97,8 @@ export default config({
             "Keeps their entry here but leaves them off every page of the site, exec board included. Use it for the VP of Membership, who stays anonymous.",
         }),
         order: orderField(
-          "Position in the members list (lower first). Leave empty to sort by name after numbered members.",
+          "Position within their pledge class (lower first). Leave empty to sort by name after numbered members.",
         ),
-        execOrder: fields.integer({
-          label: "Exec board order",
-          description:
-            "Position on the exec board (1 = first). Leave empty to follow the order of the Exec role list. Only used when “On the executive board” is checked.",
-        }),
       },
     }),
     mentors: collection({

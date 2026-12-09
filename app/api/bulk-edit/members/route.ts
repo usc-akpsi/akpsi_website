@@ -52,7 +52,7 @@ async function listMembers(store: ContentStore, entries?: Entry[]): Promise<Bulk
     pledgeClass: text(data, "pledgeClass"),
     major: text(data, "major"),
     role: text(data, "role"),
-    isExec: data.isExec === true,
+    isExec: text(data, "role") !== undefined,
     isAlumni: data.isAlumni === true,
     isHidden: data.isHidden === true,
     photo: text(data, "photo"),
@@ -93,7 +93,7 @@ function plan(body: MemberAction, selected: Entry[]): Plan {
       return update(`Show ${count} on the website`, (e) => withFields(e, { isHidden: false }));
     case "leave-exec":
       return update(`Remove ${count} from the exec board`, (e) =>
-        withFields(e, { isExec: false }, ["role", "execOrder"]),
+        withFields(e, {}, ["role"]),
       );
     case "pledge-class": {
       const pledgeClass = normalizePledgeClass(typeof body.pledgeClass === "string" ? body.pledgeClass : "");
