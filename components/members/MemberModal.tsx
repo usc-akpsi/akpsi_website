@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Member } from "@/types";
+import { getMemberKey } from "@/lib/utils";
 
 interface MemberModalProps {
   readonly member: Member | null;
@@ -10,11 +11,6 @@ interface MemberModalProps {
   readonly onClose: () => void;
 }
 
-// Extract member name from photo path for optimized image lookup
-function getMemberKey(photoPath: string): string {
-  const filename = photoPath.split("/").pop() || "";
-  return filename.replace(/\.(png|jpg|jpeg|webp)$/i, "");
-}
 
 // Optimized modal image component
 function ModalImage({ member }: { member: Member }) {

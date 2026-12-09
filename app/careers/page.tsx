@@ -11,7 +11,7 @@ import WhereOurMembersWork from "@/components/careers/WhereOurMembersWork";
 import Testimonials from "@/components/careers/Testimonials";
 
 export const metadata: Metadata = {
-  title: "Careers | Alpha Kappa Psi USC",
+  title: "Careers",
   description:
     "Discover career development opportunities at Alpha Kappa Psi through AZ Groups, mentorship, and alumni connections.",
 };

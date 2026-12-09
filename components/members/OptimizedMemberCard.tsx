@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import type { Member } from "@/types";
+import { getMemberKey } from "@/lib/utils";
 
 interface OptimizedMemberCardProps {
   member: Member;
@@ -9,11 +10,6 @@ interface OptimizedMemberCardProps {
   index: number;
 }
 
-// Extract member name from photo path for optimized image lookup
-function getMemberKey(photoPath: string): string {
-  const filename = photoPath.split("/").pop() || "";
-  return filename.replace(/\.(png|jpg|jpeg|webp)$/i, "");
-}
 
 export default function OptimizedMemberCard({
   member,

@@ -67,7 +67,7 @@ export default function Footer() {
 
             {/* Email */}
             <a
-              href="mailto:alphazeta.sc@gmail.com"
+              href="mailto:sc.akpsi@gmail.com"
               className="group w-10 h-10 rounded-full border border-black/30 flex items-center justify-center hover:border-blue-600 transition-colors"
               aria-label="Email"
             >
@@ -164,7 +164,7 @@ export default function Footer() {
 
                 {/* Email */}
                 <a
-                  href="mailto:alphazeta.sc@gmail.com"
+                  href="mailto:sc.akpsi@gmail.com"
                   className="group flex items-center gap-3 text-black hover:text-blue-600 transition-colors"
                   aria-label="Email"
                 >
@@ -184,7 +184,7 @@ export default function Footer() {
                       />
                     </svg>
                   </span>
-                  <span className="text-sm">alphazeta.sc@gmail.com</span>
+                  <span className="text-sm">sc.akpsi@gmail.com</span>
                 </a>
               </div>
             </div>

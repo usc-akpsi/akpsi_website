@@ -132,12 +132,25 @@ export default function Button({
     : "";
 
   if (href) {
+    const isExternal = /^https?:\/\//.test(href);
+    const linkClassName = `${baseClassName} ${interactiveStyles} ${hoverShadow}`;
+
+    if (isExternal) {
+      return (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={linkClassName}
+          style={getVariantStyles()}
+        >
+          {content}
+        </a>
+      );
+    }
+
     return (
-      <Link
-        href={href}
-        className={`${baseClassName} ${interactiveStyles} ${hoverShadow}`}
-        style={getVariantStyles()}
-      >
+      <Link href={href} className={linkClassName} style={getVariantStyles()}>
         {content}
       </Link>
     );

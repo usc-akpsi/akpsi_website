@@ -5,7 +5,7 @@ import ActiveMembers from "@/components/members/ActiveMembers";
 import AlumniSpotlight from "@/components/members/AlumniSpotlight";
 
 export const metadata: Metadata = {
-  title: "Members | Alpha Kappa Psi USC",
+  title: "Members",
   description:
     "Meet the talented brothers of Alpha Kappa Psi - from our executive board to active members and distinguished alumni.",
 };
