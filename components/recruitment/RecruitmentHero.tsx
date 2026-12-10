@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import Button from "@/components/ui/Button";
 
@@ -19,8 +19,8 @@ interface TimeLeft {
   seconds: number;
 }
 
-function calculateTimeLeft(deadline: Date): TimeLeft {
-  const difference = deadline.getTime() - Date.now();
+function calculateTimeLeft(deadline: Date, now: number): TimeLeft {
+  const difference = deadline.getTime() - now;
 
   if (difference <= 0) {
     return { days: 0, hours: 0, minutes: 0, seconds: 0 };
@@ -32,6 +32,16 @@ function calculateTimeLeft(deadline: Date): TimeLeft {
     minutes: Math.floor((difference / (1000 * 60)) % 60),
     seconds: Math.floor((difference / 1000) % 60),
   };
+}
+
+function subscribeEverySecond(onTick: () => void) {
+  const timer = setInterval(onTick, 1000);
+  return () => clearInterval(timer);
+}
+
+/** Whole seconds, so the value stays the same between ticks. */
+function currentSecond() {
+  return Math.floor(Date.now() / 1000);
 }
 
 // Fixed time zone so the server and browser render the same label.
@@ -54,19 +64,9 @@ function formatDeadline(deadline: Date): string {
 function CountdownTimer({
   deadline,
 }: Readonly<{ deadline: Date }>) {
-  // Initialize with null to avoid hydration mismatch - time will be calculated client-side only
-  const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
-
-  useEffect(() => {
-    // Set initial time on client
-    setTimeLeft(calculateTimeLeft(deadline));
-
-    const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft(deadline));
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, [deadline]);
+  // Null while prerendering, so the server and first client render match.
+  const now = useSyncExternalStore(subscribeEverySecond, currentSecond, () => null);
+  const timeLeft = now === null ? null : calculateTimeLeft(deadline, now * 1000);
 
   const formatNumber = (num: number | undefined) =>
     num === undefined ? "--" : num.toString().padStart(2, "0");

@@ -1,19 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Button from "@/components/ui/Button";
 
 export default function CareersHero() {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    // Check if mobile on mount and window resize
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
   return (
     <section className="relative h-screen flex items-center justify-center overflow-hidden">
       {/* Background video/image with subtle parallax effect */}
@@ -27,16 +16,12 @@ export default function CareersHero() {
           poster="/misc/optimized/careers-bg-poster.jpg"
           className="w-full h-full object-cover scale-105"
         >
-          {/* WebM sources first (better compression, modern browsers) */}
-          <source
-            src={isMobile ? "/misc/optimized/careers-bg-720p.webm" : "/misc/optimized/careers-bg-1080p.webm"}
-            type="video/webm"
-          />
-          {/* MP4 fallback (wider compatibility) */}
-          <source
-            src={isMobile ? "/misc/optimized/careers-bg-720p.mp4" : "/misc/optimized/careers-bg-1080p.mp4"}
-            type="video/mp4"
-          />
+          {/* The browser picks the first match before any JavaScript runs: the smaller
+              720p file on phones, 1080p elsewhere. WebM first (smaller), MP4 as fallback. */}
+          <source media="(max-width: 767px)" src="/misc/optimized/careers-bg-720p.webm" type="video/webm" />
+          <source src="/misc/optimized/careers-bg-1080p.webm" type="video/webm" />
+          <source media="(max-width: 767px)" src="/misc/optimized/careers-bg-720p.mp4" type="video/mp4" />
+          <source src="/misc/optimized/careers-bg-1080p.mp4" type="video/mp4" />
         </video>
 
         {/* Gradient overlay for depth and legibility */}

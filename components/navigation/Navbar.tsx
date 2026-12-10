@@ -15,9 +15,12 @@ const navLinks = [
 export default function Navbar({
   applicationFormUrl,
 }: Readonly<{ applicationFormUrl: string | null }>) {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const [isScrolled, setIsScrolled] = useState(false);
+  // The menu is open on the page it was opened from, so navigating closes it.
+  const [menuOpenOn, setMenuOpenOn] = useState<string | null>(null);
+  const isMobileMenuOpen = menuOpenOn === pathname;
+  const setIsMobileMenuOpen = (open: boolean) => setMenuOpenOn(open ? pathname : null);
 
   // Pages with dark hero backgrounds need light nav text initially
   const hasDarkHero =
@@ -32,11 +35,6 @@ export default function Navbar({
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  // Close mobile menu on route change
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [pathname]);
 
   return (
     <header

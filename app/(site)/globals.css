@@ -413,6 +413,35 @@ h1 {
   }
 }
 
+/* Member pop-up entrance (CSS, so the members page needs no animation library). */
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+}
+
+.modal-fade-in {
+  animation: modal-fade-in 200ms ease-out both;
+}
+
+.modal-pop-in {
+  animation: modal-pop-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-fade-in,
+  .modal-pop-in {
+    animation: none;
+  }
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;

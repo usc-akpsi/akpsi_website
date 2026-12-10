@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { EditorsResponse } from "@/app/api/editors/route";
 import { editorHref } from "@/lib/editor";
@@ -71,9 +72,9 @@ export default function EditorsManager() {
         <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
           {error.message}{" "}
           {error.needsSignIn && (
-            <a href="/keystatic" className="font-medium underline">
+            <Link href="/keystatic" className="font-medium underline">
               Open the editor
-            </a>
+            </Link>
           )}
         </div>
       )}

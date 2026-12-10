@@ -80,7 +80,7 @@ export default function BulkMentors() {
         <>
           {unassigned > 0 && groupFilter !== NO_GROUP && (
             <p className="text-sm text-slate-600">
-              {unassigned} mentor{unassigned === 1 ? " isn't" : "s aren't"} in any AZ group, so they don't show on the site.{" "}
+              {unassigned} mentor{unassigned === 1 ? " isn't" : "s aren't"} in any AZ group, so they don&apos;t show on the site.{" "}
               <button type="button" onClick={() => setGroupFilter(NO_GROUP)} className="text-blue-700 hover:underline">
                 Show them
               </button>

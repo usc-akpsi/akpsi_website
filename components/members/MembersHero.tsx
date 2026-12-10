@@ -1,18 +1,4 @@
-"use client";
-
-import { useEffect, useState } from "react";
-
 export default function MembersHero() {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    // Check if mobile on mount and window resize
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
       {/* Video background with poster and optimized sources */}
@@ -24,16 +10,12 @@ export default function MembersHero() {
         poster="/misc/optimized/members-poster.jpg"
         className="absolute inset-0 w-full h-full object-cover"
       >
-        {/* WebM sources first (better compression, modern browsers) */}
-        <source
-          src={isMobile ? "/misc/optimized/members-720p.webm" : "/misc/optimized/members-1080p.webm"}
-          type="video/webm"
-        />
-        {/* MP4 fallback (wider compatibility) */}
-        <source
-          src={isMobile ? "/misc/optimized/members-720p.mp4" : "/misc/optimized/members-1080p.mp4"}
-          type="video/mp4"
-        />
+        {/* The browser picks the first match before any JavaScript runs: the smaller
+            720p file on phones, 1080p elsewhere. WebM first (smaller), MP4 as fallback. */}
+        <source media="(max-width: 767px)" src="/misc/optimized/members-720p.webm" type="video/webm" />
+        <source src="/misc/optimized/members-1080p.webm" type="video/webm" />
+        <source media="(max-width: 767px)" src="/misc/optimized/members-720p.mp4" type="video/mp4" />
+        <source src="/misc/optimized/members-1080p.mp4" type="video/mp4" />
       </video>
 
       {/* Dark overlay */}

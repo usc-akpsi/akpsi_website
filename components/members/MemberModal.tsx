@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import type { Member } from "@/types";
 import { photoVariants } from "@/lib/utils";
 
@@ -20,6 +19,7 @@ function ModalImage({ member }: { member: Member }) {
   return (
     <div className="relative w-32 h-32 md:w-40 md:h-40 shrink-0 rounded-2xl overflow-hidden bg-cloud-50">
       {/* Blur placeholder */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- a tiny pre-generated placeholder; next/image adds nothing */}
       <img
         src={blurSrc}
         alt=""
@@ -92,14 +92,9 @@ export default function MemberModal({
   if (!member) return null;
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
+    isOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 modal-fade-in"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
@@ -109,23 +104,15 @@ export default function MemberModal({
           <div className="absolute inset-0 bg-black/60" />
 
           {/* Modal content */}
-          <motion.div
-            className="relative bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)]"
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{
-              duration: 0.2,
-              ease: [0.16, 1, 0.3, 1]
-            }}
+          <div
+            className="relative bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] modal-pop-in"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close button */}
-            <motion.button
+            <button
+              type="button"
               onClick={onClose}
-              className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center bg-secondary/5 rounded-full text-secondary-light z-10 cursor-pointer"
-              whileHover={{ backgroundColor: "rgba(0, 0, 0, 0.1)" }}
-              whileTap={{ scale: 0.95 }}
+              className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center bg-secondary/5 hover:bg-black/10 active:scale-95 transition rounded-full text-secondary-light z-10 cursor-pointer"
               aria-label="Close modal"
             >
               <svg
@@ -141,7 +128,7 @@ export default function MemberModal({
                   d="M6 18L18 6M6 6l12 12"
                 />
               </svg>
-            </motion.button>
+            </button>
 
             {/* Content */}
             <div className="p-8">
@@ -196,9 +183,8 @@ export default function MemberModal({
                 </div>
               )}
             </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          </div>
+        </div>
+    )
   );
 }
