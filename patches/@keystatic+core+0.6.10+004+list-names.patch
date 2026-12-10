@@ -1,0 +1,90 @@
+diff --git a/node_modules/@keystatic/core/dist/keystatic-core-ui.js b/node_modules/@keystatic/core/dist/keystatic-core-ui.js
+index 903f550..7bb134e 100644
+--- a/node_modules/@keystatic/core/dist/keystatic-core-ui.js
++++ b/node_modules/@keystatic/core/dist/keystatic-core-ui.js
+@@ -1044,9 +1044,13 @@ function CollectionTable(props) {
+   const currentBranch = useCurrentBranch();
+   let isLocalMode = isLocalConfig(props.config);
+   let router = useRouter();
+-  let [sortDescriptor, setSortDescriptor] = useState({
+-    column: SLUG,
+-    direction: 'ascending'
++  // akpsi patch: sort by the first listed column (pledge class for members), oldest first.
++  let [sortDescriptor, setSortDescriptor] = useState(() => {
++    var _props$config$collect;
++    return {
++      column: ((_props$config$collect = props.config.collections[props.collection].columns) === null || _props$config$collect === void 0 ? void 0 : _props$config$collect[0]) ?? SLUG,
++      direction: 'ascending'
++    };
+   });
+   let hideStatusColumn = isLocalMode || currentBranch === (repoInfo === null || repoInfo === void 0 ? void 0 : repoInfo.defaultBranch);
+   const baseCommit = useBaseCommit();
+@@ -1062,8 +1066,7 @@ function CollectionTable(props) {
+     });
+   }, [props.collection, props.config, props.trees]);
+   const mainFiles = useData(useCallback(async () => {
+-    var _collection$columns;
+-    if (!((_collection$columns = collection.columns) !== null && _collection$columns !== void 0 && _collection$columns.length)) return undefined;
++    // akpsi patch: always load entries, so the list can show each person's name.
+     const formatInfo = getCollectionFormat(props.config, props.collection);
+     const entries = await Promise.all(entriesWithStatus.map(async entry_0 => {
+       return [entry_0.name, await fetchBlob(props.config, entry_0.sha, getEntryDataFilepath(getCollectionItemPath(props.config, props.collection, entry_0.name), formatInfo), baseCommit, repoInfo)];
+@@ -1118,16 +1121,22 @@ function CollectionTable(props) {
+       };
+     });
+   }, [entriesWithStatus, mainFiles]);
++  // akpsi patch: the entry's name (from its slug field), falling back to the file name.
++  const displayName = item => {
++    var _item$data;
++    const name = (_item$data = item.data) === null || _item$data === void 0 ? void 0 : _item$data[collection.slugField];
++    return typeof name === 'string' && name ? name : item.name;
++  };
+   const filteredItems = useMemo(() => {
+-    return entriesWithData.filter(item => item.name.toLowerCase().includes(searchTerm.toLowerCase()));
+-  }, [entriesWithData, searchTerm]);
++    const term = searchTerm.toLowerCase();
++    return entriesWithData.filter(item => item.name.toLowerCase().includes(term) || displayName(item).toLowerCase().includes(term));
++  }, [collection, entriesWithData, searchTerm]);
+   const sortedItems = useMemo(() => {
+     return [...filteredItems].sort((a, b) => {
+       const readCol = (row, other) => {
+         var _other;
+         if (sortDescriptor.column === SLUG) {
+-          var _collection$parseSlug, _collection$parseSlug2;
+-          return (_collection$parseSlug = (_collection$parseSlug2 = collection.parseSlugForSort) === null || _collection$parseSlug2 === void 0 ? void 0 : _collection$parseSlug2.call(collection, row.name)) !== null && _collection$parseSlug !== void 0 ? _collection$parseSlug : row.name;
++          return displayName(row);
+         }
+         if (sortDescriptor.column === STATUS) {
+           return row.status;
+@@ -1135,7 +1144,8 @@ function CollectionTable(props) {
+         return (_other = other === null || other === void 0 ? void 0 : other[sortDescriptor.column]) !== null && _other !== void 0 ? _other : row.name;
+       };
+       const other_0 = mainFiles.kind === 'loaded' ? mainFiles.data : undefined;
+-      return sortBy(sortDescriptor.direction, readCol(a, other_0 === null || other_0 === void 0 ? void 0 : other_0.get(a.name)), readCol(b, other_0 === null || other_0 === void 0 ? void 0 : other_0.get(b.name)));
++      // akpsi patch: rows that tie (same pledge class) go by name.
++      return sortBy(sortDescriptor.direction, readCol(a, other_0 === null || other_0 === void 0 ? void 0 : other_0.get(a.name)), readCol(b, other_0 === null || other_0 === void 0 ? void 0 : other_0.get(b.name))) || collator.compare(displayName(a), displayName(b));
+     });
+   }, [collection, filteredItems, mainFiles, sortDescriptor.column, sortDescriptor.direction]);
+   const columns = useMemo(() => {
+@@ -1147,7 +1157,7 @@ function CollectionTable(props) {
+         minWidth: 32,
+         width: 32
+       }]), {
+-        name: 'Slug',
++        name: 'Name',
+         key: SLUG
+       }, ...collection.columns.map(column => {
+         const schema_0 = collection.schema[column];
+@@ -1241,10 +1251,10 @@ function CollectionTable(props) {
+           }) : null
+         }, STATUS + item_0.name);
+         const nameCell = /*#__PURE__*/jsx(Cell, {
+-          textValue: item_0.name,
++          textValue: displayName(item_0),
+           children: /*#__PURE__*/jsx(Text, {
+             weight: "medium",
+-            children: item_0.name
++            children: displayName(item_0)
+           })
+         }, SLUG + item_0.name);
+         if ((_collection$columns3 = collection.columns) !== null && _collection$columns3 !== void 0 && _collection$columns3.length) {

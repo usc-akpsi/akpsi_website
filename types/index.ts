@@ -9,10 +9,7 @@ export interface Member {
   pledgeClass?: string;
   /** True when they have an exec role. */
   isExec: boolean;
-  isAlumni?: boolean;
   description?: string;
-  /** Position within its pledge class; unset entries sort last, by name. */
-  order?: number;
 }
 
 export interface Mentor {

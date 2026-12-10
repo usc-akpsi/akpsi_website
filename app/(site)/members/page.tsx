@@ -17,7 +17,6 @@ export default function MembersPage() {
     <>
       <MembersHero />
       <ExecutiveBoardFull execMembers={getExecBoard()} />
-      {/* Alumni aren't featured for now (getMembers leaves them out); components/members/AlumniSpotlight.tsx is kept for when they are. */}
       <ActiveMembers members={members} />
     </>
   );

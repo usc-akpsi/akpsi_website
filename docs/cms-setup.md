@@ -136,13 +136,14 @@ the usc-akpsi account approves the change at github.com/settings/installations.
 
 ## Changing many people at once
 
-On the **Members** and **AZ Mentors** lists in the editor, press **Select & edit**
+On the **Members**, **AZ Mentors** and **Alumni** lists in the editor, press **Select & edit**
 (bottom right). Filter and sort the list, tick people (or a whole pledge class),
 then choose an action. Each action asks to confirm and saves as one update.
 
-- **Members** (sorted oldest pledge class first): mark as alumni or active, hide
+- **Members** (sorted oldest pledge class first): move to Alumni, hide
   from or show on the website, set the pledge class, remove from the exec board,
   or delete (also deletes the photo).
+- **Alumni**: move back to Members, or delete (also deletes the photo).
 - **AZ Mentors**: add to or remove from an AZ group, or delete (also takes them
   out of every group and deletes the mentor photo; their member profile stays).
 
@@ -154,13 +155,15 @@ order, and when two people hold the same position both show as "Co-<position>".
 
 ## Alumni
 
-Members marked **Alumni** aren't shown anywhere on the site for now; their entries
-stay in the editor.
+Alumni have their own list under **People → Alumni**. To move someone there,
+open **Members → Select & edit**, tick them and press **Move to Alumni** (this
+also clears any exec role). Alumni aren't shown anywhere on the site for now.
+**Alumni → Select & edit → Move back to Members** undoes it.
 
 ## Hiding someone from the website
 
 Tick **Hide from website** on a member (or use **Select & edit**) to keep their
-entry but leave them off every page: active members, alumni and the exec board.
+entry but leave them off every page, exec board included.
 Their photo isn't published either. This is how the VP of Membership stays
 anonymous. Untick it to show them again.
 

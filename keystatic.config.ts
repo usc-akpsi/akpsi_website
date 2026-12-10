@@ -47,7 +47,7 @@ export default config({
   ui: {
     brand: { name: "AKPsi USC" },
     navigation: {
-      People: ["members", "mentors"],
+      People: ["members", "mentors", "alumni"],
       Pages: ["settings", "home", "recruitment", "careers", "azGroups"],
       Media: ["companies", "gallery"],
     },
@@ -58,7 +58,8 @@ export default config({
       path: "content/members/*",
       format: { data: "json" },
       slugField: "name",
-      columns: ["role", "pledgeClass"],
+      // The first column is the list's default sort: pledge class, oldest first.
+      columns: ["pledgeClass", "role"],
       schema: {
         name: fields.slug({
           name: { label: "Full name", validation: { isRequired: true } },
@@ -87,18 +88,34 @@ export default config({
         }),
         linkedin: linkedinField,
         description: fields.text({ label: "Bio", multiline: true }),
-        isAlumni: fields.checkbox({
-          label: "Alumni",
-          description: "Takes them off the website: alumni aren't shown for now.",
-        }),
         isHidden: fields.checkbox({
           label: "Hide from website",
           description:
             "Keeps their entry here but leaves them off every page of the site, exec board included. Use it for the VP of Membership, who stays anonymous.",
         }),
-        order: orderField(
-          "Position within their pledge class (lower first). Leave empty to sort by name after numbered members.",
-        ),
+      },
+    }),
+    alumni: collection({
+      label: "Alumni",
+      path: "content/alumni/*",
+      format: { data: "json" },
+      slugField: "name",
+      columns: ["pledgeClass", "major"],
+      schema: {
+        name: fields.slug({
+          name: { label: "Full name", validation: { isRequired: true } },
+        }),
+        major: fields.text({ label: "Major" }),
+        pledgeClass: fields.text({ label: "Pledge class", description: "e.g. “Fall 2024”." }),
+        // Same folder as members, so moving someone between the two keeps their photo.
+        photo: fields.image({
+          label: "Photo",
+          description: "A square headshot works best; it is resized automatically.",
+          directory: "assets/members",
+          publicPath: "/images/members/",
+        }),
+        linkedin: linkedinField,
+        description: fields.text({ label: "Bio", multiline: true }),
       },
     }),
     mentors: collection({

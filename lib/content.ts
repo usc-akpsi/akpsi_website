@@ -80,6 +80,16 @@ function optionalNumber(data: Json, key: string): number | undefined {
     : undefined;
 }
 
+/**
+ * A link typed into the editor, made absolute. "www.linkedin.com/in/x" without
+ * a scheme would otherwise be read as a path on this site and 404.
+ */
+function optionalUrl(data: Json, key: string): string | undefined {
+  const value = optionalString(data, key)?.trim();
+  if (!value) return undefined;
+  return /^https?:\/\//i.test(value) ? value : `https://${value.replace(/^\/+/, "")}`;
+}
+
 function requireList(data: Json, key: string, file: string): Json[] {
   const value = data[key];
   if (!Array.isArray(value))
@@ -113,12 +123,13 @@ function byOrderThenLabel<T>(
 // ---------------------------------------------------------------- members
 
 /**
- * Members shown on the site. Anyone marked "Hide from website" is left out
- * entirely, and so are alumni while the site doesn't feature them.
+ * Active members shown on the site. Anyone marked "Hide from website" is left
+ * out entirely. Alumni live in their own collection (content/alumni), which the
+ * site doesn't feature for now.
  */
 export function getMembers(): Member[] {
   const members = readCollection("members")
-    .filter(({ data }) => data.isHidden !== true && data.isAlumni !== true)
+    .filter(({ data }) => data.isHidden !== true)
     .map(({ slug, file, data }) => ({
       id: slug,
       name: requireString(data, "name", file),
@@ -126,19 +137,12 @@ export function getMembers(): Member[] {
       major: optionalString(data, "major"),
       pledgeClass: optionalString(data, "pledgeClass"),
       photo: optionalString(data, "photo"),
-      linkedin: optionalString(data, "linkedin"),
+      linkedin: optionalUrl(data, "linkedin"),
       description: optionalString(data, "description"),
       // A role from the dropdown is what puts someone on the exec board.
       isExec: optionalString(data, "role") !== undefined,
-      isAlumni: data.isAlumni === true,
-      order: optionalNumber(data, "order"),
     }))
-    .sort(
-      byOrderThenLabel(
-        (m) => m.order,
-        (m) => m.name,
-      ),
-    );
+    .sort((a, b) => a.name.localeCompare(b.name));
   return withCoTitles(members);
 }
 
@@ -206,7 +210,7 @@ function getMentors(): Mentor[] {
     id: slug,
     name: requireString(data, "name", file),
     photo: optionalString(data, "photo"),
-    linkedin: optionalString(data, "linkedin"),
+    linkedin: optionalUrl(data, "linkedin"),
     description: optionalString(data, "description"),
   }));
 }
