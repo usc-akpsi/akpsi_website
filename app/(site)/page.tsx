@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
 import About from "@/components/home/About";
 import WhatYouWillGet from "@/components/home/WhatYouWillGet";
@@ -12,6 +13,10 @@ import {
   getRecruitment,
   getSiteSettings,
 } from "@/lib/content";
+
+// Title, description and share preview come from the layout; only the canonical
+// address is set here, so it isn't inherited by pages that don't set their own.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   const settings = getSiteSettings();

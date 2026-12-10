@@ -5,12 +5,14 @@ import WhatYouGet from "@/components/careers/WhatYouGet";
 import WhereOurMembersWork from "@/components/careers/WhereOurMembersWork";
 import Testimonials from "@/components/careers/Testimonials";
 import { getAzGroups, getCareersContent, getCompanies } from "@/lib/content";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Careers",
   description:
     "Discover career development opportunities at Alpha Kappa Psi through AZ Groups, mentorship, and alumni connections.",
-};
+  path: "/careers",
+});
 
 export default function CareersPage() {
   const groups = getAzGroups();

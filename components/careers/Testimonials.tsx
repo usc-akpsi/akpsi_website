@@ -139,7 +139,7 @@ export default function Testimonials({
       }
     }, 6000);
     return () => clearInterval(interval);
-  }, [isAnimating, visibleCards, isMobile]);
+  }, [isAnimating, visibleCards, isMobile, totalTestimonials]);
 
   // Scroll reveal animation
   useEffect(() => {

@@ -272,7 +272,7 @@ export default function FaultyTerminal({
   const frozenTimeRef = useRef(0);
   const rafRef = useRef<number>(0);
   const loadAnimationStartRef = useRef<number>(0);
-  const timeOffsetRef = useRef<number>(Math.random() * 100);
+  const timeOffsetRef = useRef<number>(0);
 
   const tintVec = useMemo(() => hexToRgb(tint), [tint]);
 
@@ -296,6 +296,8 @@ export default function FaultyTerminal({
   }, []);
 
   useEffect(() => {
+    // A random start so the pattern differs on each visit.
+    timeOffsetRef.current = Math.random() * 100;
     const ctn = containerRef.current;
     if (!ctn) return;
 
@@ -402,7 +404,6 @@ export default function FaultyTerminal({
       if (gl.canvas.parentElement === ctn) ctn.removeChild(gl.canvas);
       gl.getExtension('WEBGL_lose_context')?.loseContext();
       loadAnimationStartRef.current = 0;
-      timeOffsetRef.current = Math.random() * 100;
     };
   }, [
     effectiveDpr,

@@ -14,8 +14,7 @@ if (typeof window !== "undefined") {
 // Card component with glassmorphism design
 function Card({
   card,
-  index,
-}: Readonly<{ card: IconCard; index: number }>) {
+}: Readonly<{ card: IconCard }>) {
   const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -202,7 +201,7 @@ export default function WhatYouWillGet({
           className="max-w-2xl mx-auto text-center mb-16 md:mb-20"
         >
           <span className="inline-block text-sm font-medium tracking-[0.2em] uppercase text-accent mb-4">
-            What You'll Gain
+            What You&apos;ll Gain
           </span>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-secondary-light uppercase">
             Built for your success
@@ -214,8 +213,8 @@ export default function WhatYouWillGet({
           ref={gridRef}
           className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8"
         >
-          {cards.map((card, index) => (
-            <Card key={card.id} card={card} index={index} />
+          {cards.map((card) => (
+            <Card key={card.id} card={card} />
           ))}
         </div>
       </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import type {
   DirectoryEntry,
@@ -69,6 +70,9 @@ export default function MentorImporter({ groups }: Readonly<{ groups: GroupOptio
     const saved = sessionStorage.getItem(DONE_KEY);
     if (!saved) return;
     sessionStorage.removeItem(DONE_KEY);
+    // Restores the result saved before the post-import reload. sessionStorage only
+    // exists in the browser, so this can't be the initial state of a prerendered page.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setPhase({ kind: "done", result: JSON.parse(saved) as MentorImportResponse });
   }, []);
 
@@ -204,9 +208,9 @@ export default function MentorImporter({ groups }: Readonly<{ groups: GroupOptio
         <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
           {error.message}{" "}
           {error.needsSignIn && (
-            <a href="/keystatic" className="font-medium underline">
+            <Link href="/keystatic" className="font-medium underline">
               Open the editor
-            </a>
+            </Link>
           )}
         </div>
       )}

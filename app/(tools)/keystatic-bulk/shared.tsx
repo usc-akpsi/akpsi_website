@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { editorHref } from "@/lib/editor";
 import { photoVariants } from "@/lib/utils";
@@ -87,9 +88,9 @@ export function Messages({ error, saved }: { error: ApiError | null; saved: Save
         <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
           {error.message}{" "}
           {error.needsSignIn && (
-            <a href="/keystatic" className="font-medium underline">
+            <Link href="/keystatic" className="font-medium underline">
               Open the editor
-            </a>
+            </Link>
           )}
         </div>
       )}

@@ -96,6 +96,7 @@ export default function OptimizedMemberCard({
           }}
         />
         {/* Blur placeholder - always rendered for layout stability */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- a tiny pre-generated placeholder; next/image adds nothing */}
         <img
           src={blurSrc}
           alt=""
