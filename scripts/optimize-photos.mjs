@@ -24,19 +24,26 @@ async function listImages(dir) {
 }
 
 /**
- * Slugs of members marked "Hide from website". Their photos must not be
- * published either: the URL is guessable from their name.
+ * Slugs of members marked "Hide from website", including any later moved to
+ * alumni (whose photos also live under assets/members). Their photos must not
+ * be published either: the URL is guessable from their name.
  */
 async function hiddenMemberSlugs() {
-  const dir = path.join("content", "members");
-  const files = (await fs.readdir(dir)).filter((f) => f.endsWith(".json"));
-  const hidden = await Promise.all(
-    files.map(async (f) => {
+  const hidden = [];
+  for (const dir of [path.join("content", "members"), path.join("content", "alumni")]) {
+    let files;
+    try {
+      files = (await fs.readdir(dir)).filter((f) => f.endsWith(".json"));
+    } catch (error) {
+      if (error.code === "ENOENT") continue;
+      throw error;
+    }
+    for (const f of files) {
       const data = JSON.parse(await fs.readFile(path.join(dir, f), "utf8"));
-      return data.isHidden === true ? f.slice(0, -".json".length) : null;
-    }),
-  );
-  return hidden.filter(Boolean);
+      if (data.isHidden === true) hidden.push(f.slice(0, -".json".length));
+    }
+  }
+  return hidden;
 }
 
 const hidden = await hiddenMemberSlugs();

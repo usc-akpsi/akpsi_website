@@ -48,6 +48,23 @@ export async function photoDeletion(store: ContentStore, kind: "members" | "ment
   return present.includes(match[2]) ? [{ path: `${folder}/${match[2]}`, delete: true } satisfies FileChange] : [];
 }
 
+/**
+ * Moves entries to another collection folder (members ⇄ alumni). Photos stay
+ * where they are: both collections keep them under assets/members, so the
+ * photo path in each entry keeps working.
+ */
+export async function moveFiles(store: ContentStore, from: string, to: string, entries: Entry[]): Promise<FileChange[]> {
+  const taken = await listSlugs(store, to);
+  const clashes = entries.filter((e) => taken.has(e.slug)).map((e) => e.slug);
+  if (clashes.length > 0) {
+    throw new ImportError(`${to} already has an entry named ${clashes.join(", ")}. Rename or delete it first.`, 409);
+  }
+  return entries.flatMap((e): FileChange[] => [
+    jsonFile(`${to}/${e.slug}.json`, e.data),
+    { path: `${from}/${e.slug}.json`, delete: true },
+  ]);
+}
+
 /** The entries the request names, checked against what's on the site now. */
 export function selectedEntries(raw: unknown, entries: Entry[], noun: string): Entry[] {
   if (!Array.isArray(raw) || raw.length === 0) throw new ImportError(`Select at least one ${noun} first.`, 400);

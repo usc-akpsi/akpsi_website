@@ -1,0 +1,43 @@
+diff --git a/node_modules/@keystatic/core/dist/keystatic-core-ui.js b/node_modules/@keystatic/core/dist/keystatic-core-ui.js
+index 24388f8..903f550 100644
+--- a/node_modules/@keystatic/core/dist/keystatic-core-ui.js
++++ b/node_modules/@keystatic/core/dist/keystatic-core-ui.js
+@@ -3731,7 +3731,8 @@ function HeaderActions(props) {
+   }
+   let items;
+   if ($[5] !== previewHref || $[6] !== viewHref) {
+-    items = [t1, t2, t3, t4, t5];
++    // akpsi patch: editors only need Reset and Delete; copy/paste/duplicate/GitHub just confuse them.
++    items = [t1, t2];
+     if (previewHref) {
+       let t6;
+       if ($[8] !== previewHref) {
+@@ -3750,7 +3751,7 @@ function HeaderActions(props) {
+       }
+       items.push(t6);
+     }
+-    if (viewHref) {
++    if (false) {
+       let t6;
+       if ($[10] !== viewHref) {
+         t6 = {
+@@ -5575,18 +5576,11 @@ function CreateItemInner(props) {
+   }
+   return t29;
+ }
++// akpsi patch: no copy/paste on the new-entry page either.
+ const menuActions = [{
+   key: 'reset',
+   label: 'Reset',
+   icon: historyIcon
+-}, {
+-  key: 'copy',
+-  label: 'Copy entry',
+-  icon: clipboardCopyIcon
+-}, {
+-  key: 'paste',
+-  label: 'Paste entry',
+-  icon: clipboardPasteIcon
+ }];
+ 
+ const DashboardSection = t0 => {

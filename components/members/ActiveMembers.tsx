@@ -49,9 +49,7 @@ function groupByPledgeClass(activeMembers: Member[]): Record<string, Member[]> {
 export default function ActiveMembers({
   members,
 }: Readonly<{ members: Member[] }>) {
-  const membersByPledgeClass = groupByPledgeClass(
-    members.filter((member) => !member.isAlumni),
-  );
+  const membersByPledgeClass = groupByPledgeClass(members);
   const sortedPledgeClasses = sortPledgeClasses(
     Object.keys(membersByPledgeClass),
   );

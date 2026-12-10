@@ -17,7 +17,7 @@ import {
   useBulkApi,
 } from "../shared";
 
-type Status = "all" | "active" | "alumni" | "exec" | "hidden";
+type Status = "all" | "exec" | "hidden";
 type Missing = "any" | "photo" | "bio" | "linkedin" | "major";
 type Sort = "oldest" | "newest" | "name" | "major";
 
@@ -68,14 +68,7 @@ export default function BulkMembers() {
       (m) =>
         words.every((w) => `${m.name} ${m.major ?? ""} ${m.role ?? ""}`.toLowerCase().includes(w)) &&
         (pledgeClass === "all" || (m.pledgeClass ?? NO_CLASS) === pledgeClass) &&
-        (status === "all" ||
-          (status === "alumni"
-            ? m.isAlumni
-            : status === "active"
-              ? !m.isAlumni
-              : status === "hidden"
-                ? m.isHidden
-                : m.isExec)) &&
+        (status === "all" || (status === "hidden" ? m.isHidden : m.isExec)) &&
         (missing === "any" || missingChecks[missing](m)),
     );
     const byName = (a: BulkMember, b: BulkMember) => a.name.localeCompare(b.name);
@@ -161,8 +154,6 @@ export default function BulkMembers() {
               Status
               <select value={status} onChange={(e) => setStatus(e.target.value as Status)} className={inputClass}>
                 <option value="all">Everyone</option>
-                <option value="active">Active</option>
-                <option value="alumni">Alumni</option>
                 <option value="exec">Exec board</option>
                 <option value="hidden">Hidden from website</option>
               </select>
@@ -205,11 +196,15 @@ export default function BulkMembers() {
             </span>
             {count > 0 && (
               <>
-                <button type="button" disabled={busy} className={buttonClass} onClick={() => act({ action: "alumni" }, `Mark ${them} as alumni?`)}>
-                  Mark as alumni
-                </button>
-                <button type="button" disabled={busy} className={buttonClass} onClick={() => act({ action: "active" }, `Mark ${them} as active?`)}>
-                  Mark as active
+                <button
+                  type="button"
+                  disabled={busy}
+                  className={buttonClass}
+                  onClick={() =>
+                    act({ action: "alumni" }, `Move ${them} to Alumni? They leave the Members list and the website, and any exec role is cleared.`)
+                  }
+                >
+                  Move to Alumni
                 </button>
                 <form
                   className="flex items-center gap-1"
@@ -314,7 +309,6 @@ function MemberRow({ member, checked, onCheck }: { member: BulkMember; checked: 
             {member.name}
           </a>
           {member.isHidden && <Badge>Hidden from website</Badge>}
-          {member.isAlumni && <Badge tone="amber">Alumni</Badge>}
           {member.isExec && <Badge tone="blue">{member.role ?? "Exec board"}</Badge>}
           {member.isMentor && <Badge>AZ mentor</Badge>}
         </span>

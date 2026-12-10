@@ -9,6 +9,7 @@ const SHORTCUTS: Record<string, Shortcut[]> = {
     { href: "/keystatic-bulk/members", label: "Select & edit", icon: "select" },
     { href: "/keystatic-import", label: "Import from Google Form", icon: "import" },
   ],
+  "/keystatic/collection/alumni": [{ href: "/keystatic-bulk/alumni", label: "Select & edit", icon: "select" }],
   "/keystatic/collection/mentors": [
     { href: "/keystatic-bulk/mentors", label: "Select & edit", icon: "select" },
     { href: "/keystatic-import/mentors", label: "Import AZ heads", icon: "import" },

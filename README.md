@@ -79,7 +79,7 @@ alphazeta/
 - **About** (`/about`): Extended about content with values and team
 - **Recruitment** (`/recruitment`): Rush timeline, testimonials, FAQ, application CTA
 - **Careers** (`/careers`): AZ Groups, career resources, company placements
-- **Members** (`/members`): Executive board, active members, alumni spotlight
+- **Members** (`/members`): Executive board and active members
 
 ## Customization
 
