@@ -53,8 +53,7 @@ function formatDeadline(deadline: Date): string {
 
 function CountdownTimer({
   deadline,
-  isLoaded,
-}: Readonly<{ deadline: Date; isLoaded: boolean }>) {
+}: Readonly<{ deadline: Date }>) {
   // Initialize with null to avoid hydration mismatch - time will be calculated client-side only
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 
@@ -76,8 +75,7 @@ function CountdownTimer({
     <div
       className={`
         flex items-center justify-center gap-2 sm:gap-4 md:gap-6
-        transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] delay-200
-        ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
+        hero-in [--hero-delay:200ms]
       `}
     >
       {/* Days */}
@@ -143,17 +141,12 @@ export default function RecruitmentHero({
   /** ISO timestamp; the deadline label and countdown show only when set. */
   applicationDeadline: string | null;
 }>) {
-  const [isLoaded, setIsLoaded] = useState(false);
   const deadline = useMemo(
     () => (applicationDeadline ? new Date(applicationDeadline) : null),
     [applicationDeadline],
   );
   const applicationsOpen = applicationFormUrl !== null;
 
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoaded(true), 100);
-    return () => clearTimeout(timer);
-  }, []);
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -188,8 +181,7 @@ export default function RecruitmentHero({
             inline-flex items-center gap-2 px-4 py-2 
             bg-white/10 backdrop-blur-md border border-white/30 rounded-full 
             text-white text-sm font-medium mb-8 shadow-lg
-            transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]
-            ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
+            hero-in
           `}
           >
             <span className="w-2 h-2 bg-white rounded-full animate-pulse shadow-sm" />{" "}
@@ -202,8 +194,7 @@ export default function RecruitmentHero({
           className={`
             font-display text-[2rem] sm:text-[2.75rem] md:text-[3.5rem] lg:text-[4.5rem]
             tracking-wide text-white leading-[1.1] mb-6 whitespace-nowrap
-            transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] delay-100
-            ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}
+            hero-in [--hero-delay:100ms]
           `}
         >
           JOIN ALPHA KAPPA PSI
@@ -215,8 +206,7 @@ export default function RecruitmentHero({
             className={`
             text-xl md:text-2xl text-white mb-8
             flex flex-col md:block items-center md:items-start
-            transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] delay-150
-            ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
+            hero-in [--hero-delay:150ms]
           `}
           >
             <span>Application Deadline:</span>
@@ -227,7 +217,7 @@ export default function RecruitmentHero({
         {/* Countdown Timer */}
         {deadline && (
           <div className="mb-12">
-            <CountdownTimer deadline={deadline} isLoaded={isLoaded} />
+            <CountdownTimer deadline={deadline} />
           </div>
         )}
 
@@ -235,8 +225,7 @@ export default function RecruitmentHero({
         {applicationFormUrl && (
           <div
             className={`
-            transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] delay-300
-            ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
+            hero-in [--hero-delay:300ms]
           `}
           >
             <Button href={applicationFormUrl} variant="primary" size="lg">
@@ -249,8 +238,7 @@ export default function RecruitmentHero({
       <div
         className={`
           absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3
-          transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] delay-500
-          ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
+          hero-in [--hero-delay:500ms]
         `}
       >
         <span className="text-xs uppercase tracking-[0.2em] text-white/70">

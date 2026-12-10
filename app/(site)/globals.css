@@ -394,6 +394,25 @@ h1 {
    Animation Keyframes
    ======================================== */
 
+/* Hero entrance. Pure CSS so the headline shows as soon as the page arrives,
+   without waiting for JavaScript; set --hero-delay to stagger items. */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+.hero-in {
+  animation: hero-in 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--hero-delay, 0ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in {
+    animation: none;
+  }
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;

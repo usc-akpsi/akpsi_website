@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Button from "@/components/ui/Button";
 import CloudBackground from "@/components/ui/CloudBackground";
 
@@ -15,14 +12,6 @@ export default function Hero({
   semester: string;
   applicationFormUrl: string | null;
 }>) {
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    // Trigger entrance animation after mount
-    const timer = setTimeout(() => setIsLoaded(true), 100);
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-cloud-50 via-white to-white">
       <CloudBackground />
@@ -32,8 +21,7 @@ export default function Hero({
         <p
           className={`
             text-sm md:text-base font-medium tracking-[0.2em] uppercase text-accent mb-6
-            transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]
-            ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
+            hero-in
           `}
         >
           {tagline}
@@ -44,8 +32,7 @@ export default function Hero({
           className={`
             font-display text-[clamp(2.5rem,11vw,10rem)]
             tracking-wide text-secondary-light leading-[0.9] mb-8 whitespace-nowrap
-            transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] delay-100
-            ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}
+            hero-in [--hero-delay:100ms]
           `}
         >
           ALPHA KAPPA PSI
@@ -55,8 +42,7 @@ export default function Hero({
         <p
           className={`
             text-lg md:text-xl text-secondary-dark max-w-xl mx-auto mb-12 leading-relaxed
-            transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] delay-200
-            ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
+            hero-in [--hero-delay:200ms]
           `}
         >
           {subtitle}
@@ -66,8 +52,7 @@ export default function Hero({
         <div
           className={`
             flex flex-col sm:flex-row items-center justify-center gap-4
-            transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] delay-300
-            ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
+            hero-in [--hero-delay:300ms]
           `}
         >
           {applicationFormUrl && (
@@ -85,8 +70,7 @@ export default function Hero({
       <div
         className={`
           absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3
-          transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] delay-500
-          ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
+          hero-in [--hero-delay:500ms]
         `}
       >
         <span className="text-xs uppercase tracking-[0.2em] text-secondary-dark/60">

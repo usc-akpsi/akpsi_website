@@ -6,13 +6,15 @@ import WhyAZ from "@/components/recruitment/WhyAZ";
 import MissionValues from "@/components/recruitment/MissionValues";
 import Eligibility from "@/components/recruitment/Eligibility";
 import { getRecruitment } from "@/lib/content";
+import { pageMetadata } from "@/lib/site";
 
 export function generateMetadata(): Metadata {
   const { semester } = getRecruitment();
-  return {
+  return pageMetadata({
     title: "Recruitment",
     description: `Join Alpha Kappa Psi - USC's premier professional business fraternity. Learn about our ${semester} Rush and apply today.`,
-  };
+    path: "/recruitment",
+  });
 }
 
 export default function RecruitmentPage() {

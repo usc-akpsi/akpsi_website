@@ -5,6 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/navigation/Navbar";
 import Footer from "@/components/navigation/Footer";
 import { getRecruitment, getSiteSettings } from "@/lib/content";
+import { SHARE_IMAGE, SITE_URL } from "@/lib/site";
 
 // Self-hosted (latin subset, from Fontsource) so dev and builds never depend on
 // reaching fonts.googleapis.com — when that fails, next/font silently falls back
@@ -42,21 +43,23 @@ export const metadata: Metadata = {
     "business fraternity",
   ],
   authors: [{ name: "Alpha Kappa Psi USC" }],
-  metadataBase: new URL("https://usc-akpsi.com"),
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     title: "Alpha Kappa Psi | USC's Premier Professional Business Society",
     description:
       "Join USC's premier co-ed professional business society. Career development in investment banking, consulting, product management, and more.",
-    url: "https://usc-akpsi.com",
+    url: "/",
     siteName: "Alpha Kappa Psi USC",
     type: "website",
     locale: "en_US",
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Alpha Kappa Psi | USC Professional Business Society",
     description:
       "USC's premier co-ed professional business society. Career development, mentorship, and lifelong brotherhood since 1922.",
+    images: [SHARE_IMAGE],
   },
   robots: {
     index: true,
@@ -68,9 +71,6 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-  alternates: {
-    canonical: "https://usc-akpsi.com",
   },
 };
 
@@ -86,8 +86,8 @@ export default function RootLayout({
     "@type": "Organization",
     name: "Alpha Kappa Psi",
     alternateName: "Alpha Kappa Psi USC",
-    url: "https://usc-akpsi.com",
-    logo: "https://usc-akpsi.com/akpsi_logo_transparent.png",
+    url: SITE_URL,
+    logo: `${SITE_URL}/akpsi_logo_transparent.png`,
     description:
       "USC's premier co-ed professional business society focused on career development, mentorship, and brotherhood since 1922.",
     foundingDate: "1922",
